@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+const base='C:/xampp/htdocs/DanKhue_khachhang/brand-web/frontend/src/app/';
+let s=fs.readFileSync(base+'page.tsx','utf8');
+s=s.replace('{ DieuHuongTrangChu }','{ BieuTuong, DieuHuongTrangChu }');
+s=s.replace('<span aria-hidden="true">✓</span>','<span><BieuTuong loai="kiem" /></span>');
+s=s.replace('<span aria-hidden="true">+</span>','<span><BieuTuong loai="them" /></span>');
+s=s.replace('Về đầu trang ↑','Về đầu trang <BieuTuong loai="len" />');
+fs.writeFileSync(base+'page.tsx',s);
+let css=fs.readFileSync(base+'trang-chu.css','utf8');
+css=css.replace('.menu-di-dong{background:', '.menu-di-dong{display:none;background:');
+css=css.replace('@media(max-width:950px){','.trang-chu .footer-inner>a svg{margin-left:8px;vertical-align:middle}\n@media(max-width:950px){.menu-di-dong:not([hidden]){display:block}');
+css=css.replace('.trang-chu .advice-field{order:0;font-size:13px}', '.trang-chu .advice-field{order:1;font-size:13px}');
+fs.writeFileSync(base+'trang-chu.css',css);

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đan Khuê · Phương án trang chủ</title>
+  <link rel="stylesheet" href="mo-phong.css">
+  <link rel="stylesheet" href="phan-sau.css">
+</head>
+<body>
+  <header class="site-header" id="dau-trang">
+    <div class="wrap header-inner">
+      <a class="brand" href="#dau-trang" aria-label="Đan Khuê, trang chủ"><span class="brand-mark" aria-hidden="true">ĐK</span><span>ĐAN KHUÊ</span></a>
+      <nav aria-label="Điều hướng chính" class="site-nav">
+        <a href="#danh-muc">Danh mục</a>
+        <a href="#nhu-cau">Mua theo nhu cầu</a>
+        <a href="#ve-dan-khue">Về Đan Khuê</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-phone" href="tel:0989062212">0989 062 212</a>
+        <a class="button button-primary" href="#bao-gia">Yêu cầu báo giá <span class="arrow" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="tieu-de">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 id="tieu-de">Bảo hộ lao động,<br class="wide-only"> thiết bị vật tư và<br class="wide-only"> văn phòng phẩm</h1>
+          <p>Một đầu mối cung ứng cho doanh nghiệp. Gom nhiều nhóm hàng vào cùng một danh sách để Đan Khuê đối chiếu và báo giá theo số lượng.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#bao-gia">Gửi yêu cầu báo giá <span class="arrow" aria-hidden="true"></span></a>
+            <a class="button button-outline" href="#danh-muc">Xem danh mục</a>
+          </div>
+        </div>
+        <figure class="hero-photo">
+          <img src="../../brand-web/frontend/public/khong-gian-trung-bay.jpg" alt="Khu trưng bày Đan Khuê với giày bảo hộ, bình chữa cháy và vật tư trên các dãy kệ">
+          <figcaption>Không gian trưng bày Đan Khuê <span>Đà Nẵng</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <nav class="category-nav" aria-label="Ba ngành hàng chính">
+      <div class="wrap category-nav-inner">
+        <a href="#bao-ho"><strong>Bảo hộ lao động</strong><span class="category-nav-example">Mũ, áo phản quang, giày, găng tay</span><span class="arrow" aria-hidden="true"></span></a>
+        <a href="#vat-tu"><strong>Thiết bị vật tư</strong><span class="category-nav-example">PCCC, cứu hộ, nội thất văn phòng</span><span class="arrow" aria-hidden="true"></span></a>
+        <a href="#van-phong-pham"><strong>Văn phòng phẩm trọn gói</strong><span class="category-nav-example">Giấy in, bìa hồ sơ, bút và dụng cụ</span><span class="arrow" aria-hidden="true"></span></a>
+      </div>
+    </nav>
+
+    <section class="catalogue" id="danh-muc" aria-labelledby="danh-muc-heading">
+      <div class="wrap">
+        <div class="catalogue-intro">
+          <h2 id="danh-muc-heading">Đáp ứng trọn vẹn<br class="wide-only"> nhu cầu cung ứng</h2>
+          <p>Xem các nhóm hàng bên dưới để tìm mặt hàng và quy cách phù hợp với danh sách cần mua.</p>
+        </div>
+        <div class="catalogue-grid">
+          <article class="catalogue-main" id="bao-ho">
+            <div class="ppe-plate" role="img" aria-label="Mũ bảo hộ trắng, áo phản quang và giày bảo hộ đen minh họa nhóm hàng">
+              <img class="ppe-vest" src="../../brand-web/frontend/public/nhom-ao-phan-quang.png" alt="">
+              <img class="ppe-helmet" src="../../brand-web/frontend/public/nhom-mu-bao-ho.png" alt="">
+              <img class="ppe-boot" src="../../brand-web/frontend/public/nhom-giay-bao-ho.png" alt="">
+            </div>
+            <div class="catalogue-main-copy">
+              <h3>Bảo hộ lao động</h3>
+              <p>Mũ và kính bảo hộ, áo phản quang, giày, găng tay, thiết bị bảo vệ hô hấp và dây an toàn.</p>
+              <a class="text-link" href="http://localhost:3101/danh-muc/bao-ho-lao-dong">Xem nhóm bảo hộ <span class="arrow" aria-hidden="true"></span></a>
+            </div>
+          </article>
+          <article class="catalogue-item" id="vat-tu">
+            <img class="catalogue-item-photo equipment" src="../../brand-web/frontend/public/khong-gian-thiet-bi.jpg" alt="Bình chữa cháy trưng bày tại Đan Khuê">
+            <div class="catalogue-item-copy">
+              <h3>Thiết bị vật tư</h3>
+              <p>Bình chữa cháy, áo phao cứu hộ, bàn ghế và tủ kệ cho nơi làm việc.</p>
+              <a class="text-link" href="http://localhost:3101/danh-muc/thiet-bi-vat-tu">Xem nhóm thiết bị <span class="arrow" aria-hidden="true"></span></a>
+            </div>
+          </article>
+          <article class="catalogue-item" id="van-phong-pham">
+            <img class="catalogue-item-photo" src="../../brand-web/frontend/public/nhom-bia-ho-so.png" alt="Các loại bìa hồ sơ trên kệ">
+            <div class="catalogue-item-copy">
+              <h3>Văn phòng phẩm<br class="wide-only"> trọn gói</h3>
+              <p>Giấy in, bìa lưu trữ, bút viết và dụng cụ cho bộ phận hành chính.</p>
+              <a class="text-link" href="http://localhost:3101/danh-muc/van-phong-pham">Xem văn phòng phẩm <span class="arrow" aria-hidden="true"></span></a>
+            </div>
+          </article>
+        </div>
+        <article class="uniform-strip">
+          <img src="../../brand-web/frontend/public/nhom-ao-polo.png" alt="Mẫu áo polo trong hồ sơ Đan Khuê">
+          <div class="uniform-copy">
+            <h3>May, in và thêu đồng phục</h3>
+            <p>Áo polo, đồng phục công ty và trang phục hội nhóm.</p>
+          </div>
+          <a class="text-link" href="http://localhost:3101/danh-muc/trang-phuc-dong-phuc">Xem đồng phục <span class="arrow" aria-hidden="true"></span></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- PHAN_SAU -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-company">
+          <a class="brand" href="#dau-trang"><span class="brand-mark" aria-hidden="true">ĐK</span><span>ĐAN KHUÊ</span></a>
+          <p>Công ty Cổ phần Bảo hộ và Thiết bị Đan Khuê</p>
+        </div>
+        <div><h2>Danh mục</h2><a href="#bao-ho">Bảo hộ lao động</a><a href="#vat-tu">Thiết bị vật tư</a><a href="#van-phong-pham">Văn phòng phẩm trọn gói</a></div>
+        <div><h2>Mua hàng</h2><a href="#nhu-cau">Mua theo nhu cầu</a><a href="#bao-gia">Yêu cầu báo giá</a><a href="#cau-hoi">Câu hỏi thường gặp</a></div>
+        <div><h2>Liên hệ</h2><a href="tel:0989062212">0989 062 212</a><a href="mailto:baoholaodongdankhue@gmail.com">baoholaodongdankhue@gmail.com</a><p>69 Trần Thủ Độ, Đà Nẵng</p></div>
+      </div>
+      <div class="footer-bottom"><span>© Đan Khuê</span><a href="../../brand-web/frontend/public/ho-so-dan-khue.pdf">Hồ sơ năng lực</a></div>
+    </div>
+  </footer>
+</body>
+</html>

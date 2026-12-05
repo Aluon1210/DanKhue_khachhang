@@ -1,0 +1,38 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "tmp/thiet-ke-trang-chu-dan-khue/khung.html",
+          "tmp/thiet-ke-trang-chu-dan-khue/mo-phong.html"
+        ],
+        "createdAt": "2026-12-04T05:00:55.734Z",
+        "reason": "Agent: rendered copy is inset 18px or more on the 390px preview; edge-to-edge images and section backgrounds are intentional."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "tmp/thiet-ke-trang-chu-dan-khue/khung.html",
+          "tmp/thiet-ke-trang-chu-dan-khue/mo-phong.html"
+        ],
+        "createdAt": "2026-12-04T05:00:55.886Z",
+        "reason": "Agent: static scan reads the 15px footer label as the h2 role; rendered main h2 is 49px desktop and 32px mobile, with 15px body."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "tmp/thiet-ke-trang-chu-dan-khue/khung.html",
+          "tmp/thiet-ke-trang-chu-dan-khue/mo-phong.html"
+        ],
+        "createdAt": "2026-12-04T05:00:56.002Z",
+        "reason": "Agent: warm paper is the selected catalogue preview surface, balancing navy, blue-gray and real store photography."
+      }
+    ]
+  }
+}
