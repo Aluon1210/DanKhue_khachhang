@@ -1,0 +1,44 @@
+.taxonomy {padding-block:28px;color:var(--ink);font-size:inherit}
+.taxonomy h1 {margin:0 0 24px;font-size:clamp(2rem,3vw,2.5rem);letter-spacing:-.025em}
+.taxonomy h2 {font-size:1.375rem;margin:0 0 18px}
+.taxonomy-layout {display:grid;grid-template-columns:minmax(235px, .8fr) minmax(0,1.7fr);gap:clamp(18px,2.5vw,44px);align-items:start}
+.taxonomy-list,.taxonomy-editor,.taxonomy fieldset {min-width:0}
+.taxonomy fieldset {border:0;padding:0;margin:0;display:grid;gap:15px}
+.taxonomy-editor label {display:grid;gap:5px;font-weight:600}
+.taxonomy :is(input:not([type=checkbox]),textarea,select,button:not(.taxonomy-name)) {font:inherit}
+.taxonomy :is(input:not([type=checkbox]),textarea,select) {padding:8px 10px;border:1px solid #adb9be;border-radius:4px;background:white;color:var(--ink);max-width:100%}
+.taxonomy-editor :is(input:not([type=checkbox]),textarea,select) {width:100%;font-weight:400}
+.taxonomy-editor textarea {resize:vertical}
+.taxonomy-editor p {margin:-11px 0 0;color:var(--muted);font-size:.9375rem}
+.taxonomy-pair {display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.taxonomy-actions,.taxonomy-tools,.taxonomy-tools>div,.taxonomy-image {display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.taxonomy button {border:1px solid #adb9be;padding:7px 11px;border-radius:4px;background:white;color:var(--accent);cursor:pointer}
+.taxonomy button:disabled {cursor:default;opacity:.55}
+.taxonomy .taxonomy-primary {background:var(--accent);border-color:var(--accent);color:white;font-weight:600}
+.taxonomy-search {position:relative;display:block;max-width:265px;margin:0 0 13px auto}
+.taxonomy-search svg {position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.taxonomy-search input {width:100%;padding-left:36px!important}
+.taxonomy-tools {justify-content:space-between;margin-bottom:10px}
+.taxonomy-tools select,.taxonomy-tools button {font-size:1rem}
+.taxonomy-pager {color:var(--muted);font-size:.9375rem;font-variant-numeric:tabular-nums}
+.taxonomy-scroll {overflow-x:auto;border:1px solid var(--line);background:white}
+.taxonomy table {width:100%;border-collapse:collapse;font-size:1rem;line-height:1.5}
+.taxonomy :is(th,td) {padding:10px 8px;text-align:left;vertical-align:middle;overflow-wrap:anywhere}
+.taxonomy th {background:#fff;font-size:.9375rem;color:var(--muted);border-bottom:1px solid var(--line);white-space:nowrap}
+.taxonomy th:first-child:has(input) {width:32px}
+.taxonomy td:last-child,.taxonomy th:last-child {text-align:center}
+.taxonomy tbody tr:nth-child(odd) {background:var(--paper)}
+.taxonomy td:nth-child(3) {min-width:125px}
+.taxonomy td:nth-child(4) {white-space:pre-line}
+.taxonomy img,.taxonomy-placeholder {width:38px;height:38px;object-fit:cover;background:var(--tint);border-radius:3px}
+.taxonomy-placeholder {display:grid;place-items:center;color:var(--muted)}
+.taxonomy .taxonomy-name,.taxonomy-row-actions button {padding:0;border:0;background:transparent;text-align:left}
+.taxonomy .taxonomy-name,.taxonomy td a {color:var(--accent);font-weight:650}
+.taxonomy-row-actions {display:flex;gap:12px;margin-top:3px;font-size:.9375rem}
+.taxonomy .taxonomy-row-actions button {color:var(--accent)}
+.taxonomy .taxonomy-row-actions button:last-child {color:#9c3031}
+.taxonomy a:hover,.taxonomy-name:hover,.taxonomy-row-actions button:hover {text-decoration:underline}
+.taxonomy-empty {padding:20px 12px;text-align:center;color:var(--muted)}
+.taxonomy-image label {display:inline-flex;align-items:center}
+@media(max-width:1150px) and (min-width:781px) {.taxonomy-layout {grid-template-columns:minmax(205px,.7fr) minmax(0,1.3fr)}}
+@media(max-width:950px) {.taxonomy-layout {grid-template-columns:1fr}.taxonomy-search {margin-left:0}.taxonomy table {min-width:560px}}

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "chuan-bi-yeu-cau",
+    "question": "Tôi cần chuẩn bị gì khi yêu cầu báo giá?",
+    "answer": "Hãy gửi tên hoặc hình ảnh sản phẩm, mã hàng nếu có, quy cách, số lượng, thời điểm cần và nơi nhận hàng.",
+    "image": "/khong-gian-van-phong-pham.jpg"
+  },
+  {
+    "id": "chua-biet-ma-hang",
+    "question": "Tôi chưa biết chính xác mã hàng thì sao?",
+    "answer": "Bạn có thể gửi hình ảnh, tên gọi, công dụng hoặc thông số của sản phẩm đang sử dụng để cùng đối chiếu.",
+    "image": "/khong-gian-bao-ho.jpg"
+  },
+  {
+    "id": "gia-va-giao-nhan",
+    "question": "Giá và điều kiện giao nhận được xác nhận thế nào?",
+    "answer": "Giá, tình trạng hàng và điều kiện giao nhận được xác nhận khi trao đổi về nhu cầu cụ thể.",
+    "image": "/khong-gian-thiet-bi.jpg"
+  },
+  {
+    "id": "faq-1796639961732",
+    "question": "Đan Khuê có cung cấp theo danh sách không?",
+    "answer": "Bạn có thể tập hợp nhiều nhóm hàng trong cùng một danh sách và gửi yêu cầu báo giá cho Đan Khuê.",
+    "image": "/faq/faq-1796639961732.webp"
+  }
+]

@@ -1,0 +1,3 @@
+-- Chạy một lần trên cơ sở dữ liệu Đan Khuê hiện có.
+CREATE TABLE homepage_banners (id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY, title VARCHAR(180) NOT NULL, sort_order INT UNSIGNED NOT NULL DEFAULT 0, image_path VARCHAR(255) NULL, image_data MEDIUMBLOB NULL, mime_type VARCHAR(30) NULL) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+INSERT INTO homepage_banners (title, sort_order, image_path) VALUES ('Không gian trưng bày Đan Khuê', 1, '/khong-gian-trung-bay.jpg'), ('Khu trưng bày bảo hộ lao động', 2, '/khong-gian-bao-ho.jpg'), ('Khu trưng bày văn phòng phẩm', 3, '/khong-gian-van-phong-pham.jpg');

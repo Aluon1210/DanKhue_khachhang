@@ -1,14 +1,14 @@
 # Công cụ agent và AI
-/.agent/
-/.agents/
-/.claude/
-/.codegraph/
-/.codex/
-/.cursor/
-/.devin/
-/.gemini/
-/.impeccable/
-/.opencode/
+.agent/
+.agents/
+.claude/
+.codegraph/
+.codex/
+.cursor/
+.devin/
+.gemini/
+.impeccable/
+.opencode/
 
 # Tệp biến môi trường
 .env.*
@@ -16,3 +16,12 @@
 !.env.example
 !.env.sample
 !.env.template
+
+# Tệp cục bộ của brand-web
+/brand-web/node_modules/
+/brand-web/Profile/
+/brand-web/tmp/
+/brand-web/uploads/
+/brand-web/backend/public/uploads/
+/brand-web/database/sao-luu-laravel/
+/brand-web/database/mariadb/005-du-lieu-mau-admin.sql
