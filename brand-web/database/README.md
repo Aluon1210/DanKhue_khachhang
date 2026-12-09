@@ -1,4 +1,19 @@
-# Cơ sở dữ liệu MongoDB
+# Cơ sở dữ liệu
+
+## Dữ liệu mẫu MariaDB và MySQL
+
+Sau khi khởi tạo schema và chạy các migration của ứng dụng, nhập [`mariadb/du-lieu-mau.sql`](./mariadb/du-lieu-mau.sql) vào database phát triển. Seeder gộp 4 danh mục, 35 cấu hình thuộc tính biến thể, 3 banner và 2 sản phẩm mẫu từ các tệp SQL. Sản phẩm dùng một tài khoản kỹ thuật đã khóa để giữ liên kết người tạo và người cập nhật.
+
+Với Docker Compose, chạy từ `brand-web`. Điền `TEN_NGUOI_DUNG` và `TEN_DATABASE` theo `MYSQL_USER` và `MYSQL_DATABASE` trong `.env`, rồi nhập mật khẩu khi được hỏi.
+
+```powershell
+docker compose cp database/mariadb/du-lieu-mau.sql db:/tmp/dankhue-du-lieu-mau.sql
+docker compose exec db mariadb --default-character-set=utf8mb4 -u TEN_NGUOI_DUNG -p -D TEN_DATABASE --execute 'source /tmp/dankhue-du-lieu-mau.sql'
+```
+
+Với phpMyAdmin, chọn database phát triển, mở tab **Nhập** và chọn cùng tệp SQL. Seeder chạy theo yêu cầu, giữ các bản ghi đã có và bổ sung mô tả còn trống cho danh mục mẫu. Hai sản phẩm mẫu được đặt ở trạng thái xuất bản để có thể xem trên giao diện phát triển.
+
+## Cơ sở dữ liệu MongoDB
 
 MongoDB được bổ sung riêng, chưa thay thế API MariaDB hiện tại. Dữ liệu mẫu chỉ dùng để phát triển, có `is_demo: true` và sản phẩm ở trạng thái `draft`; giá và SKU là minh họa, không công bố cho khách.
 
