@@ -1,0 +1,13 @@
+const task = await taskSpace("Giao diện quản trị Đan Khuê");
+const page = task.page("p1");
+await page.cdp("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+await page.goto("http://localhost:8082/quan-tri?muc=san-pham");
+await page.waitForSelector(".desk h1");
+console.log(await page.snapshot());
+console.log(await page.screenshot({path:"C:/xampp/htdocs/DanKhue_khachhang/tmp/quan-tri-desktop.png"}));
+await page.cdp("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:true});
+console.log(await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth})));
+await page.click('loc=role:button[name="Danh mục quản trị"]');
+console.log(await page.snapshot());
+console.log(await page.screenshot({path:"C:/xampp/htdocs/DanKhue_khachhang/tmp/quan-tri-mobile.png"}));
+await task.finish({keep:[]});
