@@ -1,5 +1,17 @@
 # Cơ sở dữ liệu
 
+## Catalogue sản phẩm cho VPS
+
+[`mariadb/du-lieu-san-pham.sql`](./mariadb/du-lieu-san-pham.sql) chứa catalogue từ cơ sở dữ liệu local ngày 10/12/2026. Bản xuất gồm 18 sản phẩm đã xuất bản, 4 danh mục, 51 biến thể, 20 ảnh được lưu trong SQL và 3 bậc báo giá. Một tài khoản kỹ thuật bị khóa giữ liên kết người tạo và người cập nhật sản phẩm.
+
+Với volume MariaDB mới, chạy `docker compose up -d --build` từ `brand-web`. Docker Compose nạp catalogue vào database `MYSQL_DATABASE` sau khi hoàn tất các migration. Các lần khởi động sau dùng dữ liệu trong volume.
+
+Với volume đã khởi tạo, giữ nguyên volume. Nếu database chưa có sản phẩm và đã chạy đủ các migration từ 006 đến 015, nạp catalogue một lần từ thư mục `brand-web`. Bản nạp cập nhật bốn danh mục theo slug.
+
+```sh
+docker compose exec -T db sh -c 'mariadb --default-character-set=utf8mb4 -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE" < /docker-entrypoint-initdb.d/016-du-lieu-san-pham.sql'
+```
+
 ## Dữ liệu mẫu MariaDB và MySQL
 
 Sau khi khởi tạo schema và chạy các migration của ứng dụng, nhập [`mariadb/du-lieu-mau.sql`](./mariadb/du-lieu-mau.sql) vào database phát triển. Seeder gộp 4 danh mục, 35 cấu hình thuộc tính biến thể, 3 banner và 2 sản phẩm mẫu từ các tệp SQL. Sản phẩm dùng một tài khoản kỹ thuật đã khóa để giữ liên kết người tạo và người cập nhật.

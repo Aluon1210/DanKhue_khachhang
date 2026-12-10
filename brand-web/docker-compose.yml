@@ -2,6 +2,7 @@ services:
   db:
     image: mariadb:11.4
     restart: unless-stopped
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
       MYSQL_DATABASE: ${MYSQL_DATABASE:?Set MYSQL_DATABASE in .env}
@@ -22,6 +23,7 @@ services:
       - ./database/mariadb/013-nhan-san-pham.sql:/docker-entrypoint-initdb.d/013-nhan-san-pham.sql:ro
       - ./database/mariadb/014-thong-tin-lien-he-tai-khoan.sql:/docker-entrypoint-initdb.d/014-thong-tin-lien-he-tai-khoan.sql:ro
       - ./database/mariadb/015-cau-hinh-bien-the.sql:/docker-entrypoint-initdb.d/015-cau-hinh-bien-the.sql:ro
+      - ./database/mariadb/du-lieu-san-pham.sql:/docker-entrypoint-initdb.d/016-du-lieu-san-pham.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "mariadb-admin ping -h 127.0.0.1 -u root -p$${MYSQL_ROOT_PASSWORD} --silent"]
       interval: 5s
