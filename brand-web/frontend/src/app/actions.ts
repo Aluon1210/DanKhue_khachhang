@@ -8,6 +8,8 @@ import { normalizeVariant } from "@/models/chuan-hoa-bien-the";
 import type { ResultSetHeader, RowDataPacket } from "mysql2";
 import { db } from "@/lib/co-so-du-lieu";
 import { createContent, deleteContent, getContent, listCategories, listContent, updateContent, listVariants, getVariant, saveVariant, deleteVariant, type ContentInput, type Resource } from "@/models/admin-content";
+import { categoryTree } from "@/models/cay-danh-muc";
+import { listPostCategories } from "@/models/danh-muc-bai-viet";
 
 type Account = { id: number; name: string; email: string; phone: string | null; address: string | null; role: string; created_at: string };
 type AdminUser = { id: number; role: string };
@@ -96,7 +98,9 @@ export async function listAdminContent(token: string, resource: Resource, search
   const user = await adminUser(token, resource);
   if (search.length > 120 || !["", "draft", "published", "archived", "in_review"].includes(status) || !Number.isSafeInteger(page) || page < 1) throw new Error("Bộ lọc không hợp lệ.");
   const data = await listContent(resource, search.trim(), status, page, user.role === "author" ? user.id : undefined);
-  return plain<{ data: { items: AdminListItem[]; total: number; page: number; perPage: number }; categories: { id: number; name: string }[] }>({ data, categories: resource === "products" ? await listCategories() : [] });
+  const categories = resource === "products" ? await listCategories() : categoryTree(await listPostCategories())
+    .map(({ id, name, ancestors }) => ({ id, name: "— ".repeat(ancestors.length) + name }));
+  return plain<{ data: { items: AdminListItem[]; total: number; page: number; perPage: number }; categories: { id: number; name: string }[] }>({ data, categories });
 }
 
 export async function getAdminContent(token: string, resource: Resource, id: number) {
@@ -120,6 +124,9 @@ export async function saveAdminContent(token: string, resource: Resource, id: nu
     return id;
   } catch (error) {
     if ((error as { code?: string }).code === "ER_DUP_ENTRY") throw new Error("Đường dẫn hoặc mã SKU đã tồn tại.");
+    if (resource === "posts" && (error as { code?: string }).code === "ER_NO_REFERENCED_ROW_2") {
+      throw new Error("Danh mục bài viết đã thay đổi. Hãy tải lại trang và chọn lại danh mục.");
+    }
     throw error;
   }
 }

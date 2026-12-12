@@ -32,11 +32,11 @@ export default function BoLocDanhMuc({ field }: { field: LinhVuc }) {
         <div className="catalog-result-line"><p role="status">Hiển thị {groups.length}/{field.groups.length} nhóm hàng</p>{(query || filter !== "Tất cả") && <button type="button" onClick={reset}>Xóa bộ lọc</button>}</div>
         <p className="catalog-announcement" role="status">{notice}</p>
         {!persistent && <p className="catalog-warning">Trình duyệt đang chặn lưu trữ. Danh sách chỉ được giữ trong phiên mở trang này; hãy sao chép nội dung trước khi đóng.</p>}
-        {groups.length ? <div className="catalog-grid">{groups.map((group) => {
+        {groups.length ? <div className="dk-product-grid catalog-grid">{groups.map((group) => {
           const key = `${field.slug}/${group.id}`;
           const selected = chosen.has(key);
           return <article key={group.id} className={`catalog-card${selected ? " is-selected" : ""}`} id={group.id}>
-            <div className={`catalog-card-image${group.photo ? " is-photo" : ""}`}><Image src={group.image} alt={`${group.name} trong hồ sơ Đan Khuê`} fill sizes="(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 33vw"/></div>
+            <div className={`catalog-card-image${group.photo ? " is-photo" : ""}`}><Image src={group.image} alt={`${group.name} trong hồ sơ Đan Khuê`} fill sizes="(max-width: 600px) 100vw, (max-width: 767px) 50vw, (max-width: 1023px) 33vw, (max-width: 1279px) 25vw, 275px"/></div>
             <div className="catalog-card-copy"><h3>{group.name}</h3><p className="catalog-examples"><span>Loại hàng:</span> {group.examples}</p><div className="catalog-card-action"><button type="button" aria-pressed={selected} aria-label={`${selected ? "Bỏ chọn" : "Thêm vào yêu cầu"}: ${group.name}`} onClick={() => { chonNhom(key); setNotice(`${selected ? "Đã bỏ" : "Đã thêm"} ${group.name} ${selected ? "khỏi" : "vào"} yêu cầu báo giá.`); }}>{selected ? "Đã chọn · Bỏ chọn" : "Thêm vào yêu cầu"}</button></div></div>
           </article>;
         })}</div> : <div className="catalog-empty"><h3>Chưa tìm thấy nhóm phù hợp</h3><p>Thử tên ngắn hơn hoặc bỏ bộ lọc. Nếu bạn đã có ảnh hay mã hàng, Đan Khuê có thể tiếp nhận thông tin để trao đổi.</p><button className="button button-orange" type="button" onClick={reset}>Xem tất cả nhóm hàng</button><a className="text-link" href="https://zalo.me/0989062212" target="_blank" rel="noreferrer">Gửi thông tin qua Zalo</a></div>}

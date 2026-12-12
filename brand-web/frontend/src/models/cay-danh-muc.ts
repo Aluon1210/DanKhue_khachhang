@@ -4,8 +4,14 @@ export type Category = {
   sort_order: number; display_type: "default" | "products" | "children" | "both";
 };
 
+export type CategoryMenuItem = Pick<Category, "id" | "name" | "slug"> & {
+  children: CategoryMenuItem[];
+};
+
+type CategoryNode = Pick<Category, "id" | "parent_id" | "name" | "slug" | "sort_order">;
+
 // Duyệt cây theo thứ tự hiển thị, giữ đường dẫn tổ tiên để lọc cả một nhánh.
-export function categoryTree<T extends Category>(categories: T[]) {
+export function categoryTree<T extends CategoryNode>(categories: T[]) {
   const children = new Map<number | null, T[]>();
   for (const category of categories) {
     const siblings = children.get(category.parent_id) ?? [];
@@ -23,6 +29,20 @@ export function categoryTree<T extends Category>(categories: T[]) {
   }
   visit(null, []);
   return result;
+}
+
+export function categoryMenu(categories: CategoryNode[]) {
+  const menu: CategoryMenuItem[] = [];
+  const items = new Map<number, CategoryMenuItem>();
+
+  for (const { id, name, slug, parent_id } of categoryTree(categories)) {
+    const item: CategoryMenuItem = { id, name, slug, children: [] };
+    const parent = parent_id === null ? undefined : items.get(parent_id);
+    (parent?.children ?? menu).push(item);
+    items.set(id, item);
+  }
+
+  return menu;
 }
 
 export function categorySlug(name: string) {

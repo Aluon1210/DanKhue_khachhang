@@ -38,6 +38,7 @@ function Workspace() {
  {section === "danh-muc" || section === "thuong-hieu" || section === "the" || section === "thuoc-tinh"
  ? loading ? <p role="status">Đang kiểm tra tài khoản…</p> : !access ? <section className="admin-message"><h2>Cần quyền quản lý sản phẩm</h2><Link href="/tai-khoan">Đăng nhập bằng tài khoản nhân viên</Link></section>
  : section === "danh-muc" ? <CategoryManager token={token}/> : <ProductClassification key={section} section={section} token={token}/>
+ : section === "danh-muc-bai-viet" ? loading ? <p role="status">Đang kiểm tra tài khoản…</p> : access ? <CategoryManager key={section} token={token} posts/> : <section className="admin-message"><h2>Cần quyền quản lý danh mục bài viết</h2><Link href="/tai-khoan">Đăng nhập bằng tài khoản nhân viên</Link></section>
  : section === "binh-luan" ? loading ? <p role="status">Đang kiểm tra tài khoản…</p> : token ? <QuanLyBinhLuan token={token}/> : <section className="admin-message"><h2>Cần đăng nhập</h2><Link href="/tai-khoan">Đăng nhập tài khoản quản trị</Link></section>
  : section === "tu-van" ? <DanhSachTuVan token={token}/>
  : section === "bai-viet" || section === "them-bai-viet" || (role === "author" && section === "san-pham")

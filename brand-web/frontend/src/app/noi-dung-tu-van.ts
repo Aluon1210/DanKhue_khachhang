@@ -3,6 +3,7 @@ export const baiTuVan = [
   {
     slug: "chuan-bi-thong-tin-thiet-bi-vat-tu",
     field: "Thiết bị vật tư",
+    image: { src: "/khong-gian-thiet-bi.jpg", alt: "Khu vực trưng bày thiết bị và vật tư tại Đan Khuê" },
     title: "Cần chuẩn bị thông tin gì khi hỏi mua thiết bị vật tư?",
     description: "Một ảnh nhãn máy, mã hàng và quy cách rõ ràng giúp việc trao đổi về vật tư thay thế cụ thể hơn.",
     sections: [
@@ -16,6 +17,7 @@ export const baiTuVan = [
   {
     slug: "lap-danh-sach-van-phong-pham",
     field: "Văn phòng phẩm trọn gói",
+    image: { src: "/khong-gian-van-phong-pham.jpg", alt: "Khu vực trưng bày văn phòng phẩm tại Đan Khuê" },
     title: "Cách lập danh sách văn phòng phẩm theo quy cách và số lượng.",
     description: "Tách rõ khổ giấy, định lượng, cách đóng gói và đơn vị để tránh nhầm khi tổng hợp nhu cầu định kỳ.",
     sections: [
@@ -29,6 +31,7 @@ export const baiTuVan = [
   {
     slug: "doi-chieu-thong-so-bao-ho",
     field: "Bảo hộ lao động",
+    image: { src: "/khong-gian-bao-ho.jpg", alt: "Khu vực trưng bày đồ bảo hộ lao động tại Đan Khuê" },
     title: "Cách đối chiếu thông số sản phẩm bảo hộ theo tài liệu nhà sản xuất.",
     description: "Bắt đầu từ đúng model và hướng dẫn sử dụng, rồi trao đổi với người phụ trách an toàn về điều kiện làm việc.",
     sections: [

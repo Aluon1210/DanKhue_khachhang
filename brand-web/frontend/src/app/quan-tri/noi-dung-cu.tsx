@@ -14,7 +14,7 @@ type DanhSach = { filters: BoLoc; data?: Awaited<ReturnType<typeof listAdminCont
 
 const danhSachHref = "/quan-tri?muc=bai-viet";
 const boLocMacDinh: BoLoc = { search: "", status: "", page: 1 };
-const baiVietTrong = { id: null as number | null, title: "", slug: "", excerpt: "", content: "", status: "draft" };
+const baiVietTrong = { id: null as number | null, title: "", slug: "", excerpt: "", content: "", status: "draft", category_id: "" };
 const trangThai: Record<string, string> = {
   published: "Đã xuất bản",
   draft: "Bản nháp",
@@ -41,6 +41,7 @@ export default function QuanLyBaiViet({ token, role, loading, initialCreate = fa
   const [filters, setFilters] = useState<BoLoc>(boLocMacDinh);
   const [search, setSearch] = useState("");
   const [list, setList] = useState<DanhSach>();
+  const [categories, setCategories] = useState<Awaited<ReturnType<typeof listAdminContent>>["categories"]>();
   const [entry, setEntry] = useState(initialCreate ? { ...baiVietTrong } : null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -52,7 +53,12 @@ export default function QuanLyBaiViet({ token, role, loading, initialCreate = fa
     if (!access) return;
     let active = true;
     listAdminContent(token, "posts", filters.search, filters.status, filters.page)
-      .then(({ data }) => { if (active) setList({ filters, data }); })
+      .then(({ data, categories }) => {
+        if (active) {
+          setList({ filters, data });
+          setCategories(categories);
+        }
+      })
       .catch(cause => {
         if (active) setList({ filters, error: cause instanceof Error ? cause.message : "Không tải được danh sách bài viết." });
       });
@@ -80,6 +86,7 @@ export default function QuanLyBaiViet({ token, role, loading, initialCreate = fa
         excerpt: String(item.excerpt ?? ""),
         content: String(item.content ?? ""),
         status: String(item.status ?? "draft"),
+        category_id: String(item.category_id ?? ""),
       });
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Không mở được bài viết.");
@@ -106,13 +113,13 @@ export default function QuanLyBaiViet({ token, role, loading, initialCreate = fa
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!entry || busy) return;
-    const { id, title, slug, excerpt, status } = entry;
+    const { id, title, slug, excerpt, status, category_id } = entry;
     const content = String(new FormData(event.currentTarget).get("content") ?? "");
     setBusy(true);
     setError("");
     setNotice("");
     try {
-      await saveAdminContent(token, "posts", id, { title, slug, excerpt, content, status });
+      await saveAdminContent(token, "posts", id, { title, slug, excerpt, content, status, category_id });
       setEntry(null);
       setNotice("Đã lưu bài viết.");
       setFilters(current => ({ ...current, page: 1 }));
@@ -185,6 +192,16 @@ export default function QuanLyBaiViet({ token, role, loading, initialCreate = fa
         </section>
       </div>
       <aside className="sp-stack">
+        <section className="sp-box">
+          <label>Danh mục bài viết
+            <select disabled={busy || !categories} value={entry.category_id} onChange={event => setEntry({ ...entry, category_id: event.target.value })}>
+              <option value="">Chưa phân loại</option>
+              {entry.category_id && !categories?.some(category => String(category.id) === entry.category_id) &&
+                <option value={entry.category_id}>Danh mục hiện tại</option>}
+              {categories?.map(category => <option key={category.id} value={category.id}>{category.name}</option>)}
+            </select>
+          </label>
+        </section>
         <section className="sp-box">
           <h2>Xuất bản</h2>
           <label>Trạng thái

@@ -2,17 +2,18 @@
 
 import Image from "next/image";
 import { useEffect, useState, type TransitionEvent } from "react";
-import { listBanners } from "./banner-actions";
+import type { Banner } from "./banner-actions";
 
 const anhMacDinh = [
-  { src: "/khong-gian-trung-bay.jpg", alt: "Không gian trưng bày Đan Khuê", position: "center 52%" },
-  { src: "/khong-gian-bao-ho.jpg", alt: "Khu trưng bày bảo hộ lao động", position: "center 52%" },
-  { src: "/khong-gian-van-phong-pham.jpg", alt: "Khu trưng bày văn phòng phẩm", position: "center 55%" },
+  { src: "/trang-chu-kho-hang.webp", alt: "Minh họa nhân viên kiểm tra hàng trong kho" },
+  { src: "/khong-gian-bao-ho.jpg", alt: "Khu trưng bày bảo hộ lao động" },
+  { src: "/khong-gian-van-phong-pham.jpg", alt: "Khu trưng bày văn phòng phẩm" },
 ];
 
-export default function AnhBanner() {
-  const [anhBanner, datAnhBanner] = useState(anhMacDinh);
-  useEffect(() => { listBanners().then(items => datAnhBanner(items.map(item => ({ src: item.src, alt: item.title, position: "center 52%" })))).catch(() => {}); }, []);
+export default function AnhBanner({ banners }: { banners: Banner[] }) {
+  const anhBanner = banners.length
+    ? [anhMacDinh[0], ...banners.map((item) => ({ src: item.src, alt: item.title }))]
+    : anhMacDinh;
   const [anhHienTai, datAnhHienTai] = useState(0);
   const [huongChuyen, datHuongChuyen] = useState<number | null>(null);
   const [anhDichDen, datAnhDichDen] = useState<number | null>(null);
@@ -65,17 +66,15 @@ export default function AnhBanner() {
     >
       {chiSoAnh.map((index, slide) => {
         const anh = anhBanner[index];
-        return <div className="dk-hero-slide" key={slide}>
+        return <div className="dk-hero-slide" key={slide} aria-hidden={slide !== 1}>
           <Image
             src={anh.src}
             unoptimized={anh.src.startsWith("/api/banner/")}
             alt={anh.alt}
             fill
-            priority={index === anhHienTai}
-            loading={index === anhHienTai ? undefined : "eager"}
+            preload={slide === 1}
             sizes="100vw"
-            className="dk-hero-image"
-            style={{ objectPosition: anh.position }}
+            className={anh.src === anhMacDinh[0].src ? "dk-hero-image home-hero-default" : "dk-hero-image"}
           />
         </div>;
       })}

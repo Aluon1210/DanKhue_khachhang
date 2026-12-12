@@ -28,8 +28,8 @@
 .taxonomy th:first-child:has(input) {width:32px}
 .taxonomy td:last-child,.taxonomy th:last-child {text-align:center}
 .taxonomy tbody tr:nth-child(odd) {background:var(--paper)}
-.taxonomy td:nth-child(3) {min-width:125px}
-.taxonomy td:nth-child(4) {white-space:pre-line}
+.taxonomy-name-cell {min-width:125px}
+.taxonomy-description {white-space:pre-line}
 .taxonomy img,.taxonomy-placeholder {width:38px;height:38px;object-fit:cover;background:var(--tint);border-radius:3px}
 .taxonomy-placeholder {display:grid;place-items:center;color:var(--muted)}
 .taxonomy .taxonomy-name,.taxonomy-row-actions button {padding:0;border:0;background:transparent;text-align:left}

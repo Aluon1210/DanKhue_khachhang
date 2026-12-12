@@ -13,8 +13,10 @@ export type SanPhamTrangChu = {
   image_id: number | null;
 };
 
-export async function laySanPhamTrangChu(): Promise<SanPhamTrangChu[]> {
-  const [rows] = await db.execute<RowDataPacket[]>(`
+export async function laySanPhamTrangChu(categoryIds: number[]): Promise<SanPhamTrangChu[]> {
+  if (categoryIds.length === 0) return [];
+
+  const [rows] = await db.query<RowDataPacket[]>(`
     SELECT p.id,p.name,p.slug,p.sku,p.short_description,p.pricing_mode,p.unit,
       CAST(CASE WHEN p.pricing_mode='fixed'
         THEN COALESCE(p.sale_price_vnd,p.price_vnd) ELSE NULL END AS CHAR) price_vnd,
@@ -28,10 +30,13 @@ export async function laySanPhamTrangChu(): Promise<SanPhamTrangChu[]> {
       ORDER BY cover.is_cover DESC,cover.sort_order,cover.id
       LIMIT 1
     )
-    WHERE p.status='published'
+    WHERE p.status='published' AND (p.category_id IN (?) OR EXISTS (
+      SELECT 1 FROM product_category_links l
+      WHERE l.product_id=p.id AND l.category_id IN (?)
+    ))
     ORDER BY COALESCE(p.published_at,p.created_at) DESC,p.id DESC
-    LIMIT 15
-  `);
+    LIMIT 12
+  `, [categoryIds, categoryIds]);
 
   return rows.map((row) => {
     const price = row.price_vnd === null ? null : Number(row.price_vnd);

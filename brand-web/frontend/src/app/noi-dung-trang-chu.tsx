@@ -21,8 +21,8 @@ const mauMoTa = thuBaoGia("Nhờ đối chiếu sản phẩm cần tìm", "Kính
 export function NhomHangTieuBieu() {
   return <section className="featured-groups section" id="danh-muc"><div className="container">
     <div className="section-heading"><h2>Nhóm hàng<br/>tiêu biểu.</h2><p>Từ danh mục trong hồ sơ Đan Khuê. Chọn nhóm phù hợp để tìm hiểu và trao đổi quy cách cụ thể.</p></div>
-    <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">{nhomHang.map((nhom) => <div className="col" key={nhom.name}><article className="card h-100 featured-item">
-      <Link href={nhom.href} className="featured-image" aria-label={`Khám phá danh mục ${nhom.name}`}><Image src={nhom.image} alt={nhom.alt} fill sizes="(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 30vw" /></Link>
+    <div className="dk-product-grid">{nhomHang.map((nhom) => <div className="col" key={nhom.name}><article className="card h-100 featured-item">
+      <Link href={nhom.href} className="featured-image" aria-label={`Khám phá danh mục ${nhom.name}`}><Image src={nhom.image} alt={nhom.alt} fill sizes="(max-width: 767px) 50vw, (max-width: 1023px) 33vw, (max-width: 1279px) 25vw, 275px" /></Link>
       <div className="card-body featured-copy d-flex flex-column"><h3 className="card-title"><Link href={nhom.href}>{nhom.name}</Link></h3><p className="card-text">{nhom.description}</p><div className="featured-links mt-auto"><a href="#bao-gia" className="btn btn-outline-primary">Liên hệ nhận giá</a><a className="source-link" href={`/ho-so-dan-khue.pdf#page=${nhom.page}`} target="_blank" rel="noreferrer" aria-label={`Nguồn nhóm ${nhom.name}, hồ sơ trang ${nhom.page}`}>Hồ sơ tr. {nhom.page}</a></div></div>
     </article></div>)}</div>
     <p className="catalog-note">Các mục trên là nhóm hàng, không phải từng mã sản phẩm. Quy cách, đơn vị tính và tình trạng hàng được xác nhận khi báo giá.</p>

@@ -5,7 +5,7 @@ import { Icon, type IconName } from "./bieu-tuong";
 export const sections = {
   faq: "Câu hỏi thường gặp",
   banner: "Banner trang chủ", "san-pham": "Tất cả sản phẩm", "them-san-pham": "Thêm sản phẩm", "thuong-hieu": "Thương hiệu", "danh-muc": "Danh mục", "the": "Thẻ", "thuoc-tinh": "Thuộc tính", "bien-the": "Biến thể sản phẩm",
-  "bai-viet": "Tất cả bài viết", "them-bai-viet": "Thêm bài viết", "tu-van": "Yêu cầu tư vấn", "binh-luan": "Bình luận",
+  "bai-viet": "Tất cả bài viết", "them-bai-viet": "Thêm bài viết", "danh-muc-bai-viet": "Danh mục bài viết", "tu-van": "Yêu cầu tư vấn", "binh-luan": "Bình luận",
 };
 export type Section = keyof typeof sections;
 type Entry = { icon: IconName; key: Section } | { icon: IconName; label: string };
@@ -21,7 +21,7 @@ export function AdminNavigation({ section, name }: { section: Section; name: str
   const productActive = productLinks.some(key=>key===section);
   const [expanded,setExpanded] = useState<boolean | null>(null);
   const showProducts = expanded ?? productActive;
-  const postLinks = ["bai-viet","them-bai-viet"] as const;
+  const postLinks = ["bai-viet","them-bai-viet","danh-muc-bai-viet"] as const;
   const postActive = postLinks.some(key=>key===section);
   const [postsExpanded,setPostsExpanded] = useState<boolean | null>(null);
   const showPosts = postsExpanded ?? postActive;
@@ -42,7 +42,6 @@ export function AdminNavigation({ section, name }: { section: Section; name: str
             <button type="button" aria-controls="desk-post-links" aria-expanded={showPosts} onClick={()=>setPostsExpanded(!showPosts)}><Icon name={entry.icon}/>Bài viết<Icon name="chevron" size={15}/></button>
             <ul hidden={!showPosts} id="desk-post-links">
               {postLinks.map(key=><li key={key}><Link href={"/quan-tri?muc="+key} aria-current={section===key?"page":undefined} onClick={()=>{setOpen(false);setPostsExpanded(true)}}>{sections[key]}</Link></li>)}
-              <li><button type="button" disabled><Icon name="folder"/>Danh mục bài viết<small>Sắp có</small></button></li>
             </ul>
           </div>
           : "key" in entry

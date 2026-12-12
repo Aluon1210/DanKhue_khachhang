@@ -32,7 +32,11 @@ export async function createContent(resource: Resource, values: ContentInput, us
     const [result] = await db.execute<ResultSetHeader>("INSERT INTO products (category_id,sku,name,slug,short_description,description,unit,pricing_mode,price_vnd,sale_price_vnd,stock_status,status,published_at,created_by,updated_by) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,IF(?='published',NOW(),NULL),?,?)", [values.category_id, values.sku, values.name, values.slug, values.short_description, values.description, values.unit, values.pricing_mode, values.price_vnd, values.sale_price_vnd, values.stock_status, values.status, values.status, userId, userId]);
     return result.insertId;
   }
-  const [result] = await db.execute<ResultSetHeader>("INSERT INTO posts (author_id,title,slug,excerpt,content,status,published_at,created_at,updated_at) VALUES (?,?,?,?,?,?,IF(?='published',NOW(),NULL),NOW(),NOW())", [userId, values.title, values.slug, values.excerpt, values.content, values.status, values.status]);
+  const category = Object.hasOwn(values, "category_id") ? { category_id: values.category_id } : {};
+  const [result] = await db.query<ResultSetHeader>(
+    "INSERT INTO posts SET ?, published_at=IF(?='published',NOW(),NULL), created_at=NOW(), updated_at=NOW()",
+    [{ author_id: userId, title: values.title, slug: values.slug, excerpt: values.excerpt, content: values.content, status: values.status, ...category }, values.status],
+  );
   return result.insertId;
 }
 
@@ -40,7 +44,11 @@ export async function updateContent(resource: Resource, id: number, values: Cont
   if (resource === "products") {
     await db.execute("UPDATE products SET category_id=?,sku=?,name=?,slug=?,short_description=?,description=?,unit=?,pricing_mode=?,price_vnd=?,sale_price_vnd=?,stock_status=?,status=?,published_at=CASE WHEN ?='published' THEN COALESCE(published_at,NOW()) ELSE NULL END,updated_by=? WHERE id=?", [values.category_id, values.sku, values.name, values.slug, values.short_description, values.description, values.unit, values.pricing_mode, values.price_vnd, values.sale_price_vnd, values.stock_status, values.status, values.status, userId, id]);
   } else {
-    await db.execute("UPDATE posts SET title=?,slug=?,excerpt=?,content=?,status=?,published_at=CASE WHEN ?='published' THEN COALESCE(published_at,NOW()) ELSE NULL END WHERE id=?", [values.title, values.slug, values.excerpt, values.content, values.status, values.status, id]);
+    const category = Object.hasOwn(values, "category_id") ? { category_id: values.category_id } : {};
+    await db.query(
+      "UPDATE posts SET ?, published_at=CASE WHEN ?='published' THEN COALESCE(published_at,NOW()) ELSE NULL END WHERE id=?",
+      [{ title: values.title, slug: values.slug, excerpt: values.excerpt, content: values.content, status: values.status, ...category }, values.status, id],
+    );
   }
 }
 

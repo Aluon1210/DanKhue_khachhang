@@ -225,7 +225,7 @@ export default function GioHang() {
   }
 
   return (
-    <main id="noi-dung-gio-hang" className="cart-page">
+    <main id="noi-dung" tabIndex={-1} className="cart-page">
       <div className="cart-shell container">
         <div className="cart-heading">
           <div>
