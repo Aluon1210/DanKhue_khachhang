@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import DieuHuongChung from "../dieu-huong-chung";
@@ -18,7 +19,13 @@ export default function KhungKhachHang({ children }: { children: ReactNode }) {
       <div className="dk-site-content">{children}</div>
       <footer className="dk-footer">
         <div className="dk-container dk-footer-grid">
-          <div><Link className="dk-brand" href="/"><span className="dk-mark">ĐK</span> ĐAN KHUÊ</Link><p>Công ty Cổ phần Bảo hộ và Thiết bị Đan Khuê</p></div>
+          <div>
+            <Link className="dk-brand" href="/">
+              <Image className="dk-logo" src="/logo-dan-khue-khien.png" alt="" width={44} height={44} />
+              ĐAN KHUÊ
+            </Link>
+            <p>Công ty Cổ phần Bảo hộ và Thiết bị Đan Khuê</p>
+          </div>
           <div><strong>Giải pháp</strong>{giaiPhap.map(([slug, title]) => <Link key={slug} href={`/danh-muc/${slug}`}>{title}</Link>)}</div>
           <div><strong>Về Đan Khuê</strong><Link href="/#ve-dan-khue">Giới thiệu</Link><a href="/ho-so-dan-khue.pdf">Hồ sơ năng lực</a></div>
           <div><strong>Hỗ trợ</strong><Link href="/#cau-hoi">Câu hỏi thường gặp</Link><Link href="/yeu-cau-bao-gia">Yêu cầu báo giá</Link></div>

@@ -1,7 +1,7 @@
 import type { RowDataPacket } from "mysql2";
 import sanitizeHtml from "sanitize-html";
 import { db } from "@/lib/co-so-du-lieu";
-import { cleanDescription } from "./lam-sach-mo-ta";
+import { cleanArticleContent, cleanDescription } from "./lam-sach-mo-ta";
 
 interface BaiVietCongKhai extends RowDataPacket {
   slug: string;
@@ -23,9 +23,8 @@ function duongDanAnh(value: string | null) {
   return url && ["http:", "https:"].includes(url.protocol) && !url.username && !url.password ? url.href : null;
 }
 
-function hienThiBaiViet(bai: BaiVietCongKhai) {
+function hienThiBaiViet(bai: BaiVietCongKhai, content = cleanDescription(bai.content)) {
   const isHtml = /<[!/?a-z]/i.test(bai.content);
-  const content = cleanDescription(bai.content);
   let firstImage: { src: string; alt: string } | undefined;
   sanitizeHtml(content, {
     allowedTags: [],
@@ -61,7 +60,7 @@ export async function layBaiVietDaXuatBan(categoryIds?: number[]) {
      ORDER BY published_at DESC, id DESC`,
     categoryIds ? [categoryIds] : [],
   );
-  return rows.map(hienThiBaiViet);
+  return rows.map((bai) => hienThiBaiViet(bai));
 }
 
 export async function layChiTietBaiViet(slug: string) {
@@ -69,5 +68,18 @@ export async function layChiTietBaiViet(slug: string) {
     `SELECT ${cotBaiViet} FROM posts WHERE status = 'published' AND slug = ? LIMIT 1`,
     [slug],
   );
-  return rows[0] ? hienThiBaiViet(rows[0]) : null;
+  const bai = rows[0];
+  if (!bai) return null;
+
+  const { content, mucLuc } = cleanArticleContent(bai.content);
+  return { ...hienThiBaiViet(bai, content), mucLuc };
+}
+
+export async function layBaiVietDocTiep(slug: string) {
+  const [rows] = await db.execute<BaiVietCongKhai[]>(
+    `SELECT ${cotBaiViet} FROM posts WHERE status = 'published' AND slug <> ?
+     ORDER BY published_at DESC, id DESC LIMIT 2`,
+    [slug],
+  );
+  return rows.map((bai) => hienThiBaiViet(bai));
 }

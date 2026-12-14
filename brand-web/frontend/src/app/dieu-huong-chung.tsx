@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FocusEvent } from "react";
@@ -37,11 +38,13 @@ export default function DieuHuongChung() {
   }, []);
 
   useEffect(() => {
-    function closeOnOutsideClick(event: MouseEvent) {
-      if (!accountMenuRef.current?.contains(event.target as Node)) setAccountOpen(false);
+    function closeOnOutsidePress(event: PointerEvent) {
+      const target = event.target as Node;
+      if (!accountMenuRef.current?.contains(target)) setAccountOpen(false);
+      if (!mobileMenuRef.current?.contains(target)) closeMobileMenu();
     }
-    document.addEventListener("mousedown", closeOnOutsideClick);
-    return () => document.removeEventListener("mousedown", closeOnOutsideClick);
+    document.addEventListener("pointerdown", closeOnOutsidePress);
+    return () => document.removeEventListener("pointerdown", closeOnOutsidePress);
   }, []);
 
   useEffect(() => {
@@ -90,7 +93,7 @@ export default function DieuHuongChung() {
     <header className="dk-header">
       <div className="dk-container dk-header-inner">
         <Link className="dk-brand" href="/" aria-label="Đan Khuê, trang chủ">
-          <span className="dk-mark">ĐK</span>
+          <Image className="dk-logo" src="/logo-dan-khue-khien.png" alt="" width={52} height={52} loading="eager" />
           <span>ĐAN KHUÊ<small>Bảo hộ lao động</small></span>
         </Link>
         <nav className="dk-desktop-nav" aria-label="Điều hướng chính">
@@ -118,27 +121,44 @@ export default function DieuHuongChung() {
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L20.5 8H7" /><circle cx="10" cy="19" r="1" /><circle cx="18" cy="19" r="1" /></svg>
             {items.length > 0 && <span className="dk-cart-count" aria-hidden="true">{items.length}</span>}
           </Link>
-          <Link className="dk-search-button" href="/tim-kiem" aria-label="Tìm hàng" title="Tìm hàng">
+          <Link className="dk-search-button" href="/tim-kiem" aria-label="Tìm kiếm">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="10.8" cy="10.8" r="6.3" />
-              <path d="m15.4 15.4 4.2 4.2" />
+              <circle cx="10.5" cy="10.5" r="6.5" />
+              <path d="m15.1 15.1 5 5" />
             </svg>
+            <span>Tìm kiếm</span>
           </Link>
           <Link className="dk-button" href="/yeu-cau-bao-gia">
             Yêu cầu báo giá <span>→</span>
           </Link>
         </div>
-        <details className="dk-mobile-menu" ref={mobileMenuRef}>
-          <summary>Menu</summary>
-          <nav aria-label="Điều hướng chính trên điện thoại">
+        <details
+          className="dk-mobile-menu"
+          ref={mobileMenuRef}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) closeMobileMenu();
+          }}
+          onKeyDown={(event) => {
+            if (event.key !== "Escape" || !event.currentTarget.open) return;
+            event.preventDefault();
+            closeMobileMenu();
+            event.currentTarget.querySelector("summary")?.focus();
+          }}
+        >
+          <summary aria-label="Menu điều hướng">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path className="dk-menu-open-icon" d="M4 6h16M4 12h16M4 18h16" />
+              <path className="dk-menu-close-icon" d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </summary>
+          <nav aria-label="Điều hướng chính thu gọn">
             <Link href="/" onClick={closeMobileMenu}>Trang chủ</Link>
             <Link href="/#ve-dan-khue" onClick={closeMobileMenu}>Về Đan Khuê</Link>
             <Link href="/#giai-phap" onClick={closeMobileMenu}>Giải pháp</Link>
             <MenuDanhMuc {...productMenu} onNavigate={closeMobileMenu} />
             <MenuDanhMuc {...postMenu} onNavigate={closeMobileMenu} />
             <Link href="/#cau-hoi" onClick={closeMobileMenu}>Hỗ trợ</Link>
-            <Link href="/tai-khoan" onClick={closeMobileMenu}>Tài khoản</Link>
-            <Link href="/gio-hang" onClick={closeMobileMenu}>Giỏ hàng{items.length > 0 ? ` (${items.length})` : ""}</Link>
+            <Link className="dk-mobile-account" href="/tai-khoan" onClick={closeMobileMenu}>Tài khoản</Link>
             <Link className="dk-mobile-quote" href="/yeu-cau-bao-gia" onClick={closeMobileMenu}>Yêu cầu báo giá</Link>
           </nav>
         </details>

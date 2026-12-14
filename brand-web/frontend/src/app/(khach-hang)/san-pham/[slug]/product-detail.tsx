@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { useCart } from "@/app/gio-hang";
 import { tinhDonGiaBaoGia, tinhGiaBaoGia } from "@/models/bao-gia";
 import type { SanPhamChiTiet } from "@/models/san-pham-chi-tiet";
@@ -39,14 +40,12 @@ export default function ChiTietSanPham({ product, children }: { product: SanPham
   const quoteDialogRef = useRef<ProductQuoteHandle>(null);
   const imageDialogRef = useRef<HTMLDialogElement>(null);
   const detailRef = useRef<HTMLDivElement>(null);
-  const primarySlotRef = useRef<HTMLDivElement>(null);
-  const cartFeedbackRef = useRef<HTMLDivElement>(null);
+  const addCartButtonRef = useRef<HTMLButtonElement>(null);
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const [activeTab, setActiveTab] = useState(product.description ? "description" : "specs");
   const [shareNotice, setShareNotice] = useState("");
   const { add: addCart } = useCart();
-  const [cartNotice, setCartNotice] = useState("");
-  const [cartFeedbackVersion, setCartFeedbackVersion] = useState(0);
+  const [cartFeedback, setCartFeedback] = useState<{ target: HTMLElement; message: string; version: number } | null>(null);
   const [cartError, setCartError] = useState("");
   const [variantId, setVariantId] = useState<number | null>(() =>
     product.variants.find((variant) => variant.is_default)?.id ?? product.variants[0]?.id ?? null,
@@ -97,15 +96,6 @@ export default function ChiTietSanPham({ product, children }: { product: SanPham
   ];
   const visibleTab = tabs.some((tab) => tab.id === activeTab) ? activeTab : tabs[0].id;
 
-  useEffect(() => {
-    const feedback = cartFeedbackRef.current;
-    const toolbar = primarySlotRef.current;
-    if (feedback && toolbar && getComputedStyle(toolbar).position === "fixed"
-      && feedback.getBoundingClientRect().bottom > toolbar.getBoundingClientRect().top) {
-      feedback.scrollIntoView({ block: "nearest" });
-    }
-  }, [cartFeedbackVersion]);
-
   function changeImage(offset: number) {
     setActiveImage((current) => (current + offset + product.images.length) % product.images.length);
   }
@@ -116,9 +106,9 @@ export default function ChiTietSanPham({ product, children }: { product: SanPham
 
   // Giỏ hàng gom nhu cầu báo giá, giữ riêng từng quy cách và số lượng đã chọn.
   function addToCart() {
-    setCartNotice("");
     setCartError("");
     if (pricingMode === "fixed" && unitPrice === undefined) {
+      setCartFeedback(null);
       setCartError("Sản phẩm chưa có giá bán được xác nhận. Vui lòng yêu cầu báo giá.");
       return;
     }
@@ -133,9 +123,11 @@ export default function ChiTietSanPham({ product, children }: { product: SanPham
         ...(pricingMode === "fixed" && unitPrice !== undefined ? { unitPrice } : {}),
         ...(variant ? { variantName: variant.name } : {}),
       }, quantity);
-      setCartNotice(`Đã thêm ${money.format(quantity)} ${unit} ${product.name}${variant ? ` · ${variant.name}` : ""} vào giỏ hàng.${pricingMode === "quote" ? " Giá sẽ được xác nhận khi gửi yêu cầu báo giá." : ""}`);
-      setCartFeedbackVersion((current) => current + 1);
+      const target = document.body;
+      const message = "Thêm sản phẩm vào giỏ hàng thành công";
+      setCartFeedback((current) => ({ target, message, version: (current?.version ?? 0) + 1 }));
     } catch (error) {
+      setCartFeedback(null);
       setCartError(error instanceof Error ? error.message : "Chưa lưu được giỏ hàng. Vui lòng thử lại.");
     }
   }
@@ -242,7 +234,7 @@ export default function ChiTietSanPham({ product, children }: { product: SanPham
           <select id="product-variant" value={variant.id} onChange={(event) => {
             setVariantId(Number(event.target.value));
             setNotice("");
-            setCartNotice("");
+            setCartFeedback(null);
             setCartError("");
           }}>
             {product.variants.map((item) => <option key={item.id} value={item.id}>
@@ -277,11 +269,10 @@ export default function ChiTietSanPham({ product, children }: { product: SanPham
         {total !== null && Number.isSafeInteger(total) && <p className="product-subtotal"><span>Tạm tính · {money.format(quantity)} {unit}</span><strong>{displayMoney(total)}</strong></p>}
 
         <div className="product-detail-actions">
-          <div className="product-primary-slot" ref={primarySlotRef}><button type="button" className="button button-orange product-primary-action" onClick={openQuote}><BieuTuong name="quote"/>Yêu cầu báo giá sỉ</button></div>
-          <button type="button" className="button button-outline-dark product-add-cart" disabled={!validQuantity} onClick={addToCart}><BieuTuong name="cart"/>Thêm vào giỏ hàng</button>
+          <div className="product-primary-slot"><button type="button" className="button button-orange product-primary-action" onClick={openQuote}><BieuTuong name="quote"/>Yêu cầu báo giá sỉ</button></div>
+          <button ref={addCartButtonRef} type="button" className="button button-outline-dark product-add-cart" disabled={!validQuantity} onClick={addToCart}><BieuTuong name="cart"/>Thêm vào giỏ hàng</button>
           {pricingMode === "quote" && quoteBase && <button type="button" className="button button-outline-dark product-save-quote" disabled={!validQuantity || !quotePrice} onClick={addToQuoteList}><BieuTuong name="list"/>Lưu vào bảng báo giá</button>}
         </div>
-        {cartNotice && <div className="product-cart-feedback" ref={cartFeedbackRef}><p key={cartFeedbackVersion} role="status">{cartNotice}</p><Link href="/gio-hang">Xem giỏ hàng<BieuTuong name="right"/></Link></div>}
         {cartError && <p className="product-quote-error" role="alert">{cartError}</p>}
         {notice && <p className="product-detail-status" role="status">{notice}</p>}
         <Link className="product-return-link" href="/bao-gia-san-pham#quote-summary-heading">
@@ -290,6 +281,20 @@ export default function ChiTietSanPham({ product, children }: { product: SanPham
         <p className="product-detail-disclaimer">Điều kiện cung ứng, thuế và giao nhận cần được xác nhận trước khi chốt đơn.</p>
       </div>
     </section>
+
+    {cartFeedback && createPortal(
+      <div className="dk-cart-feedback-viewport" aria-live="polite" aria-atomic="true">
+        <div className="dk-cart-feedback" key={cartFeedback.version}>
+          <p>{cartFeedback.message}</p>
+          <Link href="/gio-hang">Xem giỏ hàng<BieuTuong name="right"/></Link>
+          <button type="button" aria-label="Đóng thông báo" onClick={() => {
+            setCartFeedback(null);
+            addCartButtonRef.current?.focus({ preventScroll: true });
+          }}><BieuTuong name="close"/></button>
+        </div>
+      </div>,
+      cartFeedback.target,
+    )}
 
     <div className="product-detail-secondary">
       <div className="product-information" ref={detailRef}>

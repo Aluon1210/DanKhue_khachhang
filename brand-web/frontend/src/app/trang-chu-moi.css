@@ -36,30 +36,85 @@
 @media(max-width:767px){.dk-solution-image,.dk-faq-image{min-height:0}.dk-about-image{height:auto}}
 
 /* Dải giải pháp: chọn một ảnh để mở rộng nội dung ngay trên ảnh. */
-.dk-solution-strip{display:flex;gap:14px;height:clamp(560px,76svh,720px)}
-.dk-solution-panel{position:relative;flex:0 0 clamp(80px,7vw,104px);min-width:0;overflow:visible;border-radius:10px;transition:flex .55s cubic-bezier(.22,1,.36,1)}
-.dk-solution-panel-content{position:absolute;inset:0;z-index:1;overflow:hidden;border-radius:inherit;background:#0d344b}
-.dk-solution-panel:not(.is-active){border-radius:calc(clamp(80px,7vw,104px)/2)}
-.dk-solution-panel.is-active{flex:1 0 0;border-radius:calc(clamp(80px,7vw,104px)/2);}
+.dk-solution-strip { display: flex; gap: 14px; height: clamp(400px, 57svh, 550px); }
+.dk-solution-panel {
+  position: relative;
+  flex: 0 0 clamp(80px, 7vw, 104px);
+  min-width: 0;
+  border-radius: var(--home-card-radius);
+  box-shadow: var(--home-shadow);
+  transition: flex .55s cubic-bezier(.22, 1, .36, 1);
+}
+.dk-solution-panel.is-preview-previous { order: 0; }
+.dk-solution-panel.is-active { order: 1; }
+.dk-solution-panel.is-preview-next { order: 2; }
+.dk-solution-panel.is-hidden { display: none; }
+.dk-solution-panel.is-preview-previous,
+.dk-solution-panel.is-preview-next { animation: dk-solution-preview-in .24s ease-out both; }
+@keyframes dk-solution-preview-in { from { opacity: .35; } to { opacity: 1; } }
+.dk-solution-panel-content{position:absolute;inset:0;z-index:1;overflow:hidden;border-radius:inherit;background:var(--home-navy)}
+.dk-solution-panel.is-active{flex:1 0 0}
 .dk-solution-panel-content>img{object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1)}
 .dk-solution-panel.is-active .dk-solution-panel-content>img{transform:scale(1.03)}
 .dk-solution-select{position:absolute;inset:0;z-index:2;width:100%;height:100%;border:0;background:transparent;cursor:pointer}
 .dk-solution-select:focus-visible{outline:3px solid #ff942f;outline-offset:-5px}
-.dk-solution-overlay{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(0,0,0,.34),rgba(0,0,0,.02) 68%,transparent)}
+.dk-solution-overlay{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgb(9 23 71 / 94%),rgb(9 23 71 / 35%) 52%,transparent 85%)}
 .dk-solution-caption{position:absolute;z-index:3;left:28px;right:24px;bottom:28px;color:#fff;pointer-events:none;display:grid;grid-template-columns:min-content minmax(0,1fr);align-items:end;column-gap:18px}
 .dk-solution-panel:not(.is-active) .dk-solution-caption{left:50%;right:auto;display:block;transform:translateX(-50%)}
 .dk-solution-caption h3{grid-column:1;grid-row:1 / span 2;writing-mode:vertical-rl;transform:rotate(180deg);font-size:clamp(17px,1.5vw,23px);line-height:1.3;font-weight:700;margin:0}
 .dk-solution-caption p{grid-column:2;grid-row:1;max-width:50ch;color:#e6eef1;font-size:13px;line-height:1.6;margin:0 0 8px}
-.dk-solution-caption a{grid-column:2;grid-row:2;display:inline-block;justify-self:start;color:#ff9b4c;font-size:13px;font-weight:700;pointer-events:auto;padding:6px 0}
+.dk-solution-caption a{grid-column:2;grid-row:2;display:inline-flex;align-items:center;min-height:44px;justify-self:start;color:var(--dk-orange-hover);font-weight:700;pointer-events:auto}
 .dk-solution-panel.is-active .dk-solution-caption{grid-template-columns:minmax(0,1fr);align-items:start;justify-items:start;row-gap:7px;text-align:left}
 .dk-solution-panel.is-active .dk-solution-caption h3{grid-column:1;grid-row:1;justify-self:start;writing-mode:horizontal-tb;transform:none;font-size:clamp(21px,2vw,30px)}
 .dk-solution-panel.is-active .dk-solution-caption p{grid-column:1;grid-row:2;margin:0}
 .dk-solution-panel.is-active .dk-solution-caption a{grid-column:1;grid-row:3;justify-self:start}
 .dk-solution-caption a:hover{text-decoration:underline}
 .dk-solution-caption a span{margin-left:8px}
-@media(max-width:767px){.dk-solution-strip{height:min(68svh,620px);min-height:460px;gap:8px}.dk-solution-panel.is-active{flex:0 0 min(86vw,440px)}.dk-solution-panel:not(.is-active){border-radius:31px}.dk-solution-caption{left:14px;right:12px;bottom:18px;column-gap:12px}.dk-solution-caption h3{font-size:14px;overflow-wrap:anywhere}.dk-solution-caption p{font-size:12px;line-height:1.45}.dk-solution-panel:not(.is-active) .dk-solution-caption{left:50%;right:auto;bottom:18px}}
-@media(prefers-reduced-motion:reduce){.dk-solution-panel,.dk-solution-panel-content>img{transition:none}}
-@media(max-width:767px){.dk-solution-strip{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#f47721 #e5edef}.dk-solution-panel{flex:0 0 62px}}
+@media(max-width:767px){
+  .dk-solution-strip {
+    --solution-preview-width: clamp(40px, 13.333vw, 56px);
+    --solution-panel-radius: calc(var(--solution-preview-width) / 2);
+    display: grid;
+    grid-template-columns: var(--solution-preview-width) minmax(0, 1fr) var(--solution-preview-width);
+    grid-template-areas: "previous main next";
+    height: clamp(265px, 76vw, 340px);
+    gap: 10px;
+    overflow: hidden;
+  }
+  .dk-solution-panel { min-height: 0; }
+  .dk-solution-panel.is-active { grid-area: main; flex: none; }
+  .dk-solution-panel.is-preview-previous { grid-area: previous; }
+  .dk-solution-panel.is-preview-next { grid-area: next; }
+  .dk-solution-caption { left: 14px; right: 12px; bottom: 12px; column-gap: 12px; }
+  .dk-solution-caption h3 { font-size: 14px; overflow-wrap: anywhere; }
+  .dk-solution-caption p { line-height: 1.45; }
+  .dk-solution-panel.is-preview-previous .dk-solution-caption,
+  .dk-solution-panel.is-preview-next .dk-solution-caption {
+    left: 50%;
+    right: auto;
+    bottom: 12px;
+    transform: translateX(-50%);
+  }
+  .dk-solution-panel.is-preview-previous .dk-solution-caption h3,
+  .dk-solution-panel.is-preview-next .dk-solution-caption h3 {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 11px;
+    line-height: 1.2;
+  }
+  .dk-solution-panel.is-preview-previous .dk-solution-panel-content,
+  .dk-solution-panel.is-preview-next .dk-solution-panel-content,
+  .dk-solution-panel.is-active .dk-solution-panel-content,
+  .dk-solution-panel.is-preview-previous,
+  .dk-solution-panel.is-preview-next,
+  .dk-solution-panel.is-active { border-radius: var(--solution-panel-radius); }
+  .dk-solution-panel.is-active .dk-solution-caption p { display: none; }
+  .dk-solution-overlay { background: linear-gradient(0deg, rgb(9 23 71 / 98%) 12%, rgb(9 23 71 / 72%) 55%, transparent 94%); }
+}
+@media(prefers-reduced-motion:reduce){
+  .dk-solution-panel,.dk-solution-panel-content>img{transition:none}
+  .dk-solution-panel.is-preview-previous,.dk-solution-panel.is-preview-next{animation:none}
+}
 
 /* Phần mở đầu lấp đầy khung nhìn cùng thanh điều hướng và danh mục. */
 @media(min-width:768px){
@@ -106,27 +161,44 @@
 }
 
 /* Biểu mẫu tư vấn trên ảnh nền trước chân trang. */
-.dk-consult{position:relative;padding:75px 24px;background:linear-gradient(rgba(4,31,47,.87),rgba(4,31,47,.9)),url('/khong-gian-trung-bay.jpg') center 54%/cover;color:#fff}
-.dk-consult-inner{width:min(720px,100%);margin:auto}
-.dk-consult h2{text-align:center;font-size:clamp(28px,3vw,36px);font-weight:700;margin:0 0 10px}
-.dk-consult-inner>p{text-align:center;color:#dbe8ed;font-size:14px;line-height:1.6;margin:0 0 28px}
-.dk-consult-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.dk-consult label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
-.dk-consult label span{color:#ffa15b}
-.dk-consult input{display:block;width:100%;min-height:50px;border:1px solid #d2dce1;border-radius:6px;background:#fff;color:#102b3c;padding:12px 14px;font-size:14px}
-.dk-consult input:focus-visible,.dk-consult button:focus-visible{outline:3px solid #ffae68;outline-offset:3px}
-.dk-consult button{width:100%;min-height:50px;margin-top:16px;border:0;border-radius:6px;background:#f47721;color:#fff;font-size:14px;font-weight:700;cursor:pointer;transition:background .2s}
-.dk-consult button:hover{background:#d95e0c}
-.dk-consult button span{margin-left:12px}
-.dk-consult .dk-consult-note{color:#e1ebef;font-size:12px;line-height:1.6;text-align:center;margin:14px 0 0}
-@media(max-width:575px){.dk-consult{padding:55px 18px}.dk-consult-fields{grid-template-columns:1fr;gap:14px}}
-
-/* Giữ ảnh CTA sáng và tạo nền riêng cho biểu mẫu để chữ dễ đọc. */
-.dk-consult{background: url('/khong-gian-trung-bay.jpg') center 54%/cover}
-.dk-consult-inner{padding:32px;border:1px solid rgba(255,255,255,.58);border-radius:10px;background:rgba(255,255,255,.78);backdrop-filter:blur(3px);color:#102b3c;}
-.dk-consult-inner>p,.dk-consult .dk-consult-note{color:#526774}
-.dk-consult label span{color:#d95e0c}
-@media(max-width:575px){.dk-consult-inner{padding:24px 20px}}
+.dk-consult {
+  padding-block: var(--home-section-gap);
+  color: #fff;
+  background: linear-gradient(rgb(9 23 71 / 66%), rgb(9 23 71 / 77%)),
+    url('/khong-gian-trung-bay.jpg') center 54% / cover var(--home-navy);
+}
+.dk-consult-inner {
+  width: min(720px, calc(100% - 2 * var(--dk-content-gutter)));
+  margin: 0 auto;
+  padding: clamp(18px, 3vw, 36px);
+}
+.home-section.dk-consult h2 { color: inherit; }
+.dk-consult-inner > p { margin: 8px 0 var(--home-heading-gap); }
+.dk-consult-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+.dk-consult label { display: block; margin-bottom: 6px; font-weight: 700; }
+.dk-consult label span { color: #ffe4c2; }
+.dk-consult input {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #8594bf;
+  border-radius: var(--dk-button-radius);
+  background: var(--home-card);
+  color: var(--home-ink);
+}
+.dk-consult :is(input, button):focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.dk-consult button { width: 100%; margin-top: 16px; }
+.dk-consult button:disabled { cursor: wait; }
+.dk-consult-note { margin: 12px 0 0; line-height: 1.55; }
+@media (max-width: 575px) {
+  .dk-consult-inner { padding: 14px; }
+  .dk-consult-fields { grid-template-columns: 1fr; gap: 9px; }
+  .dk-consult label { margin-bottom: 4px; }
+  .dk-consult input { min-height: 44px; }
+  .dk-consult button { margin-top: 12px; }
+  .dk-consult-note { margin-top: 8px; }
+}
 
 /* Thẻ nhóm hàng chuyển động khi cuộn đến, nội dung vẫn hiện nếu không hỗ trợ animation. */
 @keyframes dk-product-reveal{from{opacity:.5;transform:translateY(38px)}to{opacity:1;transform:translateY(0)}}
@@ -134,8 +206,8 @@
 
 /* The process is a sequence, distinct from the benefits above it. */
 .dk-process{padding:68px 0 42px}.dk-process-intro{display:flex;align-items:end;justify-content:space-between;gap:24px}.dk-process-intro h2{font-size:clamp(27px,2.2vw,36px);line-height:1.2;letter-spacing:-.025em;font-weight:700;margin:0}.dk-process-intro p{color:#5d6d76;font-size:14px;line-height:1.6;margin:12px 0 0}.dk-process-link{color:#b84800;font-size:14px;font-weight:700;white-space:nowrap;text-decoration:none}.dk-process-link span{margin-left:8px}.dk-process-link:hover{text-decoration:underline}.dk-process-link:focus-visible{outline:2px solid #e65f0b;outline-offset:5px}.dk-process-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:36px 0 0;padding:0}.dk-process-step{border-top:2px solid #dce5e8;padding-top:18px}.dk-process-number{display:block;color:#c6530a;font-size:14px;font-weight:700;letter-spacing:.04em;margin-bottom:14px}.dk-process-step h3{font-size:17px;font-weight:700;line-height:1.35;margin:0 0 8px}.dk-process-step p{color:#526670;font-size:14px;line-height:1.6;margin:0;max-width:28ch}@media(max-width:767px){.dk-process{padding:50px 0 32px}.dk-process-intro{align-items:flex-start;flex-direction:column;gap:18px}.dk-process-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px;margin-top:28px}.dk-process-step h3{font-size:16px}}@media(max-width:400px){.dk-process-steps{grid-template-columns:1fr;gap:20px}.dk-process-step{padding-top:12px}.dk-process-number{margin-bottom:8px}}
-.dk-faq-layout{--faq-motion-duration:.4s;--faq-motion-ease:cubic-bezier(.22,1,.36,1);display:grid;grid-template-columns:minmax(0, .85fr) minmax(0, 1.5fr);gap:clamp(24px, 4vw, 64px);align-items:stretch}
-.dk-faq .dk-faq-image{position:relative;width:100%;aspect-ratio:auto;min-height:0;height:100%;align-self:stretch;border-radius:12px;background:#e8edef;overflow:hidden;box-shadow:0 14px 30px rgba(3,2,130,.16),0 4px 10px rgba(3,2,130,.1)}
+.dk-faq-layout{--faq-motion-duration:.4s;--faq-motion-ease:cubic-bezier(.22,1,.36,1);display:grid;grid-template-columns:minmax(0, .85fr) minmax(0, 1.5fr);gap:clamp(14px, 2vw, 28px);align-items:stretch}
+.dk-faq .dk-faq-image{position:relative;width:100%;aspect-ratio:auto;min-height:0;height:100%;align-self:stretch;border-radius:var(--home-card-radius);background:var(--home-soft);overflow:hidden;box-shadow:var(--home-shadow)}
 .dk-faq-image img{object-fit:cover;transition:transform var(--faq-motion-duration) var(--faq-motion-ease);will-change:transform}
 .dk-process-timeline{position:relative;margin-top:36px}
 .dk-process-steps{position:relative;margin-top:0}
@@ -143,27 +215,39 @@
 @media(max-width:767px){.dk-process-timeline{margin-top:28px}.dk-process-track{display:none}}
 @media(prefers-reduced-motion:reduce){.dk-process-track{transform:scaleX(1);background:#c6530a}}
 .dk-faq-list{display:grid;gap:12px;align-self:stretch}
-.dk-faq-item{overflow:hidden;background:#eaf2f5;border-radius:14px;box-shadow:0 8px 20px rgba(3,2,130,.12),0 2px 6px rgba(3,2,130,.07);transition:background-color .2s ease,transform .2s ease,box-shadow .2s ease}
-.dk-faq-item:hover{background:#dcebf0;transform:translateY(-2px);box-shadow:0 12px 24px rgba(3,2,130,.17),0 4px 8px rgba(3,2,130,.08)}
-.dk-faq-item.is-active,.dk-faq-item.is-active:hover{background:linear-gradient(110deg,#3b5b69 0%,#315363 100%);}
-.dk-faq-item h3{margin:0}
-.dk-faq-item.is-active h3{position:relative;z-index:1;box-shadow:0 10px 18px -7px rgba(105,179,203,.8)}
-.dk-faq-item button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 24px;background:none;border:0;color:#102f42;text-align:left;font:inherit;font-size:18px;font-weight:700;line-height:1.45;cursor:pointer}
-.dk-faq-item button:hover{color:#b84b08}
-.dk-faq-item.is-active button,.dk-faq-item.is-active button:hover{color:#ffb477}
-.dk-faq-item button:focus-visible{outline:3px solid #e86c1b;outline-offset:-3px;border-radius:4px}
-.dk-faq-toggle{display:grid;place-items:center;flex:none;width:36px;height:36px;border:1px solid #d6e0e4;border-radius:50%;color:#163d52;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.dk-faq-item {
+  overflow: hidden;
+  border: 1px solid var(--home-line);
+  border-radius: var(--home-card-radius);
+  background: var(--home-card);
+  box-shadow: var(--home-shadow);
+  transition: background-color .2s ease;
+}
+.dk-faq-item:hover { background: var(--home-soft); }
+.dk-faq-item.is-active { background: var(--home-navy); }
+.dk-faq-item h3{margin:0;font-size:clamp(16px, 1.3vw, 18px)}
+.dk-faq-item button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;background:none;border:0;color:var(--home-navy);text-align:left;font:inherit;font-weight:700;line-height:1.4;cursor:pointer}
+.dk-faq-item.is-active button { color: white; }
+.dk-faq-item button:focus-visible { outline: 2px solid var(--home-blue); outline-offset: -4px; border-radius: var(--dk-button-radius); }
+.dk-faq-item.is-active button:focus-visible { outline-color: white; }
+.dk-faq-toggle{display:grid;place-items:center;flex:none;width:32px;height:32px;border:1px solid var(--home-line);border-radius:50%;color:var(--home-blue);transition:background-color .2s ease,border-color .2s ease,color .2s ease}
 .dk-faq-toggle svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
 .dk-faq-toggle-vertical{transition:opacity .2s ease}
-.dk-faq-item.is-active .dk-faq-toggle{background:#e86c1b;border-color:#e86c1b;color:white}
+.dk-faq-item.is-active .dk-faq-toggle{background:var(--dk-orange);border-color:var(--dk-orange);color:var(--home-navy)}
 .dk-faq-item.is-active .dk-faq-toggle-vertical{opacity:0}
 .dk-faq-answer{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows var(--faq-motion-duration) var(--faq-motion-ease),opacity var(--faq-motion-duration) ease}
 .dk-faq-item.is-active .dk-faq-answer{grid-template-rows:1fr;opacity:1}
 .dk-faq-answer>div{min-height:0;overflow:hidden;transition:background-color .2s ease}
-.dk-faq-item.is-active .dk-faq-answer>div{background:#e3f0f4}
-.dk-faq-answer p{position:relative;max-width:62ch;margin:0;padding:22px 76px 24px 24px;color:#405e6e;font-size:15px;line-height:1.75}
-.dk-faq-item.is-active .dk-faq-answer p{color:#233d4c}
-@media(max-width:767px){.dk-faq-layout{grid-template-columns:1fr;gap:24px}.dk-faq .dk-faq-image{aspect-ratio:16 / 10;min-height:0}.dk-faq-item button{padding:18px;font-size:16px}.dk-faq-answer p{padding:22px 54px 20px 18px;font-size:14px}}
+.dk-faq-item.is-active .dk-faq-answer>div{background:var(--home-soft)}
+.dk-faq-answer p{max-width:64ch;margin:0;padding:16px 18px;color:var(--home-muted);line-height:1.6}
+@media (max-width: 767px) {
+  .dk-faq-layout { grid-template-columns: 1fr; }
+  .dk-faq .dk-faq-image { display: none; }
+  .dk-faq .home-section-heading p { display: none; }
+  .dk-faq-list { gap: 8px; }
+  .dk-faq-item button { padding: 9px 12px; }
+  .dk-faq-answer p { padding: 11px 12px; }
+}
 @media(prefers-reduced-motion:reduce){.dk-faq-image img,.dk-faq-item,.dk-faq-toggle,.dk-faq-toggle svg path,.dk-faq-answer{transition:none}}
 
 /* Chiều sâu đồng nhất cho các khối nội dung trên trang chủ. */
@@ -218,12 +302,7 @@
 @media(max-width:420px){.dk-about-tile{min-height:150px}.dk-about-tile strong{font-size:17px}.dk-about-tile-copy{padding:16px}.dk-about .dk-3d{width:140px;height:140px}}
 @media(prefers-reduced-motion:reduce){.dk-about-tile{transition:none}}
 
-/* Chừa chỗ quanh các ảnh để bóng không bị cắt khi cuộn trên điện thoại. */
-.dk-solution-frame{margin:0}
-.dk-solution-strip{height:clamp(560px,76svh,720px);padding:0;gap:24px}
-.dk-solution-panel{box-shadow:0 18px 34px rgba(3,2,130,.3),0 5px 12px rgba(3,2,130,.18)}
 .dk-solution-panel.is-active,.dk-solution-panel:hover,.dk-solution-panel:focus-within{z-index:1;}
-@media(max-width:767px){.dk-solution-strip{height:min(68svh,620px);min-height:460px;padding:12px 14px 24px;gap:16px}.dk-solution-panel.is-active{border-radius:31px}}
 @keyframes dk-solution-caption-enter{from{opacity:0}to{opacity:1}}
 .dk-solution-panel.is-active .dk-solution-caption{animation:dk-solution-caption-enter .2s ease-out .34s both}
 @media(prefers-reduced-motion:reduce){.dk-solution-panel.is-active .dk-solution-caption{animation:none}}

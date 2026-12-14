@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 const giaiPhap = [
   {
@@ -41,6 +41,48 @@ export default function AnhGiaiPhap() {
   const [dangChon, datDangChon] = useState(0);
   const stripRef = useRef<HTMLDivElement>(null);
   const activePanelRef = useRef<HTMLElement>(null);
+  const viTriTruocKhiChon = useRef<Map<number, DOMRect> | null>(null);
+
+  function chonGiaiPhap(index: number) {
+    if (index === dangChon) return;
+
+    const panels = stripRef.current?.children;
+    viTriTruocKhiChon.current = panels
+      ? new Map(Array.from(panels, (panel, panelIndex) => [panelIndex, panel.getBoundingClientRect()]))
+      : null;
+    datDangChon(index);
+  }
+
+  useLayoutEffect(() => {
+    const previousRects = viTriTruocKhiChon.current;
+    viTriTruocKhiChon.current = null;
+    const strip = stripRef.current;
+    if (
+      !previousRects
+      || !strip
+      || window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) return;
+
+    Array.from(strip.children).forEach((panel, index) => {
+      const previous = previousRects.get(index);
+      const current = panel.getBoundingClientRect();
+      if (!previous || previous.width === 0 || previous.height === 0 || current.width === 0 || current.height === 0) return;
+
+      const x = previous.left - current.left;
+      const y = previous.top - current.top;
+      const scaleX = previous.width / current.width;
+      const scaleY = previous.height / current.height;
+      if (x === 0 && y === 0 && scaleX === 1 && scaleY === 1) return;
+
+      panel.animate(
+        [
+          { transform: `translate(${x}px, ${y}px) scale(${scaleX}, ${scaleY})`, transformOrigin: "top left" },
+          { transform: "translate(0, 0) scale(1, 1)", transformOrigin: "top left" },
+        ],
+        { duration: 480, easing: "cubic-bezier(.22, 1, .36, 1)" },
+      );
+    });
+  }, [dangChon]);
 
   useEffect(() => {
     const strip = stripRef.current;
@@ -70,11 +112,20 @@ export default function AnhGiaiPhap() {
       <div ref={stripRef} className="dk-solution-strip" role="group" aria-label="Ảnh các giải pháp cung ứng">
         {giaiPhap.map((muc, index) => {
           const active = dangChon === index;
+          const previousIndex = (dangChon - 1 + giaiPhap.length) % giaiPhap.length;
+          const nextIndex = (dangChon + 1) % giaiPhap.length;
+          const panelState = active
+            ? "is-active"
+            : index === previousIndex
+              ? "is-preview-previous"
+              : index === nextIndex
+                ? "is-preview-next"
+                : "is-hidden";
           return (
             <article
               key={muc.name}
               ref={active ? activePanelRef : null}
-              className={active ? "dk-solution-panel is-active" : "dk-solution-panel"}
+              className={`dk-solution-panel ${panelState}`}
             >
               <div className="dk-solution-panel-content">
                 <Image
@@ -88,7 +139,7 @@ export default function AnhGiaiPhap() {
                   className="dk-solution-select"
                   aria-label={`Xem ảnh ${muc.name}`}
                   aria-pressed={active}
-                  onClick={() => datDangChon(index)}
+                  onClick={() => chonGiaiPhap(index)}
                 />
                 <div className="dk-solution-overlay" />
                 <div className="dk-solution-caption">

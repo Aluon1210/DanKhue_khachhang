@@ -90,11 +90,6 @@
   box-shadow: none;
 }
 
-.dk-header .dk-mobile-menu[open] nav {
-  max-height: calc(100dvh - 100px);
-  overflow-y: auto;
-}
-
 .dk-mobile-menu .dk-category-submenu {
   margin-inline-start: 8px;
   border-inline-start: 1px solid rgb(255 255 255 / 25%);

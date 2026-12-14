@@ -15,6 +15,7 @@ import { linhVuc } from "../du-lieu-danh-muc";
 import FormTuVan from "../form-tu-van";
 import GioiThieuDanKhue from "../gioi-thieu-dan-khue";
 import SanPhamNoiBat from "../san-pham-noi-bat";
+import ThuGonTrangChu from "../thu-gon-trang-chu";
 import "../gioi-thieu-dan-khue.css";
 import "../trang-chu-cung-ung.css";
 
@@ -75,6 +76,39 @@ const quyTrinh = [
   ["headset", "Giao hàng, nghiệm thu và hỗ trợ sau bán", "Bàn giao, kiểm tra hàng và hỗ trợ kỹ thuật, bảo hành khi cần."],
 ] as const;
 
+const tieuDeQuyTrinh = "Quy trình báo giá và giao hàng cho doanh nghiệp";
+
+function DanhSachHoTro() {
+  return (
+    <ul className="home-partner-list" role="list">
+      {hoTro.map(([icon, title, description]) => (
+        <li key={title}><span><BieuTuong name={icon} /></span><div><strong>{title}</strong><p>{description}</p></div></li>
+      ))}
+    </ul>
+  );
+}
+
+function CacBuocBaoGia() {
+  return (
+    <>
+      <ol className="home-process-steps" role="list">
+        {quyTrinh.map(([icon, title, description], index) => (
+          <li className="home-process-step" key={title}>
+            <span className="home-process-icon"><BieuTuong name={icon} /></span>
+            <div>
+              <h3>{index + 1}. {title}</h3>
+              <p>{description}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <Link href="/yeu-cau-bao-gia" className="home-text-link home-process-link">
+        Gửi yêu cầu báo giá <BieuTuong name="arrow" />
+      </Link>
+    </>
+  );
+}
+
 export default async function Home() {
   const [categoryRows, faqFile, banners] = await Promise.all([
     listCategories(),
@@ -116,7 +150,7 @@ export default async function Home() {
             <h1 id="home-title">Bảo hộ lao động</h1>
             <p className="home-hero-description">Cung cấp bảo hộ lao động, đồng phục, thiết bị vật tư và văn phòng phẩm. Tập hợp nhu cầu, đối chiếu quy cách và nhận báo giá qua một đầu mối.</p>
             <div className="home-actions">
-              <Link href="/yeu-cau-bao-gia" className="home-action home-action-white"><BieuTuong name="quote" /> Yêu cầu báo giá <BieuTuong name="arrow" /></Link>
+              <Link href="/yeu-cau-bao-gia" className="home-action home-action-primary"><BieuTuong name="quote" /> Yêu cầu báo giá <BieuTuong name="arrow" /></Link>
               <a href="#tu-van" className="home-action home-action-inverse"><BieuTuong name="headset" /> Tư vấn giải pháp</a>
             </div>
           </div>
@@ -157,37 +191,28 @@ export default async function Home() {
               <a href="#tu-van" className="home-action home-action-inverse">Tư vấn giải pháp <BieuTuong name="arrow" /></a>
             </div>
           </div>
-          <ul className="home-partner-list">
-            {hoTro.map(([icon, title, description]) => (
-              <li key={title}><span><BieuTuong name={icon} /></span><div><strong>{title}</strong><p>{description}</p></div></li>
-            ))}
-          </ul>
+          <div className="home-partner-support home-desktop-content"><DanhSachHoTro /></div>
+          <ThuGonTrangChu tieuDe="Đan Khuê hỗ trợ doanh nghiệp">
+            <DanhSachHoTro />
+          </ThuGonTrangChu>
         </section>
 
         <section className="dk-container home-section home-process" id="quy-trinh" aria-labelledby="home-process-title">
-          <div className="home-process-heading">
-            <h2 id="home-process-title">Quy trình báo giá và giao hàng cho doanh nghiệp</h2>
-            <p>Từ tiếp nhận yêu cầu đến hỗ trợ sau bán trên toàn quốc.</p>
+          <div className="home-desktop-content">
+            <div className="home-section-heading">
+              <h2 id="home-process-title">{tieuDeQuyTrinh}</h2>
+              <p>Từ tiếp nhận yêu cầu đến hỗ trợ sau bán trên toàn quốc.</p>
+            </div>
+            <CacBuocBaoGia />
           </div>
-          <ol className="home-process-steps" role="list">
-            {quyTrinh.map(([icon, title, description], index) => (
-              <li className="home-process-step" key={title}>
-                <span className="home-process-icon"><BieuTuong name={icon} /></span>
-                <div>
-                  <h3>{index + 1}. {title}</h3>
-                  <p>{description}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <Link href="/yeu-cau-bao-gia" className="home-text-link home-process-link">
-            Gửi yêu cầu báo giá <BieuTuong name="arrow" />
-          </Link>
+          <ThuGonTrangChu tieuDe={tieuDeQuyTrinh}>
+            <CacBuocBaoGia />
+          </ThuGonTrangChu>
         </section>
 
-        <section className="dk-section dk-solutions" id="giai-phap" aria-labelledby="home-gallery-title">
+        <section className="home-section" id="giai-phap" aria-labelledby="home-gallery-title">
           <div className="dk-container">
-            <div className="dk-section-heading">
+            <div className="home-section-heading">
               <h2 id="home-gallery-title">Đáp ứng trọn vẹn nhu cầu cung ứng</h2>
             </div>
             <AnhGiaiPhap />

@@ -6,7 +6,7 @@ import "./bai-viet.css";
 export type AnhBaiViet = { src: string; alt: string };
 
 export function KhungBaiViet({ children, detail = false }: { children: ReactNode; detail?: boolean }) {
-  return <div className="bv-site">
+  return <div className={detail ? "bv-site bv-site-detail" : "bv-site bv-site-listing"}>
     <main id="noi-dung" tabIndex={-1}>
       <div className="bv-wrap">
         <nav className="bv-breadcrumb" aria-label="Đường dẫn">
@@ -20,17 +20,22 @@ export function KhungBaiViet({ children, detail = false }: { children: ReactNode
   </div>;
 }
 
-export function AnhBiaBaiViet({ image, detail = false, optimize = false }: {
+export function AnhBiaBaiViet({ image, detail = false, optimize = false, sizes, uuTien = false }: {
   image: AnhBaiViet;
   detail?: boolean;
   optimize?: boolean;
+  sizes?: string;
+  uuTien?: boolean;
 }) {
-  const sizes = detail
+  const kichThuoc = sizes ?? (detail
     ? "(max-width: 767px) calc(100vw - 36px), (max-width: 1514px) calc(100vw - 64px), 1450px"
-    : "(max-width: 620px) calc(100vw - 36px), (max-width: 920px) 45vw, 470px";
+    : "(max-width: 620px) calc(100vw - 36px), (max-width: 920px) 45vw, 470px");
 
   return <div className={detail ? "bv-photo bv-photo-detail" : "bv-photo"}>
-    <Image src={image.src} alt={image.alt} fill sizes={sizes} unoptimized={!optimize} />
+    <Image
+      src={image.src} alt={image.alt} fill sizes={kichThuoc} unoptimized={!optimize}
+      loading={uuTien ? "eager" : undefined} fetchPriority={uuTien ? "high" : undefined}
+    />
   </div>;
 }
 

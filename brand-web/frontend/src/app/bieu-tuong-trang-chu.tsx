@@ -2,6 +2,7 @@ const paths = {
   arrow: <path d="M4 12h15m-6-6 6 6-6 6" />,
   left: <path d="m14 6-6 6 6 6" />,
   right: <path d="m10 6 6 6-6 6" />,
+  chevronDown: <path d="m6 9 6 6 6-6" />,
   helmet: <><path d="M4 16v-2a8 8 0 0 1 16 0v2M2 16h20v3H2zM12 6v5M8 7l1 4m7-4-1 4" /></>,
   shirt: <path d="m9 4-6 3-2 4 4 2 2-2v9h10v-9l2 2 4-2-2-4-6-3a3 3 0 0 1-6 0Z" />,
   layers: <path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5" />,

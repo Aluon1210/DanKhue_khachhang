@@ -1,0 +1,96 @@
+.comments {
+  --review-ink: #030282;
+  --review-muted: #627181;
+  --review-line: #e2e7ee;
+  color: var(--review-ink);
+}
+
+.layout { display: grid; grid-template-columns: minmax(220px, .7fr) minmax(0, 1.6fr); gap: 48px; }
+.intro { padding: 8px 0; }
+.eyebrow { display: block; margin-bottom: 14px; color: #a64a10; font-size: 11px; font-weight: 700; letter-spacing: .14em; }
+.intro h2 { margin: 0; font-size: clamp(26px, 2.5vw, 32px); font-weight: 700; line-height: 1.25; letter-spacing: -.025em; }
+.intro > p { max-width: 270px; margin: 16px 0 24px; color: var(--review-muted); font-size: 14px; line-height: 1.8; }
+.summary { max-width: 290px; padding-top: 22px; border-top: 1px solid var(--review-line); }
+/* Keep the summary hierarchy above the global minimum-size rule for spans. */
+.comments .count { display: flex; align-items: baseline; gap: 10px; font-size: 38px !important; font-weight: 600; line-height: 1.2; }
+.comments .count > span { color: var(--review-muted); font-size: 14px !important; font-weight: 400; }
+.summary p { margin: 10px 0 0; color: var(--review-muted); font-size: 13px; line-height: 1.7; }
+.form { min-width: 0; padding: 28px; border: 1px solid var(--review-line); border-radius: 12px; background: #f8f9fc; display: grid; gap: 20px; }
+.form h3 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.5; }
+.rating { min-width: 0; margin: 0; padding: 0 0 18px; border: 0; border-bottom: 1px solid var(--review-line); }
+.rating legend { float: none; width: auto; margin: 0 0 8px; padding: 0; font-size: 13px; font-weight: 600; }
+.ratingRow { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 18px; }
+.stars { display: flex; gap: 2px; }
+.star { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid transparent; border-radius: 8px; color: #a5afbc; cursor: pointer; }
+.star input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.star svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.5; pointer-events: none; }
+.selected { color: #c56418; }
+.selected svg { fill: #f9ad50; }
+.star:hover { border-color: #f0c69d; background: #fff3e3; }
+.star:has(input:focus-visible) { outline: 2px solid var(--review-ink); outline-offset: 3px; }
+.star:has(input:disabled) { opacity: .6; }
+.star input:disabled { cursor: wait; }
+.ratingLabel { color: #95501a; font-size: 13px; font-weight: 500; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.field { min-width: 0; display: grid; align-content: start; gap: 8px; font-size: 13px; font-weight: 600; }
+.field small { color: var(--review-muted); font-size: 12px; font-weight: 400; }
+.required { color: #a64a10; }
+.field input, .field textarea { width: 100%; min-width: 0; min-height: 46px; padding: 12px 14px; border: 1px solid #cbd4df; border-radius: 7px; background: #fff; color: #243349; font: inherit; font-size: 14px; font-weight: 400; line-height: 1.6; box-shadow: 0 1px 2px #13294b03; transition: border-color .15s ease, box-shadow .15s ease; }
+.field textarea { min-height: 120px; resize: vertical; }
+.field input::placeholder, .field textarea::placeholder { color: #758191; opacity: 1; }
+.field input:focus, .field textarea:focus { border-color: #7776b8; outline: 2px solid #03028214; outline-offset: 2px; box-shadow: none; }
+.field input:disabled, .field textarea:disabled { opacity: .7; }
+.characterCount { justify-self: end; color: var(--review-muted); font-size: 11px; font-weight: 400; }
+.footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.footer p { margin: 0; color: var(--review-muted); font-size: 12px; line-height: 1.65; }
+.submit { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; gap: 20px; min-height: 46px; padding: 12px 20px; border: 1px solid #f47a2a; border-radius: 7px; background: #f47a2a; color: #251d18; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background .15s ease; }
+.submit svg { width: 18px; height: 18px; }
+.submit:hover { background: #e96b18; border-color: #e96b18; }
+.submit:focus-visible { outline: 2px solid var(--review-ink); outline-offset: 3px; }
+.submit:disabled { opacity: .65; cursor: wait; }
+.notice, .error { margin: 0; padding: 12px 14px; border-radius: 6px; font-size: 13px; line-height: 1.6; }
+.notice { background: #eaf5ee; color: #26613c; }
+.error { background: #fff0ed; color: #9a3527; }
+.list { margin-top: 32px; padding-top: 26px; border-top: 1px solid var(--review-line); }
+.list h3 { margin: 0 0 8px; font-size: 18px; font-weight: 700; }
+.list h3 > span { color: var(--review-muted); font-size: 14px; font-weight: 400; }
+.review { display: flex; gap: 14px; padding: 22px 0; border-bottom: 1px solid var(--review-line); }
+.review:last-child { padding-bottom: 0; border-bottom: 0; }
+.avatar { flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #eeedf7; font-size: 15px; font-weight: 600; }
+.reviewBody { flex: 1; min-width: 0; }
+.reviewHeading { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; overflow-wrap: anywhere; }
+.reviewHeading time { color: var(--review-muted); font-size: 12px; }
+.reviewStars { display: flex; gap: 2px; margin-top: 6px; color: #a5afbc; }
+.reviewStars svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 1.5; }
+.reviewStars > span:not(.selected) svg { fill: none; }
+.reviewBody p { margin: 10px 0 0; color: #3b4b5d; font-size: 14px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: minmax(190px, .65fr) minmax(0, 1.6fr); gap: 28px; }
+  .form { padding: 22px; }
+  .fields { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 700px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .intro { padding: 0; }
+  .intro h2 { font-size: 26px; }
+  .intro h2 br { display: none; }
+  .intro h2 br::after { content: " "; }
+  .intro > p { max-width: none; margin: 12px 0 16px; }
+  .summary { max-width: none; padding-top: 14px; }
+  .comments .count { font-size: 28px !important; }
+  .summary p { margin-top: 6px; }
+  .form { padding: 20px; gap: 18px; }
+}
+
+@media (max-width: 420px) {
+  .form { padding: 16px; }
+  .footer { align-items: stretch; flex-direction: column; gap: 12px; }
+  .footer p br { display: none; }
+  .submit { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field input, .field textarea, .submit { transition: none; }
+}

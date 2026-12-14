@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type ComponentPropsWithoutRef, type FormEvent } from "react";
 import { flushSync } from "react-dom";
-import ManQuetTruyCap, { TRUY_CAP_CO_CHUYEN_DONG } from "./man-quet-truy-cap";
 import "./truy-cap.css";
 
 export type CheDoTruyCap = "login" | "register";
@@ -105,7 +104,7 @@ export default function BieuMauTruyCap({
     const canh = canhRef.current;
     const hinh = hinhRef.current;
     const chuThich = chuThichRef.current;
-    const canhTruot = canh && hinh && chuThich && window.matchMedia(TRUY_CAP_CO_CHUYEN_DONG).matches;
+    const canhTruot = canh && hinh && chuThich && window.matchMedia("(min-width: 901px)").matches;
     const huong = dangKy ? -1 : 1;
     const roiDi = canhTruot ? `translateX(${huong * -18}px)` : "translateY(-8px)";
     const diVao = canhTruot ? `translateX(${huong * -24}px)` : "translateY(10px)";
@@ -201,7 +200,7 @@ export default function BieuMauTruyCap({
 
       <div className="truy-cap-san" data-dang-chuyen={dangChuyen || undefined}>
         <main className="truy-cap-noi-dung" id="noi-dung" tabIndex={-1} inert={dangChuyen}>
-          <div className="truy-cap-khung" ref={khungRef} key={cheDo}>
+          <div className="truy-cap-khung" ref={khungRef}>
             <h1 ref={tieuDeRef} tabIndex={-1}>{tieuDe}</h1>
             <p className="truy-cap-mo-ta">
               {dangKy
@@ -283,7 +282,7 @@ export default function BieuMauTruyCap({
 
         <aside className="truy-cap-canh" ref={canhRef} aria-labelledby="truy-cap-tieu-de-ben">
           <div className="truy-cap-hinh" ref={hinhRef}>
-            <ManQuetTruyCap />
+            <div className="truy-cap-vet-sang" aria-hidden="true" />
             <div className="truy-cap-chu-thich" ref={chuThichRef}>
               <h2 className="truy-cap-tieu-de-anh" id="truy-cap-tieu-de-ben">
                 {dangKy ? <>Đặt hàng cùng<br /><strong>Đan Khuê.</strong></> : <>Chào mừng<br /><strong>trở lại.</strong></>}

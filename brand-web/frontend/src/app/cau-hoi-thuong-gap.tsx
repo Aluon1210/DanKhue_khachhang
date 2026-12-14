@@ -15,10 +15,10 @@ export default function CauHoiThuongGap({ questions }: { questions: FAQItem[] })
   const [active, setActive] = useState<number | null>(0);
 
   return (
-    <section className="dk-section dk-faq" id="cau-hoi">
+    <section className="home-section dk-faq" id="cau-hoi" aria-labelledby="home-faq-title">
       <div className="dk-container">
-        <div className="dk-section-heading">
-          <h2>Những câu hỏi thường gặp</h2>
+        <div className="home-section-heading">
+          <h2 id="home-faq-title">Những câu hỏi thường gặp</h2>
           <p>Thông tin giúp bạn chuẩn bị nhu cầu trước khi liên hệ.</p>
         </div>
         <div className="dk-faq-layout">
