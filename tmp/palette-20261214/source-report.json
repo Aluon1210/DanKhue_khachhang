@@ -1,0 +1,98 @@
+[
+  {
+    "file": "(khach-hang)\\bai-viet\\bai-viet.css",
+    "declarations": 19
+  },
+  {
+    "file": "(khach-hang)\\giao-dien-goc\\trang-mau.css",
+    "declarations": 10
+  },
+  {
+    "file": "(khach-hang)\\khung-khach-hang.css",
+    "declarations": 44
+  },
+  {
+    "file": "(khach-hang)\\lich-su-don-hang\\lich-su-don-hang.css",
+    "declarations": 49
+  },
+  {
+    "file": "(khach-hang)\\san-pham\\[slug]\\chi-tiet-san-pham.css",
+    "declarations": 54
+  },
+  {
+    "file": "(khach-hang)\\tai-khoan\\tai-khoan.css",
+    "declarations": 35
+  },
+  {
+    "file": "(khach-hang)\\tai-khoan\\truy-cap.css",
+    "declarations": 22
+  },
+  {
+    "file": "binh-luan-san-pham.module.css",
+    "declarations": 31
+  },
+  {
+    "file": "danh-muc.css",
+    "declarations": 254
+  },
+  {
+    "file": "gioi-thieu-dan-khue.css",
+    "declarations": 2
+  },
+  {
+    "file": "globals.css",
+    "declarations": 112
+  },
+  {
+    "file": "menu-danh-muc.css",
+    "declarations": 8
+  },
+  {
+    "file": "nut-lucian.css",
+    "declarations": 8
+  },
+  {
+    "file": "quan-tri\\bai-viet.css",
+    "declarations": 3
+  },
+  {
+    "file": "quan-tri\\ban-lam-viec.css",
+    "declarations": 48
+  },
+  {
+    "file": "quan-tri\\cau-hinh-bien-the.css",
+    "declarations": 10
+  },
+  {
+    "file": "quan-tri\\danh-muc-san-pham.css",
+    "declarations": 8
+  },
+  {
+    "file": "quan-tri\\lucian-tokens.css",
+    "declarations": 63
+  },
+  {
+    "file": "quan-tri\\quan-tri.css",
+    "declarations": 119
+  },
+  {
+    "file": "quan-tri\\san-pham.css",
+    "declarations": 8
+  },
+  {
+    "file": "quan-tri\\soan-mo-ta.css",
+    "declarations": 1
+  },
+  {
+    "file": "trang-chu-cung-ung.css",
+    "declarations": 40
+  },
+  {
+    "file": "trang-chu-moi.css",
+    "declarations": 160
+  },
+  {
+    "file": "trang-chu.css",
+    "declarations": 166
+  }
+]

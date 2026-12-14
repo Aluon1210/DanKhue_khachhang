@@ -1,0 +1,15 @@
+import {audit} from './audit.mjs';
+const task=await taskSpace(14),page=task.page('p1');
+await page.cdp('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+await page.click('summary[aria-label="Menu điều hướng"]');
+console.log({state:'mobile-menu',...await audit(page)});
+console.log(await page.screenshot({path:'C:/xampp/htdocs/DanKhue_khachhang/tmp/palette-20261214/menu-mobile.png'}));
+await page.click('summary[aria-label="Menu điều hướng"]');
+console.log(await page.screenshot({path:'C:/xampp/htdocs/DanKhue_khachhang/tmp/palette-20261214/home-mobile.png'}));
+await page.goto('http://localhost:3000/giao-dien-goc');
+console.log(await page.evaluate(()=>[...document.querySelectorAll('h1 *')].map(e=>({html:e.outerHTML,color:getComputedStyle(e).color}))));
+await page.goto('http://localhost:3000/san-pham/trang-bi-an-toan-tren-cao');
+await page.click('.product-primary-action');
+await page.waitForSelector('dialog[open]');
+console.log({state:'mobile-quote-dialog',...await audit(page)});
+console.log(await page.screenshot({path:'C:/xampp/htdocs/DanKhue_khachhang/tmp/palette-20261214/quote-mobile.png'}));

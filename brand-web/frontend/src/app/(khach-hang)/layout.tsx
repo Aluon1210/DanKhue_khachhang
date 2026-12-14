@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import ChuyenDongKhiCuon from "../chuyen-dong-khi-cuon";
 import DieuHuongChung from "../dieu-huong-chung";
 import "./khung-khach-hang.css";
 
@@ -16,7 +17,7 @@ export default function KhungKhachHang({ children }: { children: ReactNode }) {
     <div className="dk-site">
       <a className="skip" href="#noi-dung">Đến nội dung chính</a>
       <DieuHuongChung />
-      <div className="dk-site-content">{children}</div>
+      <ChuyenDongKhiCuon>{children}</ChuyenDongKhiCuon>
       <footer className="dk-footer">
         <div className="dk-container dk-footer-grid">
           <div>

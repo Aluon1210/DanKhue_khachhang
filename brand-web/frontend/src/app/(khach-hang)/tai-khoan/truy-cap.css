@@ -3,25 +3,25 @@
 }
 
 .tai-khoan-truy-cap {
-  --truy-cap-nen: #fbfcff;
-  --truy-cap-hien: #fff;
-  --truy-cap-chu: #111c3e;
-  --truy-cap-chu-phu: #46536c;
-  --truy-cap-duong: #d9e1f1;
+  --truy-cap-nen: var(--brand-white);
+  --truy-cap-hien: var(--brand-white);
+  --truy-cap-chu: var(--brand-primary);
+  --truy-cap-chu-phu: var(--brand-primary);
+  --truy-cap-duong: var(--brand-white);
   --truy-cap-link: var(--dk-xanh-chu-dao);
   --truy-cap-nut: var(--dk-xanh-chu-dao);
   --truy-cap-nut-hover: var(--dk-site-blue);
-  --truy-cap-chu-nut: #fff;
-  --truy-cap-loi-nen: #fff0ec;
+  --truy-cap-chu-nut: var(--brand-white);
+  --truy-cap-loi-nen: var(--brand-white);
   --ux-surface: var(--truy-cap-hien);
-  --ux-surface-2: #eaf0fa;
+  --ux-surface-2: var(--brand-white);
   --ux-ink: var(--truy-cap-chu);
   --ux-ink-2: var(--truy-cap-chu-phu);
-  --ux-ink-3: #52617f;
-  --ux-line-2: #8290b1;
-  --ux-accent: #354ec2;
-  --ux-accent-soft: #dbe4ff;
-  --ux-danger: #a32922;
+  --ux-ink-3: var(--brand-primary);
+  --ux-line-2: var(--brand-border);
+  --ux-accent: var(--brand-primary);
+  --ux-accent-soft: var(--brand-white);
+  --ux-danger: var(--brand-primary);
   --ux-ease: cubic-bezier(.2, .8, .2, 1);
   --ux-spring: cubic-bezier(.34, 1.45, .64, 1);
 
@@ -41,8 +41,8 @@
 .truy-cap-chan { width: min(100%, 1440px); }
 
 .tai-khoan-truy-cap ::selection {
-  background: #c6d9ff;
-  color: var(--dk-xanh-chu-dao);
+  background: var(--brand-primary);
+  color: var(--brand-white);
 }
 
 .tai-khoan-truy-cap :focus-visible {
@@ -61,7 +61,7 @@
   overflow: hidden;
   border-radius: 20px;
   background: var(--truy-cap-hien);
-  box-shadow: 0 22px 50px -30px rgb(22 44 112 / 30%), 0 6px 24px rgb(22 44 112 / 10%);
+  box-shadow: 0 22px 50px -30px rgb(var(--brand-primary-rgb) / 0.3), 0 6px 24px rgb(var(--brand-primary-rgb) / 0.1);
 }
 
 .tai-khoan-truy-cap[data-mode="register"] .truy-cap-san {
@@ -275,19 +275,19 @@
   border-radius: 14px;
   background: var(--truy-cap-nut);
   color: var(--truy-cap-chu-nut);
-  box-shadow: 0 7px 16px -6px rgb(3 2 130 / 42%);
+  box-shadow: 0 7px 16px -6px rgb(var(--brand-primary-rgb) / 0.42);
   font-weight: 700;
   transition: width .55s var(--ux-spring), border-radius .45s var(--ux-ease), background .2s, transform .4s var(--ux-spring), box-shadow .2s;
 }
 
 .u403-go:not(:disabled):hover {
   background: var(--truy-cap-nut-hover);
-  box-shadow: 0 9px 20px -6px rgb(3 2 130 / 48%);
+  box-shadow: 0 9px 20px -6px rgb(var(--brand-primary-rgb) / 0.48);
   transform: translateY(-1px);
 }
 
 .u403-go:not(:disabled):active {
-  box-shadow: 0 2px 8px -4px rgb(3 2 130 / 40%);
+  box-shadow: 0 2px 8px -4px rgb(var(--brand-primary-rgb) / 0.4);
   transform: scale(.97, .94);
   transition-duration: .55s, .45s, .35s, .1s, .1s;
 }
@@ -391,11 +391,11 @@
   min-width: 0;
   overflow: hidden;
   clip-path: var(--truy-cap-mat-phai);
-  background-color: #dbe6fc;
+  background-color: var(--brand-white);
   background-image:
-    linear-gradient(137deg, transparent 55%, #ffffffb8 55.1%, transparent 55.4%),
-    linear-gradient(137deg, transparent 68%, #9ebcff8c 68.1%, #92aff52b 68.3%, transparent 90%),
-    linear-gradient(145deg, #eef5ff 0%, #e6efff 48%, #b6ccfa 100%);
+    linear-gradient(137deg, transparent 55%, rgb(var(--brand-white-rgb) / 0.722) 55.1%, transparent 55.4%),
+    linear-gradient(137deg, transparent 68%, rgb(var(--brand-white-rgb) / 0.549) 68.1%, rgb(var(--brand-primary-rgb) / 0.169) 68.3%, transparent 90%),
+    linear-gradient(145deg, var(--brand-white) 0%, var(--brand-white) 48%, var(--brand-white) 100%);
   color: var(--truy-cap-chu);
 }
 
@@ -411,7 +411,7 @@
   position: absolute;
   inset: 0;
   clip-path: polygon(100% 46%, 100% 100%, 43% 100%);
-  background: linear-gradient(147deg, #5d7df2 30%, #2543c5 69%, var(--dk-xanh-chu-dao));
+  background: linear-gradient(147deg, var(--brand-primary) 30%, var(--brand-primary) 69%, var(--dk-xanh-chu-dao));
   content: "";
 }
 
@@ -456,7 +456,7 @@
   inset: 0;
   pointer-events: none;
   opacity: 0;
-  background: linear-gradient(116deg, #203e9e94, transparent 61%, #5978dd80);
+  background: linear-gradient(116deg, rgb(var(--brand-primary-rgb) / 0.58), transparent 61%, rgb(var(--brand-primary-rgb) / 0.502));
   transition: opacity .18s ease-out;
 }
 

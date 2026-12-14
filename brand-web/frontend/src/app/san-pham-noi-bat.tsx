@@ -1,11 +1,11 @@
 // Lucian UX/UI Prompt #039 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#039
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useId, useRef, useState, type CSSProperties } from "react";
 import type { SanPhamTrangChu } from "@/models/san-pham-trang-chu";
 import BieuTuong from "./bieu-tuong-trang-chu";
+import TheSanPham, { LuoiSanPham } from "./the-san-pham";
 
 type NhomHang = { id: string; name: string; image: string; href: string };
 type DanhMuc = { id: string; title: string; href: string; products: SanPhamTrangChu[]; groups: NhomHang[] };
@@ -66,22 +66,15 @@ export default function SanPhamNoiBat({ tabs }: { tabs: DanhMuc[] }) {
             aria-labelledby={`${id}-tab-${tab.id}`} hidden={active !== index}
           >
             {active === index && (
-              <ul className={animate ? "dk-product-grid u039-list is-changing" : "dk-product-grid u039-list"} style={{ "--enter-from": `${direction * 70}%` } as CSSProperties}>
+              <LuoiSanPham animate={animate} style={{ "--enter-from": `${direction * 12}px` } as CSSProperties}>
                 {cards.map((card, cardIndex) => (
-                  <li key={card.id} className="u039-row" style={{ "--delay": `${cardIndex * 45}ms` } as CSSProperties}>
-                    <Link href={card.href} className="home-product">
-                      <div className="home-product-image">
-                        {card.image ? <Image src={card.image} alt="" fill sizes="(max-width: 767px) 50vw, (max-width: 1023px) 33vw, (max-width: 1279px) 25vw, 280px" /> : <BieuTuong name="box" />}
-                      </div>
-                      <div className="home-product-copy">
-                        <h3>{card.name}</h3>
-                        {card.price && <p>{card.price}</p>}
-                        <span className="home-product-link">{hasProducts ? "Xem chi tiết" : "Xem nhóm hàng"} <BieuTuong name="arrow" /></span>
-                      </div>
-                    </Link>
-                  </li>
+                  <TheSanPham
+                    key={card.id} name={card.name} image={card.image} href={card.href}
+                    description={card.price} action={hasProducts ? "Xem chi tiết" : "Xem nhóm hàng"}
+                    style={{ "--delay": `${cardIndex * 45}ms` } as CSSProperties}
+                  />
                 ))}
-              </ul>
+              </LuoiSanPham>
             )}
           </div>
         );

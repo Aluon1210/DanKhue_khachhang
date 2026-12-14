@@ -61,8 +61,8 @@ export default function ChuyenDongCungUng() {
             ], { duration: 600, delay, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "both" });
             const number = step.querySelector<HTMLElement>(".dk-process-number");
             if (number) show(number, [
-              { opacity: 0, transform: "translateY(12px) scale(.7)", color: "#b84800" },
-              { opacity: 1, transform: "translateY(0) scale(1)", color: "#b84800" },
+              { opacity: 0, transform: "translateY(12px) scale(.7)", color: "var(--brand-primary)" },
+              { opacity: 1, transform: "translateY(0) scale(1)", color: "var(--brand-primary)" },
             ], { duration: 450, delay: delay + 120, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "both" });
           });
         } else if (section.matches(".dk-solutions .dk-section-heading")) {

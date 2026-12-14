@@ -1,13 +1,13 @@
 .sp-admin button,.sp-admin summary { cursor: pointer; }
 .sp-admin button:not(.admin-primary) {
   padding: 5px 9px;
-  border: 1px solid var(--control-line, #71889a);
+  border: 1px solid var(--control-line, var(--brand-border));
   border-radius: 5px;
-  background: #fff;
-  color: var(--accent, #075b8b);
+  background: var(--brand-white);
+  color: var(--accent, var(--brand-primary));
   font: inherit;
 }
-.sp-admin button:hover:not(.admin-primary,:disabled) { background: var(--tint, #e4eff7); }
+.sp-admin button:hover:not(.admin-primary,:disabled) { background: var(--tint, var(--brand-white)); }
 .sp-admin button:disabled { opacity: .55; }
 
 .sp-layout {
@@ -28,9 +28,9 @@
   min-height: 34px;
   margin-top: 3px;
   padding: 5px 8px;
-  border: 1px solid var(--control-line, #71889a);
+  border: 1px solid var(--control-line, var(--brand-border));
   border-radius: 5px;
-  background-color: #fff;
+  background-color: var(--brand-white);
   color: var(--ink);
   font: inherit;
 }
@@ -99,10 +99,10 @@
   overflow: auto;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: #fff;
+  background: var(--brand-white);
   color: inherit;
 }
-.sp-save-dialog::backdrop { background: rgb(7 31 46 / 55%); }
+.sp-save-dialog::backdrop { background: rgb(var(--brand-primary-rgb) / 0.55); }
 .sp-save-dialog h2 {
   margin: 0 0 .6rem;
   font-size: 1.25rem;

@@ -29,7 +29,7 @@
 .sp-admin .wp-tools button { min-width: 28px; border-color: transparent; background: transparent; }
 .sp-admin .wp-compose button[aria-pressed=true],
 .sp-admin .wp-tools button:hover:not(:disabled) { background: var(--tint); border-color: var(--control-line); color: var(--accent); }
-.wp-surface,.sp-admin textarea.wp-source { border: 1px solid var(--control-line); background: #fff; border-radius: 5px; }
+.wp-surface,.sp-admin textarea.wp-source { border: 1px solid var(--control-line); background: var(--brand-white); border-radius: 5px; }
 .wp-tools ~ .wp-surface { border-radius: 0 0 5px 5px; }
 .wp-surface:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; }
 .wp-surface .tiptap { padding: 10px 12px; min-height: 150px; outline: none; overflow-wrap: anywhere; overflow-x: auto; line-height: 1.6; }

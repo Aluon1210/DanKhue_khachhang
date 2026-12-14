@@ -1,0 +1,50 @@
+[
+  {
+    "route": "/",
+    "width": 1440,
+    "title": "Đan Khuê | Bảo hộ, thiết bị và văn phòng phẩm",
+    "colors": {},
+    "invisible": [],
+    "overflow": false,
+    "links": [
+      "/san-pham/trang-bi-an-toan-tren-cao",
+      "/san-pham/ho-hap-va-thinh-giac",
+      "/san-pham/gang-tay-bao-ho"
+    ]
+  },
+  {
+    "route": "/san-pham/trang-bi-an-toan-tren-cao",
+    "width": 1440,
+    "title": "Trang bị an toàn trên cao | Đan Khuê",
+    "colors": {},
+    "invisible": [],
+    "overflow": false,
+    "links": []
+  },
+  {
+    "route": "/giao-dien-goc",
+    "width": 1440,
+    "title": "Đan Khuê | Bảo hộ, thiết bị và văn phòng phẩm",
+    "colors": {},
+    "invisible": [],
+    "overflow": false,
+    "links": [
+      "/tu-van/chuan-bi-thong-tin-thiet-bi-vat-tu",
+      "/tu-van/chuan-bi-thong-tin-thiet-bi-vat-tu",
+      "/tu-van/chuan-bi-thong-tin-thiet-bi-vat-tu"
+    ]
+  },
+  {
+    "state": "mobile-menu",
+    "width": 390,
+    "title": "Đan Khuê | Bảo hộ, thiết bị và văn phòng phẩm",
+    "colors": {},
+    "invisible": [],
+    "overflow": false,
+    "links": [
+      "/san-pham/trang-bi-an-toan-tren-cao",
+      "/san-pham/ho-hap-va-thinh-giac",
+      "/san-pham/gang-tay-bao-ho"
+    ]
+  }
+]

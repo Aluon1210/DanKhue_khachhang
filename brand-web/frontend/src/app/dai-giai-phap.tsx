@@ -132,7 +132,7 @@ export default function DaiGiaiPhap({ items }: { items: GiaiPhap[] }) {
         {items.map((item) => (
           <article className="u339-cd" key={item.slug}>
             <div className="u339-th">
-              <Image src={item.image} alt="" fill draggable={false} sizes="(max-width: 575px) 80vw, (max-width: 850px) 46vw, 31vw" />
+              <Image src={item.image} alt="" fill draggable={false} sizes="(max-width: 575px) 92vw, (max-width: 850px) 46vw, 31vw" />
             </div>
             <div className="u339-mt">
               <h3>{item.title}</h3>

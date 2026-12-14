@@ -8,9 +8,11 @@ import type { CategoryMenuItem } from "@/models/cay-danh-muc";
 import { getAccount } from "./actions";
 import { useCart } from "./gio-hang";
 import MenuDanhMuc from "./menu-danh-muc";
+import TimKiemNhanh from "./tim-kiem-nhanh";
 import { ACCOUNT_TOKEN_CHANGE, ACCOUNT_TOKEN_KEY, setAccountToken } from "./phien-tai-khoan";
 
 export default function DieuHuongChung() {
+  const [searchOpen, setSearchOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const [accountName, setAccountName] = useState("");
   const [categories, setCategories] = useState<CategoryMenuItem[]>([]);
@@ -90,7 +92,7 @@ export default function DieuHuongChung() {
   const postMenu = { name: "Bài viết", href: "/bai-viet", categoryPath: "/bai-viet?danh-muc=", categories: postCategories };
 
   return (
-    <header className="dk-header">
+    <header className={`dk-header${searchOpen ? " dk-header--search-open" : ""}`}>
       <div className="dk-container dk-header-inner">
         <Link className="dk-brand" href="/" aria-label="Đan Khuê, trang chủ">
           <Image className="dk-logo" src="/logo-dan-khue-khien.png" alt="" width={52} height={52} loading="eager" />
@@ -105,6 +107,7 @@ export default function DieuHuongChung() {
           <Link href="/#cau-hoi">Hỗ trợ</Link>
         </nav>
         <div className="dk-header-actions">
+          <TimKiemNhanh open={searchOpen} onOpenChange={setSearchOpen} />
           <div className="dk-account-menu" ref={accountMenuRef} onMouseEnter={() => setAccountOpen(true)} onMouseLeave={() => setAccountOpen(false)} onFocus={() => setAccountOpen(true)} onBlur={closeAccountMenuOnBlur}>
             <button className="dk-account-link dk-account-trigger" type="button" aria-label={accountName ? `Tài khoản của ${accountName}` : "Đăng nhập hoặc đăng ký"} title={accountName || "Đăng nhập hoặc đăng ký"} aria-expanded={accountOpen} aria-haspopup="menu" onClick={handleAccountClick}>
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M5 20c.7-4 3-6 7-6s6.3 2 7 6" /></svg>
@@ -120,13 +123,6 @@ export default function DieuHuongChung() {
           <Link className="dk-account-link dk-cart-link" href="/gio-hang" aria-label={`Giỏ hàng${items.length > 0 ? `, ${items.length} dòng sản phẩm` : ""}`} title="Giỏ hàng">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L20.5 8H7" /><circle cx="10" cy="19" r="1" /><circle cx="18" cy="19" r="1" /></svg>
             {items.length > 0 && <span className="dk-cart-count" aria-hidden="true">{items.length}</span>}
-          </Link>
-          <Link className="dk-search-button" href="/tim-kiem" aria-label="Tìm kiếm">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="10.5" cy="10.5" r="6.5" />
-              <path d="m15.1 15.1 5 5" />
-            </svg>
-            <span>Tìm kiếm</span>
           </Link>
           <Link className="dk-button" href="/yeu-cau-bao-gia">
             Yêu cầu báo giá <span>→</span>

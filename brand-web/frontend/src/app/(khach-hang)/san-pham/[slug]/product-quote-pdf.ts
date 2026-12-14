@@ -22,13 +22,12 @@ const brand = {
   name: "Công ty Cổ phần Bảo hộ và Thiết bị Đan Khuê",
   phone: "0989 062 212",
   email: "baoholaodongdankhue@gmail.com",
-  navy: "#030282",
-  muted: "#526774",
-  line: "#cfdbe3",
-  surface: "#eef3f6",
+  navy: "#030382",
+  muted: "#030382",
+  line: "#030382",
+  surface: "#ffffff",
   white: "#ffffff",
-  onNavy: "#d5e4e9",
-  copper: "#d6ae78",
+  onNavy: "#ffffff",
 };
 
 const money = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 0 });
@@ -186,7 +185,7 @@ export async function downloadProductQuote(quote: QuotePdf) {
               fillColor: brand.navy,
               alignment: "right",
               stack: [
-                { text: "Liên hệ báo giá", fontSize: 9.5, color: brand.copper, bold: true },
+                { text: "Liên hệ báo giá", fontSize: 9.5, color: brand.white, bold: true },
                 { text: brand.phone, link: "tel:0989062212", color: brand.white, margin: [0, 3, 0, 0] },
                 { text: brand.email, link: `mailto:${brand.email}`, fontSize: 9, color: brand.onNavy },
               ],

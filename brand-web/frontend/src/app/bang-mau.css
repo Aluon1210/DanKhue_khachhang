@@ -1,0 +1,48 @@
+/* Hai màu giao diện: trắng là nền chính, #030382 là điểm nhấn duy nhất.
+   Đường viền và bóng chỉ dùng độ trong suốt của chính màu nhận diện. */
+:root {
+  color-scheme: light;
+  --brand-primary: #030382;
+  --brand-primary-rgb: 3 3 130;
+  --brand-white: #ffffff;
+  --brand-white-rgb: 255 255 255;
+  --brand-border: rgb(var(--brand-primary-rgb) / .22);
+  --bs-primary: var(--brand-primary);
+  --bs-primary-rgb: 3, 3, 130;
+  --bs-body-color: var(--brand-primary);
+  --bs-body-bg: var(--brand-white);
+  --bs-link-color: var(--brand-primary);
+  --bs-link-color-rgb: 3, 3, 130;
+  --bs-link-hover-color: var(--brand-primary);
+  --bs-link-hover-color-rgb: 3, 3, 130;
+  --bs-border-color: var(--brand-border);
+  --bs-secondary-color: var(--brand-primary);
+  --bs-secondary-bg: var(--brand-white);
+  --bs-tertiary-bg: var(--brand-white);
+}
+
+.btn-primary, .btn-outline-primary {
+  --bs-btn-color: var(--brand-white);
+  --bs-btn-bg: var(--brand-primary);
+  --bs-btn-border-color: var(--brand-primary);
+  --bs-btn-hover-color: var(--brand-white);
+  --bs-btn-hover-bg: var(--brand-primary);
+  --bs-btn-hover-border-color: var(--brand-primary);
+  --bs-btn-active-color: var(--brand-white);
+  --bs-btn-active-bg: var(--brand-primary);
+  --bs-btn-active-border-color: var(--brand-primary);
+  --bs-btn-disabled-color: var(--brand-white);
+  --bs-btn-disabled-bg: var(--brand-primary);
+  --bs-btn-disabled-border-color: var(--brand-primary);
+  --bs-btn-focus-shadow-rgb: 3, 3, 130;
+}
+.btn-outline-primary { --bs-btn-color: var(--brand-primary); --bs-btn-bg: var(--brand-white); }
+
+:where(button, input, select, textarea) { color: inherit; accent-color: var(--brand-primary); }
+::placeholder { color: var(--brand-primary); opacity: .65; }
+.form-control:focus, .form-select:focus {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 .25rem rgb(var(--brand-primary-rgb) / .2);
+}
+.form-check-input:checked { background-color: var(--brand-primary); border-color: var(--brand-primary); }
+.form-check-input:focus { border-color: var(--brand-primary); box-shadow: 0 0 0 .25rem rgb(var(--brand-primary-rgb) / .2); }

@@ -1,9 +1,8 @@
 "use client";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { getAccount } from "./actions";
-import { luuBaoGiaTuGioHang } from "./bao-gia-tu-gio-hang";
+import { submitConsultation } from "./tu-van-actions";
 
 export type CartItem = {
   id:string;
@@ -72,7 +71,6 @@ function hasConfirmedPrice(item: CartItem) {
 }
 
 export default function GioHang() {
-  const router = useRouter();
   const {items,remove,updateQuantity,removeOrdered}=useCart();
   const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set());
   const [notice,setNotice]=useState("");
@@ -89,6 +87,7 @@ export default function GioHang() {
   const [coupon,setCoupon]=useState("");
   const [submitError,setSubmitError]=useState("");
   const [submitting,setSubmitting]=useState(false);
+  const [exportingPdf,setExportingPdf]=useState(false);
   const orderPending = useRef(false);
   useEffect(() => {
     const token = sessionStorage.getItem("dan-khue-account-token");
@@ -126,13 +125,69 @@ export default function GioHang() {
     setSubmitError("");
   }
 
-  function requestQuote() {
+  async function requestQuote() {
     if (orderPending.current || selectedItems.length === 0) return;
+    setSubmitError("");
+    if (contactName.trim().length < 2 || phone.trim().length < 8) {
+      setSubmitError("Vui lòng nhập họ tên và số điện thoại hợp lệ trước khi gửi yêu cầu báo giá.");
+      return;
+    }
+    const addressFull = [address.trim(), ward.trim(), district.trim(), province.trim()].filter(Boolean).join(", ");
+    const productLines = selectedItems.map((item, index) => {
+      const details = [item.variantName, item.sku && `SKU ${item.sku}`].filter(Boolean).join(" · ");
+      return `${index + 1}. ${item.name}${details ? ` (${details})` : ""} — ${item.quantity} ${item.unit || "đơn vị"}`;
+    });
+    const message = [
+      "YÊU CẦU BÁO GIÁ TỪ GIỎ HÀNG",
+      companyName.trim() && `Doanh nghiệp: ${companyName.trim()}`,
+      `Danh sách sản phẩm:\n${productLines.join("\n")}`,
+      note.trim() && `Ghi chú: ${note.trim()}`,
+    ].filter(Boolean).join("\n\n");
+    if (message.length > 3000) {
+      setSubmitError("Danh sách vượt giới hạn gửi trực tuyến. Bỏ bớt sản phẩm hoặc tải PDF rồi liên hệ với Đan Khuê.");
+      return;
+    }
+
+    orderPending.current = true;
+    setSubmitting(true);
     try {
-      luuBaoGiaTuGioHang(selectedItems, note);
-      router.push("/yeu-cau-bao-gia?nguon=gio-hang");
-    } catch {
-      setNotice("Chưa lưu được danh sách báo giá. Vui lòng cho phép trình duyệt lưu trữ rồi thử lại.");
+      const result = await submitConsultation({
+        name: contactName,
+        phone,
+        email,
+        address: addressFull,
+        message,
+      });
+      if ("error" in result) throw new Error(result.error);
+      setNotice(result.message);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : "Chưa gửi được yêu cầu báo giá. Vui lòng thử lại.");
+    } finally {
+      orderPending.current = false;
+      setSubmitting(false);
+    }
+  }
+
+  async function exportQuotePdf() {
+    if (!selectedItems.length || exportingPdf) return;
+    setSubmitError("");
+    setExportingPdf(true);
+    try {
+      const { downloadCartQuotePdf } = await import("./bao-gia-gio-hang-pdf");
+      const addressFull = [address.trim(), ward.trim(), district.trim(), province.trim()].filter(Boolean).join(", ");
+      await downloadCartQuotePdf(selectedItems, {
+        companyName,
+        contactName,
+        phone,
+        email,
+        address: addressFull,
+        note,
+      });
+      setNotice("Đã tải PDF danh sách sản phẩm đã chọn.");
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : "Chưa xuất được PDF. Vui lòng thử lại.");
+    } finally {
+      setExportingPdf(false);
     }
   }
 
@@ -329,7 +384,8 @@ export default function GioHang() {
               <dl className="checkout-totals"><div><dt>{needsQuote ? "Tạm tính hàng đã có giá" : `Tạm tính (${totalQuantity})`}</dt><dd>{money.format(subtotal)}đ</dd></div><div><dt>Phí vận chuyển</dt><dd>Tính theo địa chỉ kho nhận</dd></div><div className="checkout-total"><dt>Tổng thanh toán</dt><dd><strong>{needsQuote ? "Chờ báo giá" : `${money.format(total)}đ`}</strong><small>(Hỗ trợ xuất hóa đơn GTGT theo thông tin doanh nghiệp)</small></dd></div></dl>
               <label className="checkout-invoice"><input type="checkbox"/> Yêu cầu xuất hóa đơn GTGT (VAT) cho doanh nghiệp</label>
               <button className="checkout-submit" type="submit" form="checkout-form" disabled={submitting || !selectedItems.length || needsQuote}>{submitting?"Đang tạo đơn...":"Đặt hàng"} <span aria-hidden="true">→</span></button>
-              <button className="checkout-quote" type="button" disabled={submitting || !selectedItems.length} onClick={requestQuote}>Yêu cầu báo giá</button>
+              <button className="checkout-quote" type="button" disabled={submitting || !selectedItems.length} onClick={() => void requestQuote()}>{submitting ? "Đang gửi yêu cầu…" : "Yêu cầu báo giá"}</button>
+              <button className="checkout-quote" type="button" disabled={!selectedItems.length || exportingPdf} onClick={() => void exportQuotePdf()}>{exportingPdf ? "Đang tạo PDF…" : "Tải PDF danh sách"}</button>
               {!selectedItems.length && <p className="checkout-selection-help">Tích chọn sản phẩm để đặt hàng hoặc yêu cầu báo giá.</p>}
               {needsQuote && <p className="checkout-selection-help">Có sản phẩm cần báo giá. Bỏ chọn các sản phẩm này để đặt hàng, hoặc gửi yêu cầu báo giá cho cả danh sách đã chọn.</p>}
               <p className="checkout-notice" role="status" aria-live="polite">{notice}</p>

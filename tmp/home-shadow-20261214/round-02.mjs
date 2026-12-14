@@ -1,0 +1,11 @@
+const task = await taskSpace(12);
+const page = task.page('p1');
+await page.cdp('Emulation.setDeviceMetricsOverride', {width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false});
+await page.evaluate(() => document.querySelector('#nhom-hang-chu-luc').scrollIntoView({behavior: 'instant'}));
+await page.hover('.u339-cd:first-child');
+await page.waitForFunction(() => getComputedStyle(document.querySelector('.u339-cd')).boxShadow.includes('0.28'));
+console.log({hover: await page.evaluate(() => getComputedStyle(document.querySelector('.u339-cd')).boxShadow), screenshot: await page.screenshot({path: 'C:/xampp/htdocs/DanKhue_khachhang/tmp/home-shadow-20261214/cards.png'})});
+await page.evaluate(() => { const track = document.querySelector('.u339-tr'); track.scrollTo({left: track.scrollWidth, behavior: 'instant'}); });
+console.log(await page.evaluate(() => {const track = document.querySelector('.u339-tr'); const last = track.lastElementChild.getBoundingClientRect(); const bounds = track.getBoundingClientRect(); return {lastCardVisible: last.right <= bounds.right, shadowSpaceRight: bounds.right - last.right, trackPadding: getComputedStyle(track).padding};}));
+await page.cdp('Emulation.setEmulatedMedia', {features: [{name: 'prefers-reduced-motion', value: 'reduce'}]});
+console.log({reducedMotionTransition: await page.evaluate(() => getComputedStyle(document.querySelector('.u339-cd')).transitionDuration)});

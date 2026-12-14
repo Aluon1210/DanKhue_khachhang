@@ -1,0 +1,182 @@
+[
+  {
+    "route": "/",
+    "title": "Đan Khuê | Bảo hộ, thiết bị và văn phòng phẩm",
+    "colors": {
+      "rgb(0, 0, 0)": [
+        {
+          "cls": "is-active",
+          "property": "color"
+        },
+        {
+          "cls": "",
+          "property": "color"
+        },
+        {
+          "cls": "",
+          "property": "color"
+        }
+      ]
+    },
+    "invisible": [],
+    "overflow": false,
+    "links": [
+      "/san-pham/trang-bi-an-toan-tren-cao",
+      "/san-pham/ho-hap-va-thinh-giac",
+      "/san-pham/gang-tay-bao-ho"
+    ]
+  },
+  {
+    "route": "/danh-muc/bao-ho-lao-dong",
+    "title": "Bảo hộ lao động | Đan Khuê",
+    "colors": {},
+    "invisible": [],
+    "overflow": false,
+    "links": [
+      "/san-pham/ao-phan-quang",
+      "/san-pham/bao-ve-dau-va-mat",
+      "/san-pham/gang-tay-bao-ho"
+    ]
+  },
+  {
+    "route": "/danh-muc/trang-phuc-dong-phuc",
+    "title": "Trang phục & Đồng phục | Đan Khuê",
+    "colors": {},
+    "invisible": [],
+    "overflow": false,
+    "links": []
+  },
+  {
+    "route": "/danh-muc/van-phong-pham-tron-goi",
+    "title": "Văn phòng phẩm | Đan Khuê",
+    "colors": {},
+    "invisible": [],
+    "overflow": false,
+    "links": [
+      "/san-pham/bia-va-luu-tru-ho-so",
+      "/san-pham/but-va-dung-cu-viet",
+      "/san-pham/dung-cu-van-phong"
+    ]
+  },
+  {
+    "route": "/danh-muc/thiet-bi-vat-tu",
+    "title": "Thiết bị vật tư | Đan Khuê",
+    "colors": {},
+    "invisible": [],
+    "overflow": false,
+    "links": [
+      "/san-pham/ban-ghe-van-phong",
+      "/san-pham/pccc-va-cuu-nan",
+      "/san-pham/tu-ke-va-luu-tru"
+    ]
+  },
+  {
+    "route": "/san-pham/trang-bi-an-toan-tren-cao",
+    "title": "Trang bị an toàn trên cao | Đan Khuê",
+    "colors": {
+      "rgb(0, 0, 0)": [
+        {
+          "cls": "",
+          "property": "color"
+        }
+      ]
+    },
+    "invisible": [
+      {
+        "cls": "button button-orange product-primary-action",
+        "text": "Yêu cầu báo giá sỉ",
+        "color": "rgb(3, 3, 130)"
+      }
+    ],
+    "overflow": false,
+    "links": []
+  },
+  {
+    "route": "/bai-viet",
+    "title": "Bài viết | Đan Khuê",
+    "colors": {},
+    "invisible": [],
+    "overflow": false,
+    "links": [
+      "/tu-van/chuan-bi-thong-tin-thiet-bi-vat-tu",
+      "/tu-van/lap-danh-sach-van-phong-pham",
+      "/tu-van/doi-chieu-thong-so-bao-ho"
+    ]
+  },
+  {
+    "route": "/tim-kiem",
+    "title": "Tìm nhóm hàng | Đan Khuê",
+    "colors": {},
+    "invisible": [],
+    "overflow": false,
+    "links": []
+  },
+  {
+    "route": "/gio-hang",
+    "title": "Đan Khuê | Bảo hộ, thiết bị và văn phòng phẩm",
+    "colors": {},
+    "invisible": [],
+    "overflow": false,
+    "links": []
+  },
+  {
+    "route": "/yeu-cau-bao-gia",
+    "title": "Danh sách yêu cầu báo giá | Đan Khuê",
+    "colors": {},
+    "invisible": [],
+    "overflow": false,
+    "links": []
+  },
+  {
+    "route": "/bao-gia-san-pham",
+    "title": "Báo giá theo số lượng | Đan Khuê",
+    "colors": {},
+    "invisible": [],
+    "overflow": false,
+    "links": [
+      "/san-pham/ao-polo-dong-phuc"
+    ]
+  },
+  {
+    "route": "/tai-khoan",
+    "title": "Đan Khuê | Bảo hộ, thiết bị và văn phòng phẩm",
+    "colors": {},
+    "invisible": [],
+    "overflow": false,
+    "links": []
+  },
+  {
+    "route": "/lich-su-don-hang",
+    "title": "Đan Khuê | Bảo hộ, thiết bị và văn phòng phẩm",
+    "colors": {},
+    "invisible": [],
+    "overflow": false,
+    "links": []
+  },
+  {
+    "route": "/quan-tri",
+    "title": "Đan Khuê | Bảo hộ, thiết bị và văn phòng phẩm",
+    "colors": {},
+    "invisible": [],
+    "overflow": false,
+    "links": []
+  },
+  {
+    "route": "/giao-dien-goc",
+    "title": "Đan Khuê | Bảo hộ, thiết bị và văn phòng phẩm",
+    "colors": {},
+    "invisible": [
+      {
+        "cls": "",
+        "text": "nhu cầu vận hành.",
+        "color": "rgb(3, 3, 130)"
+      }
+    ],
+    "overflow": false,
+    "links": [
+      "/tu-van/chuan-bi-thong-tin-thiet-bi-vat-tu",
+      "/tu-van/chuan-bi-thong-tin-thiet-bi-vat-tu",
+      "/tu-van/chuan-bi-thong-tin-thiet-bi-vat-tu"
+    ]
+  }
+]

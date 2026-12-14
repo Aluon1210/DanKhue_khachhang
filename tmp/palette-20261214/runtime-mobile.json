@@ -1,0 +1,149 @@
+[
+  {
+    "route": "/",
+    "title": "Đan Khuê | Bảo hộ, thiết bị và văn phòng phẩm",
+    "colors": {},
+    "invisible": [],
+    "overflow": false,
+    "links": [
+      "/san-pham/trang-bi-an-toan-tren-cao",
+      "/san-pham/ho-hap-va-thinh-giac",
+      "/san-pham/gang-tay-bao-ho"
+    ]
+  },
+  {
+    "route": "/danh-muc/bao-ho-lao-dong",
+    "title": "Bảo hộ lao động | Đan Khuê",
+    "colors": {},
+    "invisible": [],
+    "overflow": false,
+    "links": [
+      "/san-pham/ao-phan-quang",
+      "/san-pham/bao-ve-dau-va-mat",
+      "/san-pham/gang-tay-bao-ho"
+    ]
+  },
+  {
+    "route": "/san-pham/trang-bi-an-toan-tren-cao",
+    "title": "Trang bị an toàn trên cao | Đan Khuê",
+    "colors": {},
+    "invisible": [],
+    "overflow": false,
+    "links": []
+  },
+  {
+    "route": "/bai-viet",
+    "title": "Bài viết | Đan Khuê",
+    "colors": {},
+    "invisible": [],
+    "overflow": false,
+    "links": [
+      "/tu-van/chuan-bi-thong-tin-thiet-bi-vat-tu",
+      "/tu-van/lap-danh-sach-van-phong-pham",
+      "/tu-van/doi-chieu-thong-so-bao-ho"
+    ]
+  },
+  {
+    "route": "/tu-van/chuan-bi-thong-tin-thiet-bi-vat-tu",
+    "title": "Cần chuẩn bị thông tin gì khi hỏi mua thiết bị vật tư? | Đan Khuê",
+    "colors": {},
+    "invisible": [],
+    "overflow": false,
+    "links": [
+      "/tu-van/lap-danh-sach-van-phong-pham",
+      "/tu-van/doi-chieu-thong-so-bao-ho"
+    ]
+  },
+  {
+    "route": "/tai-khoan",
+    "title": "Đan Khuê | Bảo hộ, thiết bị và văn phòng phẩm",
+    "colors": {},
+    "invisible": [],
+    "overflow": false,
+    "links": []
+  },
+  {
+    "route": "/gio-hang",
+    "title": "Đan Khuê | Bảo hộ, thiết bị và văn phòng phẩm",
+    "colors": {},
+    "invisible": [],
+    "overflow": false,
+    "links": []
+  },
+  {
+    "route": "/yeu-cau-bao-gia",
+    "title": "Danh sách yêu cầu báo giá | Đan Khuê",
+    "colors": {},
+    "invisible": [],
+    "overflow": false,
+    "links": []
+  },
+  {
+    "route": "/bao-gia-san-pham",
+    "title": "Báo giá theo số lượng | Đan Khuê",
+    "colors": {},
+    "invisible": [],
+    "overflow": false,
+    "links": [
+      "/san-pham/ao-polo-dong-phuc"
+    ]
+  },
+  {
+    "route": "/lich-su-don-hang",
+    "title": "Đan Khuê | Bảo hộ, thiết bị và văn phòng phẩm",
+    "colors": {},
+    "invisible": [],
+    "overflow": false,
+    "links": []
+  },
+  {
+    "route": "/quan-tri/san-pham",
+    "title": "Đan Khuê | Bảo hộ, thiết bị và văn phòng phẩm",
+    "colors": {},
+    "invisible": [],
+    "overflow": false,
+    "links": []
+  },
+  {
+    "route": "/quan-tri/bien-the",
+    "title": "Đan Khuê | Bảo hộ, thiết bị và văn phòng phẩm",
+    "colors": {},
+    "invisible": [],
+    "overflow": false,
+    "links": []
+  },
+  {
+    "route": "/quan-tri/binh-luan",
+    "title": "Đan Khuê | Bảo hộ, thiết bị và văn phòng phẩm",
+    "colors": {},
+    "invisible": [],
+    "overflow": false,
+    "links": []
+  },
+  {
+    "route": "/giao-dien-goc",
+    "title": "Đan Khuê | Bảo hộ, thiết bị và văn phòng phẩm",
+    "colors": {},
+    "invisible": [
+      {
+        "cls": "",
+        "text": "nhu cầu vận hành.",
+        "color": "rgb(3, 3, 130)"
+      }
+    ],
+    "overflow": false,
+    "links": [
+      "/tu-van/chuan-bi-thong-tin-thiet-bi-vat-tu",
+      "/tu-van/chuan-bi-thong-tin-thiet-bi-vat-tu",
+      "/tu-van/chuan-bi-thong-tin-thiet-bi-vat-tu"
+    ]
+  },
+  {
+    "route": "/trang-khong-ton-tai",
+    "title": "Đan Khuê | Bảo hộ, thiết bị và văn phòng phẩm",
+    "colors": {},
+    "invisible": [],
+    "overflow": false,
+    "links": []
+  }
+]

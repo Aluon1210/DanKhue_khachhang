@@ -1,20 +1,10 @@
 ---
 name: "Đan Khuê — trang chủ"
-description: "Phòng trưng bày số với ảnh thật, chữ lớn và mặt phẳng xanh hải quân."
+description: "Nền trắng cho nội dung, xanh chủ đạo #030382 cho header, footer và hành động."
 colors:
-  nen-dam: "#082f49"
-  nen-sau: "#071f2e"
-  nen-nhat: "#f1f5f5"
-  xanh-suong: "#b9d8df"
-  dong: "#d6ae78"
-  dong-hover: "#eac99d"
-  chu: "#102c3d"
-  chu-phu: "#506674"
-  chu-phu-ke-thua: "#526774"
-  trang: "#fff"
-  chu-tren-nen-dam: "#d5e4e9"
-  vien-nut-phu: "#9cbac8"
-  nen-nut-phu-hover: "#17445e"
+  primary: "#030382"
+  white: "#ffffff"
+  border: "rgb(3 3 130 / 22%)"
 typography:
   display:
     fontFamily: '"Be Vietnam Pro", sans-serif'
@@ -56,25 +46,25 @@ spacing:
   muc-may-tinh: "112px"
 components:
   button-primary:
-    backgroundColor: "{colors.dong}"
-    textColor: "{colors.nen-sau}"
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.white}"
     typography: "{typography.label}"
     rounded: "{rounded.vuong}"
     padding: "16px 28px"
   button-primary-hover:
-    backgroundColor: "{colors.dong-hover}"
+    backgroundColor: "{colors.primary}"
   button-quote:
-    backgroundColor: "{colors.dong}"
-    textColor: "{colors.nen-sau}"
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.white}"
     rounded: "{rounded.vuong}"
     padding: "15px 24px"
   button-outline:
     backgroundColor: "transparent"
-    textColor: "{colors.trang}"
+    textColor: "{colors.white}"
     rounded: "{rounded.vuong}"
     padding: "15px 24px"
   button-outline-hover:
-    backgroundColor: "{colors.nen-nut-phu-hover}"
+    backgroundColor: "{colors.primary}"
   text-link:
     typography: "{typography.label}"
     padding: "12px 0"
@@ -90,9 +80,9 @@ components:
 
 **Creative North Star: "Phòng trưng bày kiến trúc"**
 
-Ảnh thật dẫn trải nghiệm, chữ lớn và khoảng trống rộng làm rõ từng nhu cầu cung ứng. Nền xanh hải quân xen mặt phẳng sáng, điểm nhấn đồng dành cho hành động; ngôn ngữ hình thức dùng cạnh thẳng và đường phân cách mảnh.
+Ảnh thật dẫn trải nghiệm, chữ lớn và khoảng trống rộng làm rõ từng nhu cầu cung ứng. Nền trắng giữ nội dung thoáng; header và footer dùng xanh chủ đạo #030382 với chữ trắng để đóng khung trang, đồng thời xanh tiếp tục nhận diện các hành động. Ngôn ngữ hình thức dùng cạnh thẳng và đường phân cách mảnh.
 
-Tài liệu ghi hệ hình ảnh và màu sắc của trang chủ đã triển khai trong `src/app/trang-chu.css`, cùng các thành phần riêng của trang chủ. Font Be Vietnam Pro được dùng thống nhất toàn ứng dụng; cỡ nội dung tối thiểu là 14px, còn tiêu đề giữ phân cấp theo vai trò. Các trang danh mục và quản trị tiếp tục giữ màu sắc, bố cục riêng.
+Tài liệu ghi hệ hình ảnh và màu sắc của trang chủ đã triển khai trong `src/app/trang-chu.css`, cùng các thành phần riêng của trang chủ. Font Be Vietnam Pro được dùng thống nhất toàn ứng dụng; cỡ nội dung tối thiểu là 14px, còn tiêu đề giữ phân cấp theo vai trò. Bảng màu được dùng chung cho trang chủ, danh mục, sản phẩm, bài viết, tài khoản, giỏ hàng, báo giá và quản trị; mỗi trang giữ bố cục riêng.
 
 **Key Characteristics:**
 - Ảnh không gian thật, khung ảnh vuông góc.
@@ -104,22 +94,16 @@ Bằng chứng: `src/app/trang-chu.css`, `khong-gian-mo-dau.tsx`, `page.tsx`, `n
 
 ## Colors
 
-Bảng màu lạnh được cân bằng bằng điểm đồng ấm; token ở frontmatter là giá trị chuẩn cho phạm vi trang chủ.
+Cập nhật ngày 14/12/2026 theo yêu cầu: chỉ dùng trắng và **#030382**, không thêm màu nhấn thứ ba.
 
-### Primary
-- **Đồng**: nút hành động chính, vùng chọn văn bản và vòng lấy nét; biến thể sáng hơn dùng khi rê chuột lên nút mở đầu.
-- **Xanh hải quân**: các vùng báo giá, liên hệ; xanh sâu dùng cuối trang, phần doanh nghiệp và nền ảnh.
-
-### Secondary
-- **Xanh sương**: dòng nhấn trong tiêu đề mở đầu và nét nhận diện trên nền tối.
-
-### Neutral
-- **Trắng / nền nhạt**: nội dung, nhóm hàng, lĩnh vực và câu hỏi thường gặp.
-- **Chữ / chữ phụ**: chữ chính xanh đen, phần giới thiệu dùng chữ phụ mới; nhiều mô tả vẫn kế thừa chữ phụ cũ. Không gộp hai giá trị thành một token giả.
-- **Chữ trên nền đậm / viền nút phụ**: nội dung báo giá và nút viền.
-
-### Named Rules
-**The Điểm đồng cho hành động Rule.** Dùng đồng cho hành động và tiêu điểm, giữ nền đọc là các mặt phẳng xanh hoặc sáng đã triển khai.
+- Nguồn chuẩn: src/app/bang-mau.css, được nhập từ globals.css.
+- --brand-primary: #030382 (RGB 3, 3, 130): chữ, liên kết, biểu tượng, nút chính và vòng lấy nét.
+- --brand-white: #ffffff: nền trang, thẻ, biểu mẫu, menu; chữ trên nút xanh.
+- --brand-border: chính màu #030382 với độ trong suốt 22%. Bóng và lớp phủ cũng chỉ dùng RGB của hai màu trên.
+- Trạng thái lỗi/thành công phân biệt bằng nội dung, nhãn và biểu tượng, không thêm đỏ/xanh lá/cam.
+- Các tên biến cũ như --dk-orange, --dk-dong là bí danh tương thích của màu chủ đạo, không còn là màu cam/đồng.
+- Mẫu PDF báo giá dùng cùng #030382 và trắng. Ảnh sản phẩm, ảnh thực tế và logo gốc giữ màu nội dung.
+- Không dùng #030282, xanh hải quân khác hoặc bộ lọc brightness để đổi màu nút khi rê chuột. Dùng đảo nền/chữ, đường viền hoặc bóng với cùng bảng màu.
 
 ## Typography
 
@@ -150,7 +134,7 @@ Nhóm hàng có ba cột, hai cột ở ≤950px và một cột ở ≤370px; �
 
 ## Elevation & Depth
 
-Trang chủ dùng chồng lớp ảnh và nền bán trong suốt; bảng nhu cầu và khối cửa hàng là hai ngoại lệ có bóng đổ mềm để phân cấp bề mặt. Thanh điều hướng là lớp tuyệt đối trên ảnh, nền rgba(7,31,46,.76), không phải thanh cố định khi cuộn. Hai gradient phủ ảnh làm tối phía chữ và chân ảnh; chúng là chức năng bảo đảm đọc được trên ảnh, không phải họa tiết trang trí.
+Trang chủ dùng chồng lớp ảnh và nền bán trong suốt; bảng nhu cầu và khối cửa hàng là hai ngoại lệ có bóng đổ mềm để phân cấp bề mặt. Thanh điều hướng là lớp tuyệt đối trên ảnh, nền dùng biến màu nhận diện, không phải thanh cố định khi cuộn. Hai gradient phủ ảnh làm tối phía chữ và chân ảnh; chúng là chức năng bảo đảm đọc được trên ảnh, không phải họa tiết trang trí.
 
 ### Named Rules
 **The Độ sâu từ ảnh Rule.** Tách nội dung bằng nền, lớp phủ và đường viền; giữ thẻ nội dung phẳng như bản triển khai.
@@ -163,9 +147,7 @@ Trang chủ dùng chồng lớp ảnh và nền bán trong suốt; bảng nhu c�
 
 ### Buttons
 
-Nút mở đầu màu đồng, cao tối thiểu 58px, đệm theo `button-primary`; điện thoại cao tối thiểu 54px, đệm 15px 22px. Rê chuột đổi sang đồng sáng trong 0.2s. Nút báo giá bên dưới cao tối thiểu 56px, theo `button-quote`; kế thừa `filter: brightness(.94)` khi rê chuột. Nút viền có viền 1px và nền trong suốt, rê chuột dùng nền xanh đậm hơn, vẫn kế thừa bộ lọc sáng.
-
-Liên kết hành động có đường dưới, vùng cao tối thiểu 44px; liên kết phụ trên ảnh dùng chữ trắng và viền nhạt. Lấy nét trên a/button/summary trong trang chủ có outline đồng 3px, lệch 5px. Liên kết bỏ qua đầu trang xuất hiện khi lấy nét.
+Nút chính có nền #030382 và chữ trắng. Nút phụ có nền trắng, chữ và viền #030382; khi rê chuột có thể đảo thành nền xanh, chữ trắng. Vòng lấy nét dùng màu chủ đạo. Kích thước và bố cục theo CSS của từng trang. Liên kết bỏ qua đầu trang xuất hiện khi lấy nét.
 
 ### Cards / Containers
 

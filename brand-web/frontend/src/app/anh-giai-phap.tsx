@@ -141,7 +141,6 @@ export default function AnhGiaiPhap() {
                   aria-pressed={active}
                   onClick={() => chonGiaiPhap(index)}
                 />
-                <div className="dk-solution-overlay" />
                 <div className="dk-solution-caption">
                   <h3>{muc.name}</h3>
                   {active && (

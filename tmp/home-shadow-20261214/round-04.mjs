@@ -1,0 +1,12 @@
+const task = await taskSpace('Bo goc dai giai phap');
+const page = task.page('p1');
+console.log({spaceId: task.spaceId});
+await page.goto('http://localhost:3000');
+await page.cdp('Emulation.setDeviceMetricsOverride', {width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false});
+await page.click('.dk-solution-panel:last-child .dk-solution-select');
+await page.waitForFunction(() => document.querySelector('.dk-solution-panel:last-child').classList.contains('is-active') && !document.querySelector('.dk-solution-strip').getAnimations({subtree: true}).some(a => a.playState === 'running'));
+await page.evaluate(() => document.querySelector('#giai-phap').scrollIntoView({behavior: 'instant'}));
+console.log({desktop: await page.evaluate(() => [...document.querySelectorAll('.dk-solution-panel')].map(el => ({radius: getComputedStyle(el).borderRadius, contentRadius: getComputedStyle(el.firstElementChild).borderRadius, outline: getComputedStyle(el.querySelector('button')).outlineStyle}))), screenshot: await page.screenshot({path: 'C:/xampp/htdocs/DanKhue_khachhang/tmp/home-shadow-20261214/rounded-desktop.png'})});
+await page.cdp('Emulation.setDeviceMetricsOverride', {width: 390, height: 844, deviceScaleFactor: 1, mobile: true});
+await page.evaluate(() => document.querySelector('#giai-phap').scrollIntoView({behavior: 'instant'}));
+console.log({mobile: await page.evaluate(() => ({radius: getComputedStyle(document.querySelector('.dk-solution-panel.is-active')).borderRadius, viewport: innerWidth, width: document.documentElement.scrollWidth})), screenshot: await page.screenshot({path: 'C:/xampp/htdocs/DanKhue_khachhang/tmp/home-shadow-20261214/rounded-mobile.png'})});
