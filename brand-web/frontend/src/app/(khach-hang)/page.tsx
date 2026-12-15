@@ -1,5 +1,7 @@
 ﻿import { readFile } from "node:fs/promises";
 import path from "node:path";
+import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Image from "next/image";
 import Link from "next/link";
 import { categoryTree } from "@/models/cay-danh-muc";
@@ -20,6 +22,40 @@ import "../gioi-thieu-dan-khue.css";
 import "../trang-chu-cung-ung.css";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const requestHeaders = await headers();
+  const host = requestHeaders.get("host");
+  const protocol = requestHeaders.get("x-forwarded-proto") === "https" ? "https" : "http";
+  const metadataBase = host ? URL.parse(`${protocol}://${host}`) : null;
+  const title = "Đan Khuê | Cung ứng cho doanh nghiệp";
+  const description = "Bảo hộ lao động, thiết bị vật tư và văn phòng phẩm trọn gói cho doanh nghiệp.";
+  const image = {
+    url: "/anh-bia-chia-se-dan-khue.png",
+    width: 1200,
+    height: 630,
+    type: "image/png",
+    alt: "Logo Đan Khuê trên nền trắng",
+  };
+
+  return {
+    metadataBase,
+    openGraph: {
+      type: "website",
+      locale: "vi_VN",
+      siteName: "Đan Khuê",
+      title,
+      description,
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image],
+    },
+  };
+}
 
 type FAQItem = { id: string; question: string; answer: string; image: string };
 

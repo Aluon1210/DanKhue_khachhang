@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { getAccount } from "./actions";
 import { submitConsultation } from "./tu-van-actions";
 import { CartCheck, QuantityStepper } from "./dieu-khien-gio-hang";
+import { KienHangGioHang } from "./kien-hang-gio-hang";
 import { loadAccountCart, saveAccountCart } from "./actions";
 import { ACCOUNT_TOKEN_CHANGE, ACCOUNT_TOKEN_KEY } from "./phien-tai-khoan";
 
@@ -361,10 +362,16 @@ export default function GioHang() {
   return (
     <main id="noi-dung" tabIndex={-1} className="cart-page">
       <div className="cart-shell dk-container">
-        <div className="cart-heading">
-          <h1>Giỏ hàng <span>{items.length} sản phẩm</span></h1>
-          {!!items.length && <Link className="checkout-back" href="/tim-kiem"><CartIcon name="back"/>Tiếp tục xem danh mục</Link>}
-        </div>
+        <header className="cart-heading">
+          <div className="cart-heading-copy">
+            {!!items.length && <Link className="checkout-back" href="/tim-kiem"><CartIcon name="back"/>Tiếp tục xem danh mục</Link>}
+            <div className="cart-heading-title">
+              <h1>Giỏ hàng</h1>
+              <span>{items.length} sản phẩm</span>
+            </div>
+          </div>
+          <KienHangGioHang><CartIcon name="box"/></KienHangGioHang>
+        </header>
 
         {!items.length ? (
           <section className="cart-empty" aria-labelledby="cart-empty-heading">
@@ -377,7 +384,8 @@ export default function GioHang() {
         ) : (
           <div className="checkout-layout">
             <form id="checkout-form" className="checkout-form" onSubmit={placeOrder}>
-              <section className="checkout-lines" aria-label="Sản phẩm trong giỏ hàng">
+              <section className="checkout-lines" aria-labelledby="checkout-lines-heading">
+                <h2 id="checkout-lines-heading">Danh sách sản phẩm</h2>
                 <div className="checkout-selection">
                   <label className="u433-row">
                     <CartCheck checked={allSelected} disabled={submitting}
@@ -392,31 +400,34 @@ export default function GioHang() {
                 </div>
                 {items.map(item => {
                   const priced = hasConfirmedPrice(item);
+                  const variantName = item.variantName?.trim();
+                  const hasDistinctVariant = variantName && variantName !== item.name.trim();
+                  const displayName = hasDistinctVariant ? variantName : item.name;
                   return (
-                    <article className="checkout-line" key={item.id}>
+                    <article className="checkout-line" key={item.id} data-selected={selectedIds.has(item.id)}>
                       <div className="checkout-product">
                         <label className="u433-row">
                           <CartCheck checked={selectedIds.has(item.id)} disabled={submitting}
-                            aria-label={`Chọn ${item.name}${item.variantName ? ` · ${item.variantName}` : ""}`}
+                            aria-label={`Chọn ${displayName}${hasDistinctVariant ? ` · ${item.name}` : ""}`}
                             onChange={event => selectItem(item.id, event.target.checked)} />
                         </label>
                         <Link className="checkout-product-image" href={item.href} tabIndex={-1} aria-hidden="true">
                           <Image src={item.image} alt="" width={96} height={96} unoptimized/>
                         </Link>
                         <div>
-                          <h2><Link href={item.href}>{item.name}</Link></h2>
-                          {item.variantName && <p>{item.variantName}</p>}
+                          <h3><Link href={item.href}>{displayName}</Link></h3>
+                          {hasDistinctVariant && <p>{item.name}</p>}
                           {(item.sku || item.unit) && <small>{item.sku ? `SKU: ${item.sku}` : `Đơn vị: ${item.unit}`}</small>}
                         </div>
                       </div>
                       <span className="checkout-unit-price">
-                        {priced ? `${money.format(item.unitPrice ?? 0)}đ` : "Liên hệ báo giá"}
+                        {priced ? `${money.format(item.unitPrice ?? 0)}đ` : <span className="checkout-price-status">Cần báo giá</span>}
                       </span>
                       <QuantityStepper item={item} disabled={submitting} onChange={changeQuantity}/>
                       <strong className="checkout-amount" key={priced ? item.quantity : "quote"}>
                         {priced ? `${money.format((item.unitPrice ?? 0) * item.quantity)}đ` : <span aria-label="Chưa có giá">—</span>}
                       </strong>
-                      <button className="checkout-remove" type="button" aria-label={`Xóa ${item.name}`} disabled={submitting} onClick={() => removeItem(item)}>
+                      <button className="checkout-remove" type="button" aria-label={`Xóa ${displayName}`} disabled={submitting} onClick={() => removeItem(item)}>
                         <CartIcon name="remove"/>
                       </button>
                     </article>
@@ -426,6 +437,11 @@ export default function GioHang() {
                   <CartIcon name="truck"/>
                   <p>Thêm sản phẩm để nhận ưu đãi giao hàng tận kho.</p>
                 </div>
+                <a className="cart-summary-jump" href="#checkout-summary-heading">
+                  <span>Tóm tắt đơn hàng</span>
+                  {!!selectedItems.length && <strong>{needsQuote ? "Chờ báo giá" : `${money.format(total)}đ`}</strong>}
+                  <CartIcon name="down"/>
+                </a>
               </section>
 
               <section className="checkout-info" aria-labelledby="checkout-info-heading">
@@ -450,14 +466,7 @@ export default function GioHang() {
             </form>
 
             <aside className="checkout-summary" aria-labelledby="checkout-summary-heading">
-              <h2 id="checkout-summary-heading"><CartIcon name="receipt"/>Tóm tắt đơn hàng</h2>
-              <div className="checkout-coupon">
-                <label htmlFor="coupon">Mã khuyến mãi</label>
-                <div>
-                  <input id="coupon" value={coupon} onChange={event => setCoupon(event.target.value)} placeholder="Nhập mã khuyến mãi"/>
-                  <button type="button" onClick={()=>setNotice(coupon.trim()?`Đang chờ kiểm tra mã ${coupon.trim()}.`:"Nhập mã khuyến mãi trước.")}>Áp dụng</button>
-                </div>
-              </div>
+              <h2 id="checkout-summary-heading" tabIndex={-1}><CartIcon name="receipt"/>Tóm tắt đơn hàng</h2>
               <dl className="checkout-totals">
                 <div>
                   <dt>{needsQuote && subtotal > 0 ? "Tạm tính hàng đã có giá" : `Tạm tính (${totalQuantity})`}</dt>
@@ -472,7 +481,7 @@ export default function GioHang() {
               <p className="cart-vat-note">Báo giá áp dụng mức thuế VAT hiện hành.</p>
               <label className="checkout-invoice u433-row"><CartCheck/> Xuất hóa đơn GTGT (VAT) cho doanh nghiệp</label>
               <div className="checkout-actions">
-                <button className="checkout-submit" type="submit" form="checkout-form" disabled={submitting || !selectedItems.length}>
+                <button className="checkout-submit" type="submit" form="checkout-form" disabled={submitting || !selectedItems.length || needsQuote}>
                   {submitting ? "Đang xử lý…" : "Đặt hàng"} <CartIcon name="arrow"/>
                 </button>
                 <button className={needsQuote ? "checkout-quote primary" : "checkout-quote"} type="button" disabled={submitting || !selectedItems.length} onClick={() => void requestQuote()}>
@@ -482,6 +491,13 @@ export default function GioHang() {
                   <CartIcon name="download"/>{exportingPdf ? "Đang tạo PDF…" : "Tải PDF danh sách"}
                 </button>
               </div>
+              <details className="checkout-coupon">
+                <summary>Mã khuyến mãi</summary>
+                <div>
+                  <input id="coupon" aria-label="Mã khuyến mãi" value={coupon} onChange={event => setCoupon(event.target.value)} placeholder="Nhập mã khuyến mãi"/>
+                  <button type="button" onClick={()=>setNotice(coupon.trim()?`Đang chờ kiểm tra mã ${coupon.trim()}.`:"Nhập mã khuyến mãi trước.")}>Áp dụng</button>
+                </div>
+              </details>
               {!selectedItems.length && <p className="checkout-selection-help">Chọn sản phẩm để đặt hàng hoặc yêu cầu báo giá.</p>}
               {needsQuote && <p className="checkout-selection-help">Gửi yêu cầu báo giá cho cả danh sách hoặc bỏ chọn sản phẩm chưa có giá để đặt hàng.</p>}
               {submitError && <p className="checkout-error" role="alert">{submitError}</p>}
@@ -491,6 +507,20 @@ export default function GioHang() {
                 <p><CartIcon name="box"/>Đồng kiểm quy cách và số lượng tại kho theo biên bản bàn giao.</p>
               </div>
             </aside>
+            <div className="checkout-mobile-bar" role="group" aria-label="Thanh toán giỏ hàng">
+              <a className="checkout-mobile-total" href="#checkout-summary-heading"
+                aria-label={`Xem tóm tắt đơn hàng. ${selectedItems.length} sản phẩm đã chọn. ${needsQuote ? "Chờ báo giá" : `${money.format(total)}đ`}`}>
+                <span>{selectedItems.length ? `Đã chọn ${selectedItems.length} sản phẩm` : "Chưa chọn sản phẩm"}</span>
+                <strong>{needsQuote ? "Chờ báo giá" : `${money.format(total)}đ`}</strong>
+              </a>
+              <button
+                type={needsQuote ? "button" : "submit"}
+                form="checkout-form"
+                disabled={submitting || !selectedItems.length}
+                onClick={needsQuote ? () => void requestQuote() : undefined}>
+                {submitting ? "Đang xử lý…" : needsQuote ? "Yêu cầu báo giá" : "Đặt hàng"}
+              </button>
+            </div>
           </div>
         )}
       </div>
@@ -503,7 +533,7 @@ export default function GioHang() {
         }}
       >
         <div className="checkout-success-dialog-inner">
-          <span className="checkout-success-icon" aria-hidden="true"><CartCheck checked /></span>
+          <span className="checkout-success-icon"><CartIcon name="check"/></span>
           <h2 id="checkout-success-title">{receipt?.quote ? "Đã gửi yêu cầu báo giá" : "Đã đặt hàng"} {receipt?.code}</h2>
           <p>Đan Khuê đã tiếp nhận yêu cầu của bạn. Chúng tôi sẽ liên hệ xác nhận giá, hàng và thời gian giao nhận.</p>
           {successDetails && <p className="checkout-success-detail">{successDetails}</p>}
@@ -516,6 +546,8 @@ export default function GioHang() {
 }
 
 const paths = {
+  check: "m5 12 4 4L19 6",
+  down: "M12 4v16m-6-6 6 6 6-6",
   back: "M20 12H4m7-7-7 7 7 7",
   arrow: "M4 12h16m-7-7 7 7-7 7",
   cart: "M2 3h3l3 13h11l3-10H6M10 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0m10 0a1 1 0 1 1-2 0 1 1 0 1 1 2 0",

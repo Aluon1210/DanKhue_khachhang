@@ -4,17 +4,16 @@ type KetQuaZalo = {
   error?: string;
 };
 
-// Gửi thông báo nghiệp vụ từ máy chủ; token không bao giờ được chuyển xuống trình duyệt.
-export async function guiThongBaoZalo(noiDung: string): Promise<KetQuaZalo> {
+async function guiZalo(path: "sendMessage" | "sendDocument", body: BodyInit, json = false): Promise<KetQuaZalo> {
   const token = process.env.ZALO_BOT_TOKEN?.trim();
   const chatId = process.env.ZALO_CHAT_ID?.trim();
   if (!token || !chatId) return { configured: false, sent: false };
 
   try {
-    const response = await fetch(`https://bot-api.zaloplatforms.com/bot${token}/sendMessage`, {
+    const response = await fetch(`https://bot-api.zaloplatforms.com/bot${token}/${path}`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: chatId, text: noiDung.slice(0, 3500) }),
+      ...(json ? { headers: { "Content-Type": "application/json" } } : {}),
+      body,
       cache: "no-store",
       signal: AbortSignal.timeout(8000),
     });
@@ -35,4 +34,23 @@ export async function guiThongBaoZalo(noiDung: string): Promise<KetQuaZalo> {
   } catch {
     return { configured: true, sent: false, error: "Không kết nối được Bot API." };
   }
+}
+
+// Gửi thông báo nghiệp vụ từ máy chủ; token không bao giờ được chuyển xuống trình duyệt.
+export function guiThongBaoZalo(noiDung: string): Promise<KetQuaZalo> {
+  const token = process.env.ZALO_BOT_TOKEN?.trim();
+  const chatId = process.env.ZALO_CHAT_ID?.trim();
+  if (!token || !chatId) return Promise.resolve({ configured: false, sent: false });
+  return guiZalo("sendMessage", JSON.stringify({ chat_id: chatId, text: noiDung.slice(0, 3500) }), true);
+}
+
+export function guiTepZalo(noiDung: string, tep: Blob, tenTep: string): Promise<KetQuaZalo> {
+  const token = process.env.ZALO_BOT_TOKEN?.trim();
+  const chatId = process.env.ZALO_CHAT_ID?.trim();
+  if (!token || !chatId) return Promise.resolve({ configured: false, sent: false });
+  const form = new FormData();
+  form.set("chat_id", chatId);
+  form.set("caption", noiDung.slice(0, 1000));
+  form.set("document", tep, tenTep);
+  return guiZalo("sendDocument", form);
 }

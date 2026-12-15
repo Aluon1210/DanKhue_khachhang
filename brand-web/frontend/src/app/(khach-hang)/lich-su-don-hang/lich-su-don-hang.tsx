@@ -1,8 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { getOrderHistory, type HistoryKind, type HistoryStatus, type OrderHistoryItem } from "./actions";
+import { getOrderHistory, type HistoryKind, type HistoryStatus, type HistoryProduct, type OrderHistoryItem } from "./actions";
 import { ACCOUNT_TOKEN_CHANGE, ACCOUNT_TOKEN_KEY, setAccountToken } from "@/app/phien-tai-khoan";
 
 const kinds = { all: "Tất cả", order: "Đơn hàng", request: "Báo giá & tư vấn" } as const;
@@ -21,40 +22,114 @@ const labels: Record<HistoryStatus, string> = {
 const requestStatuses = ["new", "processing", "done", "closed"];
 const money = new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" });
 const date = new Intl.DateTimeFormat("vi-VN", {
-  year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Ho_Chi_Minh",
+  year: "numeric", month: "2-digit", day: "2-digit", timeZone: "Asia/Ho_Chi_Minh",
 });
+const time = new Intl.DateTimeFormat("vi-VN", { timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
+const dateLabels = { all: "Ngày giao dịch", order: "Ngày đặt hàng", request: "Ngày gửi yêu cầu" } as const;
+
+function ProductThumbnail({ imageId }: { imageId: number | null }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <span className="order-history-thumbnail" aria-hidden="true">
+      {imageId && !failed ? (
+        <Image src={`/api/anh-san-pham/${imageId}`} alt="" width={64} height={64} onError={() => setFailed(true)} />
+      ) : (
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+          <rect x="3" y="4" width="18" height="16" rx="2"/>
+          <circle cx="9" cy="9" r="1.5"/>
+          <path d="m4 17 5-4 3 2 4-4 4 4"/>
+        </svg>
+      )}
+    </span>
+  );
+}
+
+function ProductRows({ items, quote }: { items: HistoryProduct[]; quote: boolean }) {
+  return (
+    <table className="order-history-products" role="table" aria-label={quote ? "Sản phẩm yêu cầu báo giá" : "Sản phẩm trong đơn hàng"}>
+      <thead role="rowgroup">
+        <tr role="row">
+          <th scope="col" role="columnheader">Sản phẩm</th>
+          <th scope="col" role="columnheader">Loại sản phẩm</th>
+          <th scope="col" role="columnheader">Số lượng</th>
+          <th scope="col" role="columnheader" className={quote ? "order-history-quote-cell" : undefined}>
+            {quote ? "Báo giá" : "Đơn giá"}
+          </th>
+          {!quote && <th scope="col" role="columnheader">Thành tiền</th>}
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        {items.map((item, index) => (
+          <tr key={index} role="row">
+            <th scope="row" role="rowheader">
+              <span className="order-history-product">
+                <ProductThumbnail key={item.imageId} imageId={item.imageId} />
+                <span>
+                  <strong>{item.name}</strong>
+                  {item.sku && <small>SKU {item.sku}</small>}
+                  {item.specification && <small>{item.specification}</small>}
+                </span>
+              </span>
+            </th>
+            <td role="cell"><span aria-hidden="true">Loại sản phẩm</span>{item.category || "—"}</td>
+            <td role="cell"><span aria-hidden="true">Số lượng</span>{item.quantity}</td>
+            <td role="cell" className={quote ? "order-history-quote-cell" : undefined}>
+              <span aria-hidden="true">{quote ? "Báo giá" : "Đơn giá"}</span>
+              {item.price === null ? <span className="order-history-unpriced">Chưa có giá</span> : money.format(item.price)}
+            </td>
+            {!quote && (
+              <td role="cell">
+                <span aria-hidden="true">Thành tiền</span>
+                <strong>{item.total === null ? "—" : money.format(item.total)}</strong>
+              </td>
+            )}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
 
 function HistoryEntry({ entry }: { entry: OrderHistoryItem }) {
-  const quantity = entry.items.reduce((sum, item) => sum + item.quantity, 0);
+  const createdAt = entry.createdAt ? new Date(entry.createdAt) : null;
+  const dateLabel = entry.kind === "request" && entry.items.length
+    ? "Ngày gửi yêu cầu báo giá"
+    : dateLabels[entry.kind];
+
   return (
     <details className="order-history-row">
       <summary>
-        <span className="order-history-code">
-          <strong>{entry.code}</strong>
-          {entry.createdAt && <time dateTime={entry.createdAt}>{date.format(new Date(entry.createdAt))}</time>}
+        <strong className="order-history-code">{entry.code}</strong>
+        <span className="order-history-date">
+          <span className="order-history-date-label">{dateLabel}</span>
+          {createdAt && entry.createdAt ? (
+            <time dateTime={entry.createdAt}>{date.format(createdAt)} <small>{time.format(createdAt)}</small></time>
+          ) : "—"}
         </span>
         <span className="order-history-kind">{kinds[entry.kind]}</span>
         <span className="order-history-status">{labels[entry.status]}</span>
         <span className="order-history-summary">
-          {entry.totalVnd !== null && <><strong>{money.format(entry.totalVnd)}</strong>
-            <small>{quantity.toLocaleString("vi-VN")} sản phẩm</small></>}
+          {entry.totalVnd !== null ? <><strong>{money.format(entry.totalVnd)}</strong>
+            <small>{entry.quantityTotal.toLocaleString("vi-VN")} sản phẩm</small></> : "—"}
         </span>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </summary>
       <div className="order-history-detail">
+        {entry.items.length > 0 && <ProductRows items={entry.items} quote={entry.kind === "request"} />}
         {entry.kind === "request" ? (
-          <p>{entry.message || "Không có nội dung bổ sung."}</p>
-        ) : entry.items.length ? (
-          <ul>
-            {entry.items.map((item, index) => (
-              <li key={index}>
-                <span><strong>{item.name}</strong><small>{item.sku}</small></span>
-                <span>{item.quantity.toLocaleString("vi-VN")} {item.unit} × {money.format(item.price)}</span>
-                <strong>{money.format(item.total)}</strong>
-              </li>
-            ))}
-          </ul>
-        ) : <p>Chưa có chi tiết sản phẩm.</p>}
+          <dl className="order-history-request-details">
+            <div>
+              <dt>Mô tả yêu cầu</dt>
+              <dd>{entry.quoteDetails?.description || entry.message || "Không có mô tả bổ sung."}</dd>
+            </div>
+            <div>
+              <dt>Lời nhắn</dt>
+              <dd>{entry.quoteDetails?.note || "Không có lời nhắn."}</dd>
+            </div>
+          </dl>
+        ) : !entry.items.length && (
+          <p>{entry.message || "Chưa có chi tiết sản phẩm."}</p>
+        )}
       </div>
     </details>
   );
@@ -155,7 +230,16 @@ export default function LichSuDonHang() {
               </div>
             ) : (
               <>
-                {result.orders.map(entry => <HistoryEntry key={entry.kind + entry.code} entry={entry} />)}
+                <div className="order-history-list-head" aria-hidden="true">
+                  <span>Mã giao dịch</span>
+                  <span>{dateLabels[query.kind]}</span>
+                  <span>Loại giao dịch</span>
+                  <span>Trạng thái</span>
+                  <span>Tổng tiền</span>
+                </div>
+                <div className="order-history-list">
+                  {result.orders.map(entry => <HistoryEntry key={entry.kind + entry.code} entry={entry} />)}
+                </div>
                 {(query.page > 1 || result.hasNext) && (
                   <nav className="order-history-pages" aria-label="Phân trang">
                     <button type="button" disabled={query.page === 1} onClick={() => update({ ...query, page: query.page - 1 })}>Trang trước</button>

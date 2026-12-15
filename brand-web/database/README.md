@@ -8,6 +8,17 @@ Với VPS và volume MariaDB mới, sao chép `brand-web/.env.example` thành `.
 
 Với volume đã có dữ liệu, Docker không tự chạy lại các tệp khởi tạo. Dùng migration tương ứng để nâng cấp schema; seeder dừng trước khi ghi nếu phát hiện nội dung đã có. Seeder không mang theo tài khoản thật, phiên đăng nhập, giỏ hàng, tư vấn hay giao dịch khách hàng. Một tài khoản kỹ thuật bị khóa giữ quan hệ người tạo nội dung.
 
+## Bộ đếm thông báo chưa xem
+
+Schema đầy đủ có `viewed_at` cho yêu cầu tư vấn và bình luận. Khi nâng cấp volume MariaDB hiện hữu, sao lưu trước rồi chạy migration `020-theo-doi-thong-bao-da-xem.sql` từ thư mục `brand-web`:
+
+```powershell
+docker compose cp database/mariadb/020-theo-doi-thong-bao-da-xem.sql db:/tmp/020-theo-doi-thong-bao-da-xem.sql
+docker compose exec db mariadb -u TEN_NGUOI_DUNG -p TEN_DATABASE --execute 'source /tmp/020-theo-doi-thong-bao-da-xem.sql'
+```
+
+Sau migration, yêu cầu tư vấn cũ và bình luận đang chờ duyệt được tính là chưa xem. Mở nội dung từng mục sẽ đánh dấu đã xem; duyệt hoặc ẩn bình luận cũng đồng thời đánh dấu đã xem. Bộ đếm bình luận chỉ tính bình luận đang chờ duyệt.
+
 Hướng dẫn dựng VPS, tạo quản trị viên và cập nhật seeder: [TRIEN-KHAI-VPS.md](./TRIEN-KHAI-VPS.md).
 
 Xuất lại từ database local bằng Node.js 22 trở lên, sau khi đã cài dependency trong `frontend`:

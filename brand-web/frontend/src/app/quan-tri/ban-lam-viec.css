@@ -115,6 +115,9 @@ html:has(.admin-page.desk) { font-size: 100%; }
 .desk-group a[aria-current=page] { background: var(--brand-primary); color: var(--brand-white); font-weight: 600; }
 .desk-group button:disabled { opacity: 1; color: var(--rail-muted); }
 .desk-group button small { margin-left: auto; font-size: .75rem; white-space: nowrap; }
+.desk-unread-count { min-width: 22px; margin-left: auto; padding: 1px 6px; border-radius: 999px; background: #b42318; color: #fff; font-size: .75rem; font-variant-numeric: tabular-nums; font-weight: 700; line-height: 1.5; text-align: center; }
+.desk-group a[aria-current=page] .desk-unread-count { background: #b42318; color: #fff; }
+.desk-count-error { margin: 8px; color: var(--brand-primary); font-size: .75rem; }
 .desk-profile {
   display: flex;
   align-items: center;
@@ -146,6 +149,7 @@ html:has(.admin-page.desk) { font-size: 100%; }
 .desk .admin-top { margin: 17px 0 14px; align-items: center; flex-wrap: wrap; gap: 10px; }
 .desk .admin-top h1 { font-size: 1.625rem; font-weight: 600; line-height: 1.25; letter-spacing: -.025em; color: var(--ink); margin: 0; }
 .desk .admin-top p { color: var(--muted); margin: 4px 0 0; font-size: inherit; }
+.desk .admin-top .admin-count { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .desk .admin-primary {
   display: inline-flex;
   align-items: center;
@@ -178,6 +182,11 @@ html:has(.admin-page.desk) { font-size: 100%; }
 .desk .banner-form input { border-color: var(--control-line); border-radius: 5px; }
 .desk .sp-admin button[aria-pressed=true] { background: var(--tint); color: var(--accent); }
 .desk .admin-table-wrap { position: relative; }
+.desk .consultation-message details summary { color: var(--accent); cursor: pointer; font-weight: 600; }
+.desk .consultation-message details[open] summary { margin-bottom: 8px; }
+.desk .consultation-message details p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.desk .admin-unread-label { color: #b42318; font-weight: 700; }
+.desk .admin-table-wrap tr[data-unread=true] td:first-child strong { font-weight: 700; }
 .desk .admin-pagination { background: var(--brand-white); color: var(--muted); font-size: .875rem; padding: 8px 12px; }
 .desk .admin-pagination div { gap: 7px; }
 .desk .admin-pagination button { border-color: var(--control-line); border-radius: 5px; color: var(--ink); padding: 5px 10px; font-weight: 400; }

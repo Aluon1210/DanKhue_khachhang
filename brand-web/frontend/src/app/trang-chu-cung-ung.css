@@ -41,7 +41,7 @@
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(ellipse 42% 34% at 0% 100%, rgb(var(--brand-primary-rgb) / 0.28), transparent 78%),
+    radial-gradient(ellipse 55% 30% at 0% 100%, rgb(var(--brand-primary-rgb) / 0.15), transparent),
     linear-gradient(90deg, rgb(var(--brand-white-rgb) / 0.984) 4%, rgb(var(--brand-white-rgb) / 0.933) 29%, rgb(var(--brand-white-rgb) / 0.722) 48%, rgb(var(--brand-white-rgb) / 0.231) 68%, transparent 81%);
 }
 .home-supply .home-hero::after {
@@ -51,6 +51,7 @@
   height: var(--home-hero-curve);
   border-radius: 50% 50% 0 0 / 100% 100% 0 0;
   background: var(--home-page);
+  box-shadow: 0 -8px 24px -8px rgb(var(--brand-primary-rgb) / 0.2);
   pointer-events: none;
 }
 .home-supply .dk-hero-track { z-index: -2; }

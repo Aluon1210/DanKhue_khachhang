@@ -44,12 +44,14 @@ CREATE TABLE `consultation_requests` (
   `status` enum('new','processing','done','closed') NOT NULL DEFAULT 'new',
   `email_status` enum('pending','sent','failed') NOT NULL DEFAULT 'pending',
   `email_error` varchar(500) DEFAULT NULL,
+  `viewed_at` datetime DEFAULT NULL,
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
   `updated_at` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `user_id` bigint(20) unsigned DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `idx_consultation_requests_status` (`status`),
   KEY `idx_consultation_requests_created_at` (`created_at`),
+  KEY `idx_consultation_requests_viewed` (`viewed_at`,`created_at`),
   KEY `idx_consultations_user_created` (`user_id`,`created_at`,`id`),
   CONSTRAINT `fk_consultations_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -212,10 +214,12 @@ CREATE TABLE `product_comments` (
   `rating` tinyint(3) unsigned NOT NULL,
   `content` varchar(2000) NOT NULL,
   `status` enum('pending','approved','rejected') NOT NULL DEFAULT 'pending',
+  `viewed_at` datetime DEFAULT NULL,
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
   `updated_at` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   PRIMARY KEY (`id`),
-  KEY `idx_product_comments_product` (`product_key`,`status`,`created_at`)
+  KEY `idx_product_comments_product` (`product_key`,`status`,`created_at`),
+  KEY `idx_product_comments_viewed` (`status`,`viewed_at`,`created_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `product_description_media` (

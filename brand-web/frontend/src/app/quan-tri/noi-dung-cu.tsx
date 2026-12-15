@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { deleteAdminContent, getAdminContent, listAdminContent, saveAdminContent } from "@/app/actions";
 import { Icon } from "./bieu-tuong";
 import Description from "./soan-mo-ta";
+import PostStatusFilter from "./loc-trang-thai-bai-viet";
 import "./bai-viet.css";
 
 type BaiViet = Awaited<ReturnType<typeof listAdminContent>>["data"]["items"][number];
@@ -21,6 +22,7 @@ const trangThai: Record<string, string> = {
   in_review: "Chờ duyệt",
   archived: "Đã lưu trữ",
 };
+const tuyChonTrangThai = [["", "Tất cả"], ...Object.entries(trangThai)];
 const dinhDangNgay = new Intl.DateTimeFormat("vi-VN");
 
 // Tạo đường dẫn từ tiêu đề khi người dùng chưa đặt đường dẫn riêng.
@@ -217,21 +219,17 @@ export default function QuanLyBaiViet({ token, role, loading, initialCreate = fa
       </aside>
     </form> : <section className="admin-list catalog-list" aria-label="Danh sách bài viết">
       <div className="catalog-toolbar">
-        <div className="catalog-tabs" role="group" aria-label="Lọc bài viết theo trạng thái">
-          {[["", "Tất cả"], ...Object.entries(trangThai)].map(([status, label]) =>
-            <button key={status} type="button" aria-pressed={filters.status === status} onClick={() => {
-              if (filters.status !== status) setFilters({ ...filters, status, page: 1 });
-            }}>{label}</button>
-          )}
-        </div>
-        <form className="catalog-actions" onSubmit={event => {
+        <PostStatusFilter options={tuyChonTrangThai} value={filters.status} onChange={status => {
+          if (filters.status !== status) setFilters({ ...filters, status, page: 1 });
+        }}/>
+        <form className="catalog-actions" role="search" aria-label="Tìm bài viết" onSubmit={event => {
           event.preventDefault();
           const query = search.trim();
           if (filters.search !== query || filters.page !== 1) setFilters({ ...filters, search: query, page: 1 });
         }}>
           <label className="catalog-search">
             <Icon name="search"/>
-            <input type="search" aria-label="Tìm bài viết" maxLength={120} placeholder="Tìm theo tiêu đề hoặc đường dẫn" value={search} onChange={event => {
+            <input type="search" aria-label="Tiêu đề hoặc đường dẫn bài viết" maxLength={120} placeholder="Tiêu đề hoặc đường dẫn" value={search} onChange={event => {
               setSearch(event.target.value);
               if (event.target.value === "" && filters.search) setFilters({ ...filters, search: "", page: 1 });
             }}/>

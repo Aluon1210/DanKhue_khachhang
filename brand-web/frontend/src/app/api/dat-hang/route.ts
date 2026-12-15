@@ -117,8 +117,9 @@ export async function POST(request:Request) {
       `${item.name.trim().slice(0,55)} × ${item.quantity}`,
     ).join("\n");
     const themSanPham=items.length>4 ? `\n+${items.length-4} sản phẩm` : "";
+    const soLuongLon=items.some((item)=>item.quantity>=10);
     const thongBao=[
-      `ĐƠN MỚI · ${orderCode} · CHỜ XÁC NHẬN`,
+      `ĐƠN HÀNG MỚI · ${orderCode} · CHỜ XÁC NHẬN${soLuongLon?" · SỐ LƯỢNG LỚN":""}`,
       `${contactName} · ${phone}`,
       `ĐC: ${address}`,
       `${items.length} sản phẩm · ${new Intl.NumberFormat("vi-VN").format(subtotal)} ₫`,

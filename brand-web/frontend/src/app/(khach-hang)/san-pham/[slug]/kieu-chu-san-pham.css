@@ -49,7 +49,7 @@
 }
 
 .product-detail-surface {
-  --product-font-body: 500;
+  --product-font-body: 400;
   --product-font-label: 600;
   --product-font-action: 600;
   --product-font-heading: 600;
@@ -71,10 +71,15 @@
   font-weight: var(--product-font-heading);
 }
 
-.product-detail-surface :is(.product-configuration, .product-quantity-control, .product-quote-quantity, .product-quote-form-grid) label,
-.product-detail-surface :is(.product-quick-specs, .product-specification, .product-quote-live-price) dt,
+.product-detail-surface :is(.product-configuration, .product-quantity-control) label,
+.product-detail-surface .product-specification dt,
 .product-detail-surface .product-comments :is(label, legend) {
   color: var(--product-muted);
+  font-weight: var(--product-font-label);
+}
+
+.product-detail-surface :is(.product-quote-quantity, .product-quote-form-grid) label,
+.product-detail-surface .product-quote-live-price dt {
   font-weight: var(--product-font-label);
 }
 
@@ -108,8 +113,7 @@
   --review-error: var(--product-error);
 }
 .product-detail-surface .product-detail-page h2,
-.product-detail-surface .product-comments h3,
-.product-detail-surface .product-quote-dialog h2 {
+.product-detail-surface .product-comments h3 {
   font-size: var(--product-font-section-size);
   line-height: 1.2;
 }

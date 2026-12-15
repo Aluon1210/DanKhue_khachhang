@@ -72,7 +72,6 @@
   white-space: nowrap;
 }
 .dk-header .dk-desktop-nav a { display: inline-flex; align-items: center; min-height: var(--dk-header-control); color: var(--brand-white); }
-.dk-header .dk-desktop-nav a:hover { color: var(--brand-white); }
 .dk-header-actions { display: flex; flex: none; align-items: center; gap: 10px; font-size: 15px; white-space: nowrap; }
 .dk-header-actions .dk-button {
   display: inline-flex;
@@ -232,7 +231,7 @@
   text-align: left;
   cursor: pointer;
 }
-.dk-account-dropdown :is(a, button):hover { background: var(--brand-white); color: var(--brand-primary); }
+.dk-account-dropdown :is(a, button):is(:hover, :focus-visible) { background: rgb(var(--brand-primary-rgb) / .09); color: var(--brand-primary); }
 .dk-mobile-menu { display: none; }
 
 .dk-footer { padding: 48px 0 20px; background: var(--brand-primary); color: var(--brand-white); font-size: 12px; overflow-wrap: anywhere; }
@@ -336,13 +335,13 @@
   .dk-site { --dk-header-height: 119px; }
   .dk-header .dk-account-menu { display: none; }
   .dk-mobile-menu nav .dk-mobile-account { display: flex; }
+  .dk-site :is(.dk-header-inner, .product-detail-page) { width: calc(100% - 24px); }
   .dk-header .dk-header-inner {
     display: grid;
     grid-template-columns: minmax(44px, 1fr) auto minmax(44px, 1fr);
     grid-template-areas: "menu brand cart" "search search search";
     align-items: center;
     gap: 6px 12px;
-    width: calc(100% - 24px);
     padding-block: 8px;
   }
   .dk-header.dk-header--search-open .dk-header-inner { gap: 6px 12px; padding-block: 8px; }
@@ -409,7 +408,6 @@
     grid-template-areas: "menu brand cart" "search search search";
     align-items: center;
     gap: 6px 12px;
-    width: calc(100% - 24px);
     padding-block: 8px;
   }
   .dk-header.dk-header--search-open .dk-header-inner { gap: 6px 12px; padding-block: 8px; }

@@ -1,6 +1,9 @@
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Icon, type IconName } from "./bieu-tuong";
+import { getAdminUnreadCounts } from "./thong-bao-actions";
+
+export const ADMIN_UNREAD_EVENT = "dan-khue-admin-unread-change";
 
 export const sections = {
   faq: "Câu hỏi thường gặp",
@@ -15,8 +18,46 @@ const groups: { title: string; entries: Entry[] }[] = [
   { title: "Bán hàng", entries: [{ key: "tu-van", icon: "chat" }, { label: "Đơn hàng", icon: "orders" }, { label: "Vận đơn", icon: "truck" }] },
 ];
 
-export function AdminNavigation({ section, name }: { section: Section; name: string }) {
+export function AdminNavigation({ section, name, token, canModerate }: { section: Section; name: string; token: string; canModerate: boolean }) {
   const [open, setOpen] = useState(false);
+  const [unread, setUnread] = useState({ consultations: 0, comments: 0 });
+  const [countError, setCountError] = useState(false);
+  useEffect(() => {
+    if (!token || !canModerate) return;
+    let active = true;
+    const loadCounts = () => {
+      getAdminUnreadCounts(token).then((counts) => {
+        if (!active) return;
+        setUnread(counts);
+        setCountError(false);
+      }).catch((error: unknown) => {
+        console.error("Không tải được số thông báo quản trị:", error);
+        if (active) setCountError(true);
+      });
+    };
+    loadCounts();
+    window.addEventListener(ADMIN_UNREAD_EVENT, loadCounts);
+    const timer = window.setInterval(loadCounts, 30000);
+    return () => {
+      active = false;
+      window.removeEventListener(ADMIN_UNREAD_EVENT, loadCounts);
+      window.clearInterval(timer);
+    };
+  }, [token, canModerate]);
+
+  function unreadBadge(key: Section) {
+    const count = !token || !canModerate
+      ? 0
+      : key === "tu-van"
+        ? unread.consultations
+        : key === "binh-luan"
+          ? unread.comments
+          : 0;
+    return count > 0
+      ? <span className="desk-unread-count" aria-label={`${count} mục chưa xem`}>{count > 99 ? "99+" : count}</span>
+      : null;
+  }
+
   const productLinks = ["san-pham","them-san-pham","thuong-hieu","danh-muc","the","thuoc-tinh"] as const;
   const productActive = productLinks.some(key=>key===section);
   const [expanded,setExpanded] = useState<boolean | null>(null);
@@ -41,13 +82,14 @@ export function AdminNavigation({ section, name }: { section: Section; name: str
           ? <div key={entry.key} className="desk-submenu">
             <button type="button" aria-controls="desk-post-links" aria-expanded={showPosts} onClick={()=>setPostsExpanded(!showPosts)}><Icon name={entry.icon}/>Bài viết<Icon name="chevron" size={15}/></button>
             <ul hidden={!showPosts} id="desk-post-links">
-              {postLinks.map(key=><li key={key}><Link href={"/quan-tri?muc="+key} aria-current={section===key?"page":undefined} onClick={()=>{setOpen(false);setPostsExpanded(true)}}>{sections[key]}</Link></li>)}
+              {postLinks.map(key=><li key={key}><Link href={"/quan-tri?muc="+key} aria-current={section===key?"page":undefined} onClick={()=>{setOpen(false);setPostsExpanded(true)}}>{sections[key]}{unreadBadge(key)}</Link></li>)}
             </ul>
           </div>
           : "key" in entry
-          ? <Link key={entry.key} aria-current={section === entry.key ? "page" : undefined} href={entry.key === "banner" ? "/quan-tri" : "/quan-tri?muc=" + entry.key} onClick={() => setOpen(false)}><Icon name={entry.icon} />{sections[entry.key]}</Link>
+          ? <Link key={entry.key} aria-current={section === entry.key ? "page" : undefined} href={entry.key === "banner" ? "/quan-tri" : "/quan-tri?muc=" + entry.key} onClick={() => setOpen(false)}><Icon name={entry.icon} /><span>{sections[entry.key]}</span>{unreadBadge(entry.key)}</Link>
           : <button key={entry.label} disabled><Icon name={entry.icon} />{entry.label}<small>Sắp có</small></button>)}
       </div>)}
+      {token && canModerate && countError && <p className="desk-count-error" role="status">Không tải được số mục chưa xem. Tải lại trang để thử lại.</p>}
     </nav>
     <Link className="desk-profile" href="/tai-khoan"><Icon name="user" /><span>{name || "Tài khoản"}<small>Trang tài khoản</small></span></Link>
   </aside>;

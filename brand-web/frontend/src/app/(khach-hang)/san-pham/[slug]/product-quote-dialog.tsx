@@ -51,6 +51,7 @@ export default function ProductQuoteDialog({
   const lastQuantity = useRef<string | null>(null);
   const [quantityText, setQuantityText] = useState("1");
   const [open, setOpen] = useState(false);
+  const [adviceExpanded, setAdviceExpanded] = useState(false);
   const [sending, setSending] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [error, setError] = useState("");
@@ -102,6 +103,7 @@ export default function ProductQuoteDialog({
       setError("");
       setPdfMessage("");
       setSentMessage("");
+      setAdviceExpanded(false);
       dialog.current?.showModal();
       setOpen(true);
     },
@@ -175,6 +177,30 @@ export default function ProductQuoteDialog({
         <BieuTuong name="close"/>
       </button>
     </header>
+    {!sentMessage && <aside className="product-quote-advice" aria-labelledby="quote-advice-heading">
+      <div className="product-quote-advice-hero">
+        <p className="product-quote-advice-tag">Dành cho doanh nghiệp</p>
+        <h3 id="quote-advice-heading">Tư vấn quy cách và báo giá theo số lượng</h3>
+        <button type="button" className="product-quote-advice-toggle" aria-controls="quote-advice-body"
+          aria-expanded={adviceExpanded} onClick={() => setAdviceExpanded(!adviceExpanded)}>
+          {adviceExpanded ? "Thu gọn" : "Xem hỗ trợ"}
+        </button>
+      </div>
+      <div className="product-quote-advice-body" id="quote-advice-body" data-expanded={adviceExpanded}>
+        <div className="product-quote-advice-card">
+          <BieuTuong name="quote"/>
+          <div>
+            <h4>Hỗ trợ chọn sản phẩm phù hợp</h4>
+            <p>Cho Đan Khuê biết mục đích sử dụng và ngân sách để được tư vấn lựa chọn phù hợp.</p>
+          </div>
+        </div>
+        <ul className="product-quote-advice-list" role="list">
+          <li>Trao đổi về kích cỡ, chất liệu và quy cách cần đặt.</li>
+          <li>Xác nhận đơn giá và chiết khấu theo số lượng thực tế.</li>
+          <li>Thống nhất thời gian và địa điểm nhận hàng.</li>
+        </ul>
+      </div>
+    </aside>}
     {sentMessage ? <section className="product-quote-success" role="status" aria-labelledby="quote-success-title">
       <span className="product-quote-success-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none">

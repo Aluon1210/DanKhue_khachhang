@@ -3,6 +3,7 @@ import { db } from "@/lib/co-so-du-lieu";
 import { isSector, productSector } from "@/app/quan-tri/linh-vuc-bien-the";
 import { chuanHoaBacBaoGia, type BacBaoGia } from "./bao-gia";
 import { cleanDescription } from "./lam-sach-mo-ta";
+import { laySanPhamTrangChu } from "./san-pham-trang-chu";
 import { docCauHinh, giaTriDaChon, docJson, thongSoTuCauHinh, nhanThuocTinh, type CauHinhBienThe } from "./cau-hinh-bien-the";
 
 type ThuocTinh = { label: string; value: string };
@@ -101,6 +102,16 @@ export async function laySlugSanPhamDaXuatBan(slug: string): Promise<string | nu
     [slug],
   );
   return rows[0]?.slug ?? null;
+}
+
+export async function laySanPhamCungDanhMuc(productId: number) {
+  const [rows] = await db.execute<(RowDataPacket & { category_id: number })[]>(`
+    SELECT category_id FROM products WHERE id=? AND category_id IS NOT NULL
+    UNION
+    SELECT category_id FROM product_category_links WHERE product_id=?
+  `, [productId, productId]);
+  const products = await laySanPhamTrangChu(rows.map(({ category_id }) => Number(category_id)));
+  return products.filter(({ id }) => id !== productId).slice(0, 4);
 }
 
 export async function laySanPhamChiTiet(slug: string): Promise<SanPhamChiTiet | null> {
