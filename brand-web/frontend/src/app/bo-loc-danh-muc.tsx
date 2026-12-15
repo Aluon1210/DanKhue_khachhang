@@ -76,10 +76,9 @@ export default function BoLocDanhMuc({ field }: { field: LinhVuc }) {
         </fieldset>
         <div className="catalog-help"><h3>Chưa rõ mã hàng?</h3><p>Gửi ảnh, nhãn hoặc mô tả để cùng đối chiếu.</p><a href="https://zalo.me/0989062212" target="_blank" rel="noreferrer">Trao đổi qua Zalo</a></div>
       </aside>
-      <div className="catalog-result-line">
-        <p role="status">Hiển thị {groups.length}/{field.groups.length} nhóm hàng</p>
-        {filter !== "Tất cả" && <button type="button" onClick={() => setFilter("Tất cả")}>Xóa bộ lọc</button>}
-      </div>
+      {filter !== "Tất cả" && <div className="catalog-result-line">
+        <button type="button" onClick={() => setFilter("Tất cả")}>Xóa bộ lọc</button>
+      </div>}
       <div className="catalog-results">
         <p className="catalog-announcement" role="status">{notice}</p>
         {!persistent && <p className="catalog-warning">Trình duyệt đang chặn lưu trữ. Danh sách chỉ được giữ trong phiên mở trang này; hãy sao chép nội dung trước khi đóng.</p>}

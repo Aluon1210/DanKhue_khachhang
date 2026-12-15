@@ -180,7 +180,7 @@
   font-weight: 700;
 }
 .checkout-amount { font-size: 15px; }
-.checkout-amount span { color: var(--cart-muted); font-weight: 400; }
+.checkout-amount span { color: var(--cart-muted); font-weight: 450; }
 .cart-page .checkout-remove {
   display: grid;
   place-items: center;
@@ -296,7 +296,7 @@
   border: 1px solid var(--cart-control);
   border-radius: var(--cart-control-radius);
   background: var(--cart-paper);
-  font-weight: 400;
+  font-weight: 450;
   caret-color: var(--cart-blue);
 }
 .cart-page :is(input, textarea)::placeholder { color: var(--cart-muted); opacity: 1; }
@@ -308,7 +308,7 @@
 .checkout-totals > div { margin-bottom: 12px; align-items: baseline; }
 .checkout-totals dd { text-align: right; font-weight: 600; }
 .checkout-totals > div:nth-child(2) dt { flex: none; }
-.checkout-totals > div:nth-child(2) dd { color: var(--cart-muted); font-weight: 400; }
+.checkout-totals > div:nth-child(2) dd { color: var(--cart-muted); font-weight: 450; }
 .checkout-totals .checkout-total {
   flex-wrap: wrap;
   margin: 18px 0 8px;
@@ -432,7 +432,7 @@
   .checkout-unit-price { grid-area: price; }
   .checkout-amount { grid-area: amount; text-align: left; }
   .checkout-amount:has(span) { display: none; }
-  .checkout-amount::before { content: "Tổng "; color: var(--cart-muted); font-size: 12px; font-weight: 400; }
+  .checkout-amount::before { content: "Tổng "; color: var(--cart-muted); font-size: 12px; font-weight: 450; }
   .checkout-remove { grid-area: remove; }
   .cart-page .u018-step { grid-area: qty; }
 }

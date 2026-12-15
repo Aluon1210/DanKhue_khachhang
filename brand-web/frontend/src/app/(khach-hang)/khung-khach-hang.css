@@ -59,7 +59,7 @@
 .dk-header-inner { position: relative; display: flex; align-items: center; min-height: calc(var(--dk-header-height) - 1px); gap: clamp(14px, 1.4vw, 22px); }
 .dk-brand { display: flex; align-items: center; gap: 12px; color: var(--brand-white); font-size: 22px; font-weight: 700; line-height: 1; white-space: nowrap; }
 .dk-header .dk-brand { font-size: 25px; }
-.dk-brand small { display: block; margin-top: 6px; color: var(--brand-white); font-weight: 400; }
+.dk-brand small { display: block; margin-top: 6px; color: var(--brand-white); font-weight: 450; }
 .dk-logo { display: block; flex: none; width: 44px; height: auto; }
 .dk-header .dk-logo { width: var(--dk-header-control); }
 .dk-header .dk-desktop-nav {

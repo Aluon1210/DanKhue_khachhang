@@ -21,7 +21,7 @@ html:has(.admin-page.desk) { font-size: 100%; }
   background: var(--paper);
   color: var(--ink);
   color-scheme: light;
-  font: 400 .875rem/1.45 system-ui, sans-serif;
+  font: 450 .875rem/1.45 system-ui, sans-serif;
 }
 .desk::before { display: none; }
 .desk a { text-decoration: none; }
@@ -76,7 +76,7 @@ html:has(.admin-page.desk) { font-size: 100%; }
   display: block;
   color: var(--rail-muted);
   font-size: .8125rem;
-  font-weight: 400;
+  font-weight: 450;
 }
 .desk-rail-head { display: flex; align-items: center; justify-content: space-between; }
 .desk .desk-menu { display: none; }
@@ -142,7 +142,7 @@ html:has(.admin-page.desk) { font-size: 100%; }
   color: var(--muted);
   font-size: .875rem;
 }
-.desk-toolbar b { margin-inline: 6px; font-weight: 400; }
+.desk-toolbar b { margin-inline: 6px; font-weight: 450; }
 .desk-toolbar strong { color: var(--ink); font-weight: 550; }
 .desk-toolbar a { display: inline-flex; gap: 6px; align-items: center; color: var(--accent); }
 .desk-toolbar a:hover { text-decoration: underline; text-underline-offset: .18em; }
@@ -189,7 +189,7 @@ html:has(.admin-page.desk) { font-size: 100%; }
 .desk .admin-table-wrap tr[data-unread=true] td:first-child strong { font-weight: 700; }
 .desk .admin-pagination { background: var(--brand-white); color: var(--muted); font-size: .875rem; padding: 8px 12px; }
 .desk .admin-pagination div { gap: 7px; }
-.desk .admin-pagination button { border-color: var(--control-line); border-radius: 5px; color: var(--ink); padding: 5px 10px; font-weight: 400; }
+.desk .admin-pagination button { border-color: var(--control-line); border-radius: 5px; color: var(--ink); padding: 5px 10px; font-weight: 450; }
 .desk .admin-pagination strong { font-size: inherit; font-variant-numeric: tabular-nums; font-weight: 550; }
 
 /* FAQ workspace */
@@ -203,13 +203,13 @@ html:has(.admin-page.desk) { font-size: 100%; }
 .faq-editor form { display:grid; gap:22px; }
 .faq-form-grid { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(230px,.65fr); gap:20px; }
 .faq-form-grid label { display:grid; gap:8px; color:var(--ink); font-size:1rem; font-weight:700; }
-.faq-form-grid label span { color:var(--muted); font-size:.875rem; font-weight:400; }
+.faq-form-grid label span { color:var(--muted); font-size:.875rem; font-weight:450; }
 .faq-form-grid input,.faq-form-grid textarea { min-width:0; width:100%; border:1px solid var(--brand-border); border-radius:8px; background:var(--brand-white); color:var(--ink); padding:12px 13px; font:inherit; }
 .faq-form-grid textarea { min-height:132px; resize:vertical; line-height:1.65; }
 .faq-form-grid input::placeholder,.faq-form-grid textarea::placeholder { color:var(--brand-primary); }
 .faq-image-field input[type=file] { padding:8px; cursor:pointer; }
 .faq-image-field input[type=file]::file-selector-button { margin:-3px 10px -3px -4px; padding:8px 12px; border:0; border-radius:6px; background:var(--tint); color:var(--accent); font:inherit; font-weight:700; cursor:pointer; }
-.faq-image-field small { color:var(--muted); font-size:.875rem; font-weight:400; overflow-wrap:anywhere; }
+.faq-image-field small { color:var(--muted); font-size:.875rem; font-weight:450; overflow-wrap:anywhere; }
 .faq-answer-field { grid-column:1 / -1; }
 .faq-list { overflow:hidden; container-type:inline-size; }
 .faq-list-heading { padding:24px 28px; background:var(--paper); border-bottom:1px solid var(--line); align-items:center; }
@@ -245,7 +245,7 @@ html:has(.admin-page.desk) { font-size: 100%; }
 
 /* Catalogue */
 .variant-workspace .variant-sectors { display:flex; flex-wrap:wrap; gap:6px; margin:-2px 0 22px; padding-bottom:16px; border-bottom:1px solid var(--line); }
-.desk .variant-sectors button { padding:10px 14px; border:0; border-radius:8px; color:var(--muted); font-weight:400; }
+.desk .variant-sectors button { padding:10px 14px; border:0; border-radius:8px; color:var(--muted); font-weight:450; }
 .desk .variant-sectors button[aria-pressed=true] { background:var(--tint); color:var(--accent); box-shadow:inset 0 -2px currentColor; }
 .variant-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
 .desk .variant-heading h2 { margin:0 0 4px; }
@@ -482,4 +482,4 @@ html:has(.admin-page.desk) { font-size: 100%; }
   border-radius: var(--hang-control-radius);
 }
 .desk-hang .sp-admin .sp-box label { font-weight: 500; }
-.desk-hang .sp-admin .sp-box :is(input, select, textarea) { font-weight: 400; }
+.desk-hang .sp-admin .sp-box :is(input, select, textarea) { font-weight: 450; }

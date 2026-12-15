@@ -7,7 +7,7 @@
 .taxonomy-editor label {display:grid;gap:6px;font-weight:500}
 .taxonomy :is(input:not([type=checkbox]),textarea,select,button:not(.taxonomy-name)) {font:inherit}
 .taxonomy :is(input:not([type=checkbox]),textarea,select) {padding:8px 10px;border:1px solid var(--brand-border);border-radius:4px;background:var(--brand-white);color:var(--ink);max-width:100%}
-.taxonomy-editor :is(input:not([type=checkbox]),textarea,select) {width:100%;font-weight:400}
+.taxonomy-editor :is(input:not([type=checkbox]),textarea,select) {width:100%;font-weight:450}
 .taxonomy-editor textarea {resize:vertical}
 .taxonomy-editor p {margin:-11px 0 0;color:var(--muted);font-size:.9375rem}
 .taxonomy-pair {display:grid;grid-template-columns:2fr 1fr;gap:12px}

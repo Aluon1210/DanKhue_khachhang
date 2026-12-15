@@ -64,7 +64,7 @@
   margin: 0;
   border-bottom: 1px solid var(--catalog-line);
   font-size: 17px;
-  font-weight: 400;
+  font-weight: 450;
   line-height: 1.35;
 }
 .catalog-filter svg { width: 21px; height: 21px; flex: none; }
@@ -213,7 +213,7 @@
 .request-row-title button:hover{background:var(--brand-white)}
 .request-row-fields{display:grid;grid-template-columns:minmax(0,1fr) 145px 180px;gap:20px}
 .request-page label{display:block;font-size:13px;font-weight:700;margin-bottom:10px}
-.request-page label span{display:block;font-size:11px;font-weight:400;color:var(--catalog-muted);margin-top:4px}
+.request-page label span{display:block;font-size:11px;font-weight:450;color:var(--catalog-muted);margin-top:4px}
 .request-page input,.request-page textarea{width:100%;min-height:48px;border:1px solid var(--brand-border);border-radius:0;padding:12px;color:var(--ink);background:var(--brand-white);font-size:14px;line-height:1.5}
 .request-page textarea{resize:vertical}
 .request-page input::placeholder,.request-page textarea::placeholder{color:var(--brand-primary);opacity:1}
@@ -272,13 +272,13 @@
 .quote-product-add .button{width:100%;min-height:44px}
 .quote-product-page,.tim-hang {font-size:16px;line-height:1.65}
 .quote-product-page :is(.quote-product-search,.quote-product-tier,.quote-stock-note,.quote-product-add label),
-.quote-product-price span,.tim-hang label {font-weight:400}
+.quote-product-price span,.tim-hang label {font-weight:450}
 .quote-summary-table-wrap{overflow-x:auto;border:1px solid var(--catalog-line)}
 .quote-summary-table{width:100%;min-width:880px;border-collapse:collapse;background:var(--brand-white);font-size:13px}
 .quote-summary-table th,.quote-summary-table td{padding:13px 12px;text-align:left;border-bottom:1px solid var(--catalog-line);vertical-align:middle}
 .quote-summary-table thead th{background:var(--catalog-surface);font-size:12px;color:var(--brand-primary)}
 .quote-summary-table tbody th{font-weight:700;min-width:180px}
-.quote-summary-table tbody th small,.quote-summary-table tbody td small{display:block;margin-top:5px;color:var(--catalog-muted);font-size:11px;font-weight:400}
+.quote-summary-table tbody th small,.quote-summary-table tbody td small{display:block;margin-top:5px;color:var(--catalog-muted);font-size:11px;font-weight:450}
 .quote-summary-table tbody td:nth-last-child(2),.quote-summary-table tfoot td{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
 .quote-summary-table td input{width:100px}
 .quote-summary-table tfoot th,.quote-summary-table tfoot td{border-bottom:0;background:var(--brand-white);font-weight:700}
@@ -320,7 +320,7 @@
     text-align: center;
     gap: 4px;
   }
-  .category-archive .dk-product-grid small { margin-left: 0; font-weight: 400; }
+  .category-archive .dk-product-grid small { margin-left: 0; font-weight: 450; }
   .quote-product-heading { padding-block: 12px 22px; }
   .quote-product-heading h1 { text-align: center; }
   .quote-product-workspace { padding-top: 24px; gap: 32px; }
@@ -336,16 +336,16 @@
 /* Tên và nội dung được phân cấp bằng cỡ chữ và khoảng cách. */
 .catalog-section .catalog-section-heading h2,
 .quote-product-page :is(h1,h2),
-.tim-hang h1 {font-weight:400;letter-spacing:-.02em;line-height:1.3}
+.tim-hang h1 {font-weight:450;letter-spacing:-.02em;line-height:1.3}
 .catalog-section .catalog-section-heading h2 {font-size:clamp(26px,3vw,38px)}
 .catalog-section-heading p,.quote-product-item p {color:rgb(var(--brand-primary-rgb) / .78)}
-.quote-product-page .quote-product-item h3 {font-size:20px;font-weight:400;line-height:1.45}
-.catalog-filter .catalog-filter-count {font-weight:400}
+.quote-product-page .quote-product-item h3 {font-size:20px;font-weight:450;line-height:1.45}
+.catalog-filter .catalog-filter-count {font-weight:450}
 @media print{
   @page{size:A4 landscape;margin:12mm}
   body *{visibility:hidden!important}
   .quote-print,.quote-print *{visibility:visible!important}
-  .quote-print{display:block!important;position:absolute;inset:0 auto auto 0;width:100%;padding:0;color:var(--brand-primary);background:var(--brand-white);font:10pt/1.45 Arial,sans-serif}
+  .quote-print{display:block!important;position:absolute;inset:0 auto auto 0;width:100%;padding:0;color:var(--brand-primary);background:var(--brand-white);font:450 10pt/1.45 Arial,sans-serif}
   .quote-print h1{font-size:16pt;margin:0 0 5mm}
   .quote-print h2{font-size:14pt;margin:0 0 3mm}
   .quote-print p{font-size:9pt;line-height:1.5;margin:3mm 0}
@@ -440,7 +440,7 @@
 .product-quote-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 16px}
 .product-quote-form-grid label{display:grid;align-content:start;gap:7px;min-width:0;font-size:12px;font-weight:700}
 .product-quote-form-grid .wide{grid-column:1/-1}
-.product-quote-form-grid input,.product-quote-form-grid textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--brand-border);background:var(--brand-white);color:var(--navy);font-size:13px;font-weight:400}
+.product-quote-form-grid input,.product-quote-form-grid textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--brand-border);background:var(--brand-white);color:var(--navy);font-size:13px;font-weight:450}
 .product-quote-form-grid input[readonly]{background:var(--brand-white)}
 .product-quote-form-grid textarea{min-height:92px;resize:vertical}
 .product-quote-dialog form>.button{width:100%;margin-top:18px}
@@ -461,7 +461,7 @@
 .comment-form label,.rating-picker legend{font-size:14px;font-weight:700}
 .comment-form label{display:grid;gap:6px}
 .comment-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.comment-form input,.comment-form textarea{width:100%;min-width:0;padding:10px 12px;border:1px solid var(--brand-border);background:var(--brand-white);font:inherit;font-weight:400}
+.comment-form input,.comment-form textarea{width:100%;min-width:0;padding:10px 12px;border:1px solid var(--brand-border);background:var(--brand-white);font:inherit;font-weight:450}
 .comment-form textarea{resize:vertical}
 .rating-picker{margin:0;padding:0;border:0}
 .rating-picker button{min-width:36px;min-height:36px;background:transparent;border:0;font-size:22px}

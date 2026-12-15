@@ -50,7 +50,7 @@
   --post-radius: 12px;
   --post-control-radius: 7px;
   --post-shadow: 0 8px 24px rgb(28 35 55 / .07), 0 2px 5px rgb(28 35 55 / .04);
-  font: 400 .875rem/1.55 "Be Vietnam Pro", system-ui, sans-serif;
+  font: 450 .875rem/1.55 "Be Vietnam Pro", system-ui, sans-serif;
 }
 
 .desk-posts .desk-rail { border-inline-end: 1px solid var(--line); }
@@ -104,7 +104,7 @@
 .desk .post-admin .sp-box h2 { font-weight: 600; }
 .desk .post-admin .sp-box label { font-weight: 500; }
 .desk .post-admin .sp-box label + label { margin-top: 14px; }
-.desk .post-admin .sp-box :is(input, select, textarea) { font-weight: 400; }
+.desk .post-admin .sp-box :is(input, select, textarea) { font-weight: 450; }
 .desk .post-admin .sp-box label > .sp-title { font-size: 1rem; font-weight: 500; }
 .desk .post-admin .sp-box label > :is(input:not([type=checkbox]), select, textarea) {
   min-height: 40px;

@@ -8,7 +8,7 @@
   color: var(--brand-primary);
   background: rgb(var(--brand-primary-rgb) / .032);
   min-height: 70vh;
-  font: 14px/1.55 "Be Vietnam Pro", sans-serif;
+  font: 450 14px/1.55 "Be Vietnam Pro", sans-serif;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
@@ -118,7 +118,7 @@
 .order-history-products td > span[aria-hidden] { display: none; }
 .order-history-product { display: flex; align-items: center; gap: 12px; }
 .order-history-product strong { font-weight: 700; }
-.order-history-product small { font-weight: 400; }
+.order-history-product small { font-weight: 450; }
 .order-history-thumbnail {
   display: grid;
   align-items: center;

@@ -13,7 +13,7 @@
 .summary { max-width: 290px; padding-top: 22px; border-top: 1px solid var(--review-line); }
 /* Keep the summary hierarchy above the global minimum-size rule for spans. */
 .comments .count { display: flex; align-items: baseline; gap: 10px; font-size: 38px !important; font-weight: 600; line-height: 1.2; }
-.comments .count > span { color: var(--review-muted); font-size: 14px !important; font-weight: var(--product-font-body, 400); }
+.comments .count > span { color: var(--review-muted); font-size: 14px !important; font-weight: var(--product-font-body, 450); }
 .summary p { margin: 10px 0 0; color: var(--review-muted); font-size: 13px; line-height: 1.7; }
 .form { min-width: 0; padding: 28px; border: 1px solid var(--review-line); border-radius: 12px; background: var(--brand-white); display: grid; gap: 20px; }
 .form h3 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.5; }
@@ -33,14 +33,14 @@
 .ratingLabel { color: var(--review-ink); font-size: 13px; font-weight: 500; }
 .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .field { min-width: 0; display: grid; align-content: start; gap: 8px; font-size: 13px; font-weight: 600; }
-.field small { color: var(--review-muted); font-size: 12px; font-weight: var(--product-font-body, 400); }
+.field small { color: var(--review-muted); font-size: 12px; font-weight: var(--product-font-body, 450); }
 .required { color: var(--review-ink); }
-.field input, .field textarea { width: 100%; min-width: 0; min-height: 46px; padding: 12px 14px; border: 1px solid var(--review-control-line, var(--review-line)); border-radius: 7px; background: var(--brand-white); color: var(--review-ink); font: inherit; font-size: 14px; font-weight: var(--product-font-body, 400); line-height: 1.6; box-shadow: 0 1px 2px rgb(var(--brand-primary-rgb) / 0.012); transition: border-color .15s ease, box-shadow .15s ease; }
+.field input, .field textarea { width: 100%; min-width: 0; min-height: 46px; padding: 12px 14px; border: 1px solid var(--review-control-line, var(--review-line)); border-radius: 7px; background: var(--brand-white); color: var(--review-ink); font: inherit; font-size: 14px; font-weight: var(--product-font-body, 450); line-height: 1.6; box-shadow: 0 1px 2px rgb(var(--brand-primary-rgb) / 0.012); transition: border-color .15s ease, box-shadow .15s ease; }
 .field textarea { min-height: 120px; resize: vertical; }
 .field input::placeholder, .field textarea::placeholder { color: var(--review-muted); opacity: 1; }
 .field input:focus, .field textarea:focus { border-color: var(--brand-border); outline: 2px solid rgb(var(--brand-primary-rgb) / 0.078); outline-offset: 2px; box-shadow: none; }
 .field input:disabled, .field textarea:disabled { opacity: .7; }
-.characterCount { justify-self: end; color: var(--review-muted); font-size: 11px; font-weight: var(--product-font-body, 400); }
+.characterCount { justify-self: end; color: var(--review-muted); font-size: 11px; font-weight: var(--product-font-body, 450); }
 .footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .footer p { margin: 0; color: var(--review-muted); font-size: 12px; line-height: 1.65; }
 .submit { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; gap: 20px; min-height: 46px; padding: 12px 20px; border: 1px solid var(--review-accent, var(--brand-border)); border-radius: 7px; background: var(--review-accent, var(--brand-primary)); color: var(--brand-white); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background .15s ease; }
@@ -53,7 +53,7 @@
 .error { background: var(--brand-white); color: var(--review-error, var(--review-ink)); }
 .list { margin-top: 32px; padding-top: 26px; border-top: 1px solid var(--review-line); }
 .list h3 { margin: 0 0 8px; font-size: 18px; font-weight: 700; }
-.list h3 > span { color: var(--review-muted); font-size: 14px; font-weight: var(--product-font-body, 400); }
+.list h3 > span { color: var(--review-muted); font-size: 14px; font-weight: var(--product-font-body, 450); }
 .review { display: flex; gap: 14px; padding: 22px 0; border-bottom: 1px solid var(--review-line); }
 .review:last-child { padding-bottom: 0; border-bottom: 0; }
 .avatar { flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--brand-white); font-size: 15px; font-weight: 600; }
