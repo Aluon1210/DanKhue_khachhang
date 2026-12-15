@@ -1,3 +1,7 @@
+.sp-admin {
+  font-size: 1rem;
+  line-height: 1.6;
+}
 .sp-admin button,.sp-admin summary { cursor: pointer; }
 .sp-admin button:not(.admin-primary) {
   padding: 5px 9px;
@@ -60,7 +64,8 @@
 .sp-admin .sp-data nav button[aria-pressed=true] { border-color: var(--accent); }
 .sp-bulk,.sp-variant { display: flex; align-items: center; gap: 8px; }
 .sp-variant { border-top: 1px solid var(--line); padding: 8px 0; }
-.sp-variant span { flex: 1; }
+.sp-variant span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.sp-variant strong { font-weight: 500; font-variant-numeric: tabular-nums; }
 .sp-variant small,.sp-admin del { display: block; }
 .sp-admin td img { width: 48px; height: 48px; object-fit: cover; }
 .sp-media img { display: block; max-width: 100%; max-height: 180px; }

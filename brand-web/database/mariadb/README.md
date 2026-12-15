@@ -1,30 +1,40 @@
-﻿# Cơ sở dữ liệu dùng chung với TTS AzMedia
+# Cơ sở dữ liệu MariaDB của Đan Khuê
 
-Đan Khuê kết nối tới MySQL 8.4 của dự án TTS AzMedia qua mạng Docker `tts_azmedia_default`. Database Đan Khuê là `dankhue_khachhang`; tài khoản `app_azmedia` chỉ được cấp quyền trên database này. Database `tts_azmedia` vẫn tách riêng.
+Docker Compose hiện chạy MariaDB 11.4 riêng trong dịch vụ `db`, dùng volume `dankhue_mariadb_data`. Frontend kết nối tới `db:3306` qua mạng nội bộ. Cổng database trên máy chủ chỉ được bind vào `127.0.0.1`; website dùng `HTTP_PORT` trong `.env`.
 
-Khởi động Docker Compose của TTS AzMedia trước để tạo mạng và chạy MySQL, sau đó từ `brand-web` chạy:
+Với VPS mới, sao chép `.env.example` thành `.env`, đặt `MYSQL_ROOT_PASSWORD`, `MYSQL_PASSWORD`, tên database và cổng website, rồi từ `brand-web` chạy:
 
 ```powershell
 docker compose up -d --build
 docker compose ps
 ```
 
-Trang Đan Khuê mặc định tại `http://localhost:8082` theo `HTTP_PORT` trong `.env`. phpMyAdmin chung tại `http://localhost:8081`; đăng nhập bằng `MYSQL_USER` và `MYSQL_PASSWORD` của Đan Khuê trong `.env` để xem database Đan Khuê. Muốn xem database TTS, đăng nhập bằng tài khoản có quyền tương ứng của TTS.
+Với volume mới, Docker nạp `001-schema-day-du.sql` và `du-lieu-san-pham.sql` theo thứ tự. Bản xuất ngày 15/12/2026 có 26 bảng, toàn bộ catalogue và banner hiện tại. Xem [hướng dẫn VPS](../TRIEN-KHAI-VPS.md) và [manifest kiểm tra](./seeder-manifest.json).
 
-Bản sao SQL trước khi chuyển nằm trong `database/sao-luu-chuyen-mysql/` và có thể chứa dữ liệu riêng tư. Volume MariaDB cũ `brand-web_mariadb_data` cùng bản sao volume vẫn được giữ lại; không xóa nếu chưa xác nhận chính sách sao lưu. Nếu khôi phục, kiểm tra lại vì dữ liệu tại bản sao sẽ không bao gồm thay đổi sau thời điểm chuyển.
+Các tệp SQL 002–019 và `nang-cap-co-so-cu.sql` được giữ làm migration/tư liệu cho cơ sở dữ liệu cũ. Không nạp chúng chồng lên bộ khởi tạo đầy đủ trên database mới. Với volume hiện hữu, chỉ áp dụng migration còn thiếu sau khi sao lưu; không xóa volume để chạy lại seeder.
 
-Khóa công khai MySQL `docker/mysql/tts-public-key.pem` được cố định để xác thực an toàn. Nếu MySQL TTS được tạo lại với khóa mới, cần lấy lại khóa từ máy chủ tin cậy và thay tệp này trước khi chạy lại Đan Khuê.
+Các bản sao lưu cũ có thể chứa dữ liệu riêng tư; chúng không thuộc seeder website. Bộ khởi tạo hiện được kiểm tra trên MariaDB 11.4, không dùng làm bộ migration MySQL 8.4 khi chưa kiểm tra tương thích.
 
-Các tệp SQL và bản sao migration Laravel trong thư mục này là tư liệu khởi tạo và khôi phục. Không chạy tập lệnh nâng cấp MariaDB trực tiếp trên MySQL 8.4 khi chưa kiểm tra tương thích và sao lưu.
+## Lịch sử đơn hàng trên MariaDB 11.4
+
+Schema đầy đủ đã chứa các bảng/cột của `019-lich-su-don-hang.sql`. Với volume MariaDB cũ còn thiếu chức năng này, sao lưu trước rồi chạy từ thư mục `brand-web` trước khi cập nhật frontend. Thay `TEN_NGUOI_DUNG` và `TEN_DATABASE` theo `.env`, nhập mật khẩu khi được hỏi.
+
+```powershell
+docker compose cp database/mariadb/019-lich-su-don-hang.sql db:/tmp/019-lich-su-don-hang.sql
+docker compose exec db mariadb -u TEN_NGUOI_DUNG -p TEN_DATABASE --execute 'source /tmp/019-lich-su-don-hang.sql'
+```
+
+Migration bổ sung các bảng đơn hàng, chi tiết, thanh toán và liên kết tài khoản cho đơn hàng, yêu cầu báo giá và tư vấn. Chỉ bản ghi có `user_id` từ phiên đăng nhập mới hiện trong lịch sử. Bản ghi cũ và giao dịch vãng lai vẫn được giữ nguyên. Cần xác minh chủ sở hữu trước khi gắn bản ghi cũ với tài khoản.
 
 ## Báo giá theo bậc số lượng
 
-Migration `011-bao-gia-theo-bac.sql` bổ sung giá nền báo giá và bảng bậc giảm theo sản phẩm. Tệp dùng cú pháp tương thích MariaDB/MySQL 8; sao lưu database và chạy một lần trên đúng database ứng dụng trước khi phát hành frontend mới.
+Migration `011-bao-gia-theo-bac.sql` bổ sung giá nền báo giá và bảng bậc giảm theo sản phẩm cho MariaDB. Schema đầy đủ đã chứa phần này; chỉ áp dụng migration nếu database cũ còn thiếu.
 
-Với Docker Compose cục bộ, tệp được mount khi khởi tạo database mới. Với database đã tồn tại, sau khi sao lưu và khởi động dịch vụ `db`, chạy từ thư mục `brand-web`:
+Với database cũ đã tồn tại, sau khi sao lưu và khởi động dịch vụ `db`, chạy từ thư mục `brand-web`:
 
 ```powershell
-docker compose exec -T db sh -c 'mariadb -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE" < /docker-entrypoint-initdb.d/011-bao-gia-theo-bac.sql'
+docker compose cp database/mariadb/011-bao-gia-theo-bac.sql db:/tmp/011-bao-gia-theo-bac.sql
+docker compose exec db mariadb -u TEN_NGUOI_DUNG -p TEN_DATABASE --execute 'source /tmp/011-bao-gia-theo-bac.sql'
 ```
 
 Database MySQL dùng chung với môi trường khác cần chạy cùng nội dung migration qua kênh quản trị database đã được phê duyệt; không chạy vào database TTS hoặc áp dụng trực tiếp khi chưa xác nhận đúng tên database.
@@ -34,17 +44,19 @@ Database MySQL dùng chung với môi trường khác cần chạy cùng nội d
 Migration `014-thong-tin-lien-he-tai-khoan.sql` bổ sung số điện thoại và địa chỉ vào hồ sơ tài khoản, đồng thời lưu địa chỉ cùng yêu cầu tư vấn/báo giá. Tệp có thể chạy lặp lại an toàn. Với database đã tồn tại, sau khi sao lưu và khởi động dịch vụ `db`, chạy:
 
 ```powershell
-docker compose exec -T db sh -c 'mariadb -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE" < /docker-entrypoint-initdb.d/014-thong-tin-lien-he-tai-khoan.sql'
+docker compose cp database/mariadb/014-thong-tin-lien-he-tai-khoan.sql db:/tmp/014-thong-tin-lien-he-tai-khoan.sql
+docker compose exec db mariadb -u TEN_NGUOI_DUNG -p TEN_DATABASE --execute 'source /tmp/014-thong-tin-lien-he-tai-khoan.sql'
 ```
 
 Sau khi cập nhật frontend, khách hàng hiện hữu cần đăng nhập và lưu số điện thoại, địa chỉ trong trang tài khoản. Hồ sơ được dùng để điền nhanh biểu mẫu; người dùng có thể sửa thông tin giao hàng cho từng yêu cầu. Thông tin liên hệ và địa chỉ được gửi tới Zalo nội bộ để nhân viên xác nhận.
 
 ## Cấu hình thuộc tính và biến thể
 
-Migration `015-cau-hinh-bien-the.sql` thêm cấu hình thuộc tính và lựa chọn mặc định cho từng sản phẩm. Tệp tương thích với MariaDB và MySQL 8, có thể chạy lặp, và giữ dữ liệu sản phẩm cùng biến thể hiện có. Với cơ sở dữ liệu đã tồn tại, áp dụng tệp vào cơ sở dữ liệu Đan Khuê trước khi dùng trình chỉnh sửa biến thể mới.
+Migration `015-cau-hinh-bien-the.sql` thêm cấu hình thuộc tính và lựa chọn mặc định cho từng sản phẩm trên MariaDB, có thể chạy lặp và giữ dữ liệu sản phẩm cùng biến thể hiện có. Schema đầy đủ đã chứa phần này. Với cơ sở dữ liệu cũ còn thiếu, áp dụng migration trước khi dùng trình chỉnh sửa biến thể mới.
 
 ```powershell
-docker compose exec -T db sh -c 'mariadb -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE" < /docker-entrypoint-initdb.d/015-cau-hinh-bien-the.sql'
+docker compose cp database/mariadb/015-cau-hinh-bien-the.sql db:/tmp/015-cau-hinh-bien-the.sql
+docker compose exec db mariadb -u TEN_NGUOI_DUNG -p TEN_DATABASE --execute 'source /tmp/015-cau-hinh-bien-the.sql'
 ```
 
 ## Thông báo yêu cầu qua Zalo Bot

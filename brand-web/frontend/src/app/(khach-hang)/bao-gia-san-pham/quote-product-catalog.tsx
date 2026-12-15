@@ -186,14 +186,14 @@ export default function QuoteProductCatalog({ products }: { products: SanPhamBao
             ? `${pricePreview.discountValue}%`
             : pricePreview?.discountType === "amount" ? `${dinhDangTien(pricePreview.discountValue)} / ${product.unit || "đơn vị"}` : null;
           return <article className="quote-product-item" key={product.id}>
-            <div><h3><Link href={`/san-pham/${product.slug}`}>{product.name}</Link></h3><p className="quote-product-sku">SKU: {product.sku}{product.unit ? ` · Đơn vị: ${product.unit}` : ""}</p>{product.short_description && <p>{product.short_description}</p>}
+            <Link className="quote-product-info" href={`/san-pham/${product.slug}`}><h3>{product.name}</h3><p className="quote-product-sku">SKU: {product.sku}{product.unit ? ` · Đơn vị: ${product.unit}` : ""}</p>{product.short_description && <p>{product.short_description}</p>}
               <div className="quote-product-price"><span>Đơn giá</span><strong>{pricePreview ? `${dinhDangTien(pricePreview.unitPrice)} / ${product.unit || "đơn vị"}` : "Nhập số lượng hợp lệ để xem đơn giá"}</strong>
                 {pricePreview && <small>{discountLabel ? `Đã áp dụng mức giảm ${discountLabel}.` : `Đơn giá tham khảo cho ${quantity} ${product.unit || "đơn vị"}.`}</small>}
               </div>
               {product.quote_variants.length > 0 && <p className="quote-product-tier">Có {product.quote_variants.length} quy cách có thể chọn</p>}
               {product.quote_tiers.length > 0 && <p className="quote-product-tier">Có {product.quote_tiers.length} bậc giảm theo số lượng</p>}
               {product.stock_status === "on_request" && <p className="quote-stock-note">Tình trạng hàng cần xác nhận</p>}
-            </div>
+            </Link>
             <div className="quote-product-add"><label htmlFor={`so-luong-san-pham-${product.id}`}>Số lượng</label><input id={`so-luong-san-pham-${product.id}`} type="number" min="1" max="999999" step="1" inputMode="numeric" value={drafts[product.id] ?? "1"} onChange={(event) => setDrafts((current) => ({ ...current, [product.id]: event.target.value }))}/><button type="button" className="button button-orange" onClick={() => addProduct(product)}>{selected.some((item) => item.id === product.id && item.variantId === undefined) ? "Cập nhật trong báo giá" : "Thêm vào báo giá"}</button></div>
           </article>;
         })}</div> : <div className="catalog-empty"><h3>Không tìm thấy sản phẩm</h3><p>Thử tên khác hoặc tìm bằng mã SKU.</p></div>}

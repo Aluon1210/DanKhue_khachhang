@@ -1,10 +1,10 @@
-.taxonomy {padding-block:28px;color:var(--ink);font-size:inherit}
+.taxonomy {padding-block:28px;color:var(--ink);font-size:1rem;line-height:1.6}
 .taxonomy h1 {margin:0 0 24px;font-size:clamp(2rem,3vw,2.5rem);letter-spacing:-.025em}
 .taxonomy h2 {font-size:1.375rem;margin:0 0 18px}
 .taxonomy-layout {display:grid;grid-template-columns:minmax(235px, .8fr) minmax(0,1.7fr);gap:clamp(18px,2.5vw,44px);align-items:start}
 .taxonomy-list,.taxonomy-editor,.taxonomy fieldset {min-width:0}
 .taxonomy fieldset {border:0;padding:0;margin:0;display:grid;gap:15px}
-.taxonomy-editor label {display:grid;gap:5px;font-weight:600}
+.taxonomy-editor label {display:grid;gap:6px;font-weight:500}
 .taxonomy :is(input:not([type=checkbox]),textarea,select,button:not(.taxonomy-name)) {font:inherit}
 .taxonomy :is(input:not([type=checkbox]),textarea,select) {padding:8px 10px;border:1px solid var(--brand-border);border-radius:4px;background:var(--brand-white);color:var(--ink);max-width:100%}
 .taxonomy-editor :is(input:not([type=checkbox]),textarea,select) {width:100%;font-weight:400}
@@ -33,12 +33,29 @@
 .taxonomy img,.taxonomy-placeholder {width:38px;height:38px;object-fit:cover;background:var(--tint);border-radius:3px}
 .taxonomy-placeholder {display:grid;place-items:center;color:var(--muted)}
 .taxonomy .taxonomy-name,.taxonomy-row-actions button {padding:0;border:0;background:transparent;text-align:left}
-.taxonomy .taxonomy-name,.taxonomy td a {color:var(--accent);font-weight:650}
+.taxonomy .taxonomy-name,.taxonomy td a {color:var(--accent);font-size:1.0625rem;font-weight:500}
 .taxonomy-row-actions {display:flex;gap:12px;margin-top:3px;font-size:.9375rem}
 .taxonomy .taxonomy-row-actions button {color:var(--accent)}
 .taxonomy .taxonomy-row-actions button:last-child {color:var(--brand-primary)}
+.taxonomy .taxonomy-row-actions .taxonomy-danger {color:var(--brand-primary)}
+.taxonomy td input:not([type=checkbox]),.taxonomy td textarea,.taxonomy td select {width:min(220px,100%);min-width:120px}
+.taxonomy td textarea {display:block;margin-top:8px;min-height:72px}
 .taxonomy a:hover,.taxonomy-name:hover,.taxonomy-row-actions button:hover {text-decoration:underline}
 .taxonomy-empty {padding:20px 12px;text-align:center;color:var(--muted)}
 .taxonomy-image label {display:inline-flex;align-items:center}
+.desk-hang .taxonomy-layout {gap:clamp(16px,1.4vw,24px)}
+.desk-hang .taxonomy h1 {margin-bottom:20px}
+.desk-hang .taxonomy-layout h2 {margin:0 0 16px}
+.desk-hang .taxonomy :is(input:not([type=checkbox]),select,textarea,button:not(.taxonomy-name)) {
+  border-radius:var(--hang-control-radius);
+}
+.desk-hang .taxonomy :is(input:not([type=checkbox]),select,textarea) {border-color:var(--control-line)}
+.desk-hang .taxonomy :is(table,.taxonomy-name,td a,.taxonomy-tools select,.taxonomy-tools button) {font-size:inherit}
+.desk-hang .taxonomy-scroll {border:0;border-radius:0}
+.desk-hang .taxonomy th {background:var(--tint);color:var(--ink);font-weight:550}
+.desk-hang .taxonomy tbody tr + tr {border-top:1px solid var(--line)}
+.desk-hang .taxonomy-empty {margin:0;color:var(--muted)}
+.desk-hang .taxonomy-search {margin-bottom:12px}
+.desk-hang .taxonomy-row-actions {font-size:.875rem}
 @media(max-width:1150px) and (min-width:781px) {.taxonomy-layout {grid-template-columns:minmax(205px,.7fr) minmax(0,1.3fr)}}
 @media(max-width:950px) {.taxonomy-layout {grid-template-columns:1fr}.taxonomy-search {margin-left:0}.taxonomy table {min-width:560px}}

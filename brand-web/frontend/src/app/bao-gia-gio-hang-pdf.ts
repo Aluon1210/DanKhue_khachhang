@@ -89,9 +89,10 @@ export async function downloadCartQuotePdf(items: CartItem[], contact: QuoteCont
     table: {
       headerRows: 1,
       keepWithHeaderRows: 1,
-      widths: ["*", 46, 48, 82, 88],
+      widths: [28, "*", 46, 48, 82, 88],
       body: [
         [
+          { text: "STT", bold: true, color: brand.white, fillColor: brand.navy, alignment: "center" },
           { text: "Sản phẩm", bold: true, color: brand.white, fillColor: brand.navy },
           { text: "SL", bold: true, color: brand.white, fillColor: brand.navy, alignment: "right" },
           { text: "Đơn vị", bold: true, color: brand.white, fillColor: brand.navy },
@@ -102,6 +103,7 @@ export async function downloadCartQuotePdf(items: CartItem[], contact: QuoteCont
           const unitPrice = isPriced(item) ? item.unitPrice ?? 0 : null;
           const lineTotal = lineTotals[index];
           return [
+            { text: String(index + 1), alignment: "center" as const, bold: true, color: brand.navy },
             {
               stack: [
                 { text: item.name, bold: true },

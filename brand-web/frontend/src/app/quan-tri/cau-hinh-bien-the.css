@@ -1,11 +1,4 @@
 .desk .sp-admin .sp-product-data {
-  --ink: var(--dk-chu);
-  --paper: var(--dk-nen-nhat);
-  --line: var(--dk-vien);
-  --accent: var(--dk-xanh-hai-quan);
-  --muted: var(--dk-chu-phu);
-  --tint: var(--brand-white);
-  --control-line: var(--brand-border);
   --vc-danger: var(--brand-primary);
   --vc-danger-bg: var(--brand-white);
   --vc-inset: 20px;
@@ -13,10 +6,10 @@
 
   padding: 0;
   border: 1px solid var(--line);
-  border-radius: 0;
+  border-radius: var(--hang-card-radius, 14px);
   background: var(--brand-white);
   color: var(--ink);
-  font-family: "Be Vietnam Pro", sans-serif;
+  font-family: inherit;
   container-type: inline-size;
 }
 .sp-data-heading {
@@ -25,38 +18,38 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px 20px;
-  padding: 18px var(--vc-inset);
-  background: var(--dk-xanh-hai-quan);
-  color: var(--brand-white);
+  padding: 16px var(--vc-inset);
+  background: var(--tint);
+  color: var(--ink);
+  border-radius: var(--hang-card-radius, 14px) var(--hang-card-radius, 14px) 0 0;
 }
 .desk .sp-admin .sp-data-heading h2 {
   display: flex;
   align-items: center;
   gap: 10px;
   margin: 0;
-  color: var(--brand-white);
-  font-size: 1.25rem;
-  font-weight: 400;
+  color: var(--ink);
+  font-size: var(--hang-heading, 1.0625rem);
+  font-weight: 550;
   line-height: 1.4;
   letter-spacing: -.02em;
 }
-.sp-data-heading h2 svg { color: var(--dk-xanh-suong); flex: none; }
+.sp-data-heading h2 svg { color: var(--accent); flex: none; }
 .desk .sp-admin .sp-data-heading label {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 12px;
   margin: 0;
-  color: var(--dk-xanh-suong);
+  color: var(--ink);
 }
 .desk .sp-admin .sp-data-heading select {
   width: auto;
   max-width: 100%;
   margin: 0;
-  border-color: var(--dk-xanh-suong);
-  background: var(--dk-xanh-sau);
-  color: var(--brand-white);
-  color-scheme: dark;
+  border-color: var(--control-line);
+  background: var(--brand-white);
+  color: var(--ink);
 }
 .desk .sp-admin .sp-product-data .sp-data { gap: 0; margin: 0; }
 .desk .sp-admin .sp-data nav {
@@ -83,11 +76,11 @@
   font-weight: 700;
 }
 .sp-data-content { min-width: 0; padding: var(--vc-inset); }
-.vc-panel { font-size: .875rem; line-height: 1.55; }
+.vc-panel { font-size: inherit; line-height: 1.6; }
 .desk .sp-admin .sp-product-data :is(button, select, input:not([type=checkbox]), textarea) {
   min-width: 0;
   min-height: 44px;
-  border-radius: 0;
+  border-radius: var(--hang-control-radius, 8px);
   font-family: inherit;
   touch-action: manipulation;
   transition: background-color var(--vc-transition), border-color var(--vc-transition), color var(--vc-transition);
@@ -159,7 +152,7 @@
 .vc-item-copy { display: grid; gap: 3px; min-width: 0; }
 .vc-item-copy > span:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
 .vc-item-title strong { overflow-wrap: anywhere; }
-.vc-item-preview { color: var(--muted); font-size: .8125rem; line-height: 1.45; }
+.vc-item-preview { color: var(--muted); font-size: .9375rem; line-height: 1.55; overflow-wrap: anywhere; }
 .vc-item-title small {
   padding: 1px 7px;
   border: 1px solid var(--line);

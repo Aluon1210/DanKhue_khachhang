@@ -13,6 +13,7 @@ import { listPostCategories } from "@/models/danh-muc-bai-viet";
 
 type Account = { id: number; name: string; email: string; phone: string | null; address: string | null; role: string; created_at: string };
 type AdminUser = { id: number; role: string };
+type CartItem = { id: string; name: string; href: string; image: string; quantity: number; variantName?: string; sku?: string; unit?: string; unitPrice?: number };
 type AdminListItem = { id: number; title: string; slug: string; status: string; excerpt?: string | null; sku?: string; pricing_mode?: string; price_vnd?: number | null; sale_price_vnd?: number | null; updated_at: string };
 const digest = (value: string) => createHash("sha256").update(value).digest("hex");
 const plain = <T,>(value: unknown): T => JSON.parse(JSON.stringify(value)) as T;
@@ -23,6 +24,40 @@ export async function getAccount(token: string): Promise<Account | null> {
   if (!rows[0]) return null;
   await db.execute("UPDATE api_tokens SET last_used_at=NOW() WHERE token_hash=?", [digest(token)]);
   return plain<Account>(rows[0]);
+}
+
+function validCartItem(value: unknown): value is CartItem {
+  if (!value || typeof value !== "object") return false;
+  const item = value as Partial<CartItem>;
+  return typeof item.id === "string" && typeof item.name === "string" && typeof item.href === "string"
+    && typeof item.image === "string" && Number.isSafeInteger(item.quantity)
+    && (item.quantity ?? 0) >= 1 && (item.quantity ?? 0) <= 999999;
+}
+
+export async function loadAccountCart(token: string): Promise<CartItem[]> {
+  const account = await getAccount(token);
+  if (!account) return [];
+  const [rows] = await db.execute<RowDataPacket[]>("SELECT cart_json FROM account_carts WHERE user_id=? LIMIT 1", [account.id]);
+  if (!rows[0]?.cart_json) return [];
+  try {
+    const value: unknown = JSON.parse(rows[0].cart_json);
+    return Array.isArray(value) ? value.filter(validCartItem).slice(0, 500) : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function saveAccountCart(token: string, items: unknown): Promise<{ ok: boolean; error?: string }> {
+  const account = await getAccount(token);
+  if (!account) return { ok: false, error: "Phiên đăng nhập đã hết hạn." };
+  if (!Array.isArray(items) || items.length > 500) return { ok: false, error: "Giỏ hàng không hợp lệ." };
+  const validItems = items.filter(validCartItem).slice(0, 500);
+  if (validItems.length !== items.length) return { ok: false, error: "Giỏ hàng chứa dữ liệu không hợp lệ." };
+  await db.execute(
+    "INSERT INTO account_carts (user_id,cart_json,updated_at) VALUES (?,?,NOW()) ON DUPLICATE KEY UPDATE cart_json=VALUES(cart_json),updated_at=NOW()",
+    [account.id, JSON.stringify(validItems)],
+  );
+  return { ok: true };
 }
 
 export async function authenticate(mode: "login" | "register", body: Record<string, FormDataEntryValue>): Promise<{ token?: string; error?: string }> {

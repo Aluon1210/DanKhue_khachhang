@@ -6,6 +6,7 @@ import { laySanPhamChiTiet } from "@/models/san-pham-chi-tiet";
 import ChiTietSanPham from "./product-detail";
 import "@/app/danh-muc.css";
 import "./chi-tiet-san-pham.css";
+import "./kieu-chu-san-pham.css";
 
 export const dynamic = "force-dynamic";
 

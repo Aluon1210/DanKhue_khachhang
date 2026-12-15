@@ -12,7 +12,8 @@ type TheSanPhamProps = {
   action: string;
   style?: CSSProperties;
 } & (
-  | { href: string }
+  | { href: string; selected?: never; onToggle?: never }
+  | { href: string; selected: boolean; onToggle: () => void }
   | { selected: boolean; onToggle: () => void }
 );
 
@@ -41,22 +42,26 @@ export default function TheSanPham(props: TheSanPhamProps) {
       <div className="home-product-copy">
         <h3>{name}</h3>
         {description && <p>{description}</p>}
-        {"href" in props ? (
-          <span className="home-product-link">{label}</span>
-        ) : (
+        {typeof props.onToggle === "function" ? (
           <button
             className="home-product-link" type="button" aria-pressed={props.selected}
             aria-label={`${props.selected ? "Bỏ chọn" : action}: ${name}`} onClick={props.onToggle}
           >{label}</button>
-        )}
+        ) : <span className="home-product-link">{label}</span>}
       </div>
     </>
   );
+  const selectable = typeof props.onToggle === "function";
 
   return (
     <li id={id} className="u039-row" style={style}>
-      {"href" in props
-        ? <Link href={props.href} className="home-product">{content}</Link>
+      {"href" in props && selectable
+        ? <div className="home-product">
+            <Link href={props.href} className="home-product-card-link" aria-label={`Xem chi tiết sản phẩm: ${name}`} />
+            {content}
+          </div>
+        : "href" in props
+          ? <Link href={props.href} className="home-product">{content}</Link>
         : <div className="home-product">{content}</div>}
     </li>
   );

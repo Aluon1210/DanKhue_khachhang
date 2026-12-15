@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { randomBytes } from "node:crypto";
+import { getAccount } from "@/app/actions";
 import type { RowDataPacket, ResultSetHeader } from "mysql2";
 import { db } from "@/lib/co-so-du-lieu";
 import { guiThongBaoZalo } from "@/lib/thong-bao-zalo";
@@ -19,13 +21,13 @@ function clean(value:unknown,max:number) {
 export async function POST(request:Request) {
   try {
     const body=await request.json() as {
+      accountToken?:unknown;
       companyName?:unknown;
       contactName?:unknown;
       phone?:unknown;
       email?:unknown;
       address?:unknown;
       note?:unknown;
-      paymentMethod?:unknown;
       items?:unknown;
     };
     const companyName=clean(body.companyName,180);
@@ -44,7 +46,7 @@ export async function POST(request:Request) {
       return NextResponse.json({error:"Giỏ hàng không hợp lệ."},{status:400});
     }
     const items=body.items as CartInput[];
-    if (items.some((item)=>!item || typeof item.name!=="string" || !Number.isSafeInteger(item.quantity) || item.quantity<1 || item.quantity>999999 || !Number.isSafeInteger(item.unitPrice) || item.unitPrice<=0)) {
+    if (items.some((item)=>!item || typeof item.id!=="string" || !/^san-pham\/\d+(?:\/bien-the\/\d+)?$/.test(item.id) || !Number.isSafeInteger(item.quantity) || item.quantity<1 || item.quantity>999999 || !Number.isSafeInteger(item.unitPrice) || item.unitPrice<=0)) {
       return NextResponse.json({error:"Giỏ hàng chứa sản phẩm hoặc số lượng không hợp lệ."},{status:400});
     }
     const subtotal=items.reduce((sum,item)=>sum+item.quantity*item.unitPrice,0);
@@ -52,41 +54,55 @@ export async function POST(request:Request) {
       return NextResponse.json({error:"Tổng giá trị đơn hàng vượt giới hạn."},{status:400});
     }
 
+    const token = body.accountToken;
+    const account = typeof token === "string" && token.length <= 128 ? await getAccount(token) : null;
+    if (token != null && !account) {
+      return NextResponse.json({error:"Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại."},{status:401});
+    }
     const connection=await db.getConnection();
     let orderCode="";
     try {
       await connection.beginTransaction();
-      orderCode=`DK${Date.now().toString().slice(-10)}`;
+      orderCode=`DK${randomBytes(6).toString("hex").toUpperCase()}`;
       const [orderResult]=await connection.execute<ResultSetHeader>(
         `INSERT INTO orders
-          (order_code,cart_id,company_name,contact_name,phone,email,shipping_address,note,subtotal_vnd,shipping_fee_vnd,total_vnd,status,created_at,updated_at)
-         VALUES (?,NULL,?,?,?,?,?,?,?,0,?,'pending_confirmation',NOW(),NOW())`,
-        [orderCode,companyName||contactName,contactName,phone,email||null,address,note||null,subtotal,subtotal],
+          (order_code,user_id,company_name,contact_name,phone,email,shipping_address,note,subtotal_vnd,shipping_fee_vnd,total_vnd,status,created_at,updated_at)
+         VALUES (?,?,?,?,?,?,?,?,?,0,?,'pending_confirmation',NOW(),NOW())`,
+        [orderCode,account?.id ?? null,companyName||contactName,contactName,phone,email||account?.email||null,address,note||null,subtotal,subtotal],
       );
       const orderId=orderResult.insertId;
 
       for (const item of items) {
-        const productMatch=item.id.match(/^san-pham\/(\d+)/);
-        const productId=productMatch ? Number(productMatch[1]) : null;
-        const sku=item.sku?.trim().slice(0,80) || "CHUA-CAP-NHAT";
-        const name=item.name.trim().slice(0,220);
-        const unit=item.unit?.trim().slice(0,50) || "don vi";
-        const lineTotal=item.quantity*item.unitPrice;
-        if (productId) {
-          const [products]=await connection.execute<RowDataPacket[]>(`SELECT id FROM products WHERE id=? LIMIT 1`,[productId]);
-          if (!products.length) continue;
+        // Chốt quy cách và giá từ danh mục để tổng đơn luôn khớp các dòng lịch sử.
+        const [,productId,,variantId] = item.id.split("/");
+        const [products] = await connection.execute<RowDataPacket[]>(
+          `SELECT p.name,v.name AS variant_name,COALESCE(v.sku,p.sku) AS sku,
+                  COALESCE(NULLIF(v.unit,''),p.unit) AS unit,
+                  COALESCE(v.price_vnd,p.sale_price_vnd,p.price_vnd) AS price
+           FROM products p LEFT JOIN product_variants v ON v.product_id=p.id AND v.id=? AND v.status='published'
+           WHERE p.id=? AND p.status='published' AND (? IS NULL OR v.id IS NOT NULL)
+             AND IF(v.id IS NULL,p.pricing_mode='fixed',v.pricing_mode='fixed')`,
+          [variantId ?? null, productId, variantId ?? null],
+        );
+        const product = products[0];
+        if (!product || Number(product.price) !== item.unitPrice) {
+          await connection.rollback();
+          return NextResponse.json({error:"Sản phẩm hoặc giá đã thay đổi. Vui lòng kiểm tra lại giỏ hàng."},{status:409});
         }
+        const name = [product.name, product.variant_name].filter(Boolean).join(" · ").slice(0,220);
+        item.name = name;
+        const lineTotal=item.quantity*item.unitPrice;
         await connection.execute(
           `INSERT INTO order_items
             (order_id,product_id,sku_snapshot,name_snapshot,unit_snapshot,quantity,unit_price_vnd,line_total_vnd,created_at)
            VALUES (?,?,?,?,?,?, ?,?,NOW())`,
-          [orderId,productId,sku,name,unit,item.quantity,item.unitPrice,lineTotal],
+          [orderId,productId,product.sku,name,product.unit,item.quantity,item.unitPrice,lineTotal],
         );
       }
       await connection.execute(
         `INSERT INTO payments
           (order_id,method,status,amount_vnd,reference_code,created_at,updated_at)
-         VALUES (?,'${body.paymentMethod==="transfer"?"bank_transfer":"cod"}','${body.paymentMethod==="transfer"?"pending":"unpaid"}',?,?,NOW(),NOW())`,
+         VALUES (?,'cod','unpaid',?,?,NOW(),NOW())`,
         [orderId,subtotal,orderCode],
       );
       await connection.commit();

@@ -1,8 +1,12 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { getAccount } from "./actions";
 import { submitConsultation } from "./tu-van-actions";
+import { CartCheck, QuantityStepper } from "./dieu-khien-gio-hang";
+import { loadAccountCart, saveAccountCart } from "./actions";
+import { ACCOUNT_TOKEN_CHANGE, ACCOUNT_TOKEN_KEY } from "./phien-tai-khoan";
 
 export type CartItem = {
   id:string;
@@ -18,26 +22,63 @@ export type CartItem = {
 const KEY = "dan-khue-cart";
 // Đọc danh sách hiện tại để các lần thêm từ nhiều trang không ghi đè lẫn nhau.
 function readCart():CartItem[] {
-  const value:unknown = JSON.parse(localStorage.getItem(KEY) || "[]");
-  if (!Array.isArray(value)) throw new Error("Giỏ hàng đã lưu không hợp lệ.");
+  let value:unknown;
+  try {
+    value = JSON.parse(localStorage.getItem(KEY) || "[]");
+  } catch {
+    return [];
+  }
+  if (!Array.isArray(value)) return [];
   return value.filter((item):item is CartItem => item && typeof item === "object" && typeof item.id === "string"
     && typeof item.name === "string" && typeof item.href === "string" && typeof item.image === "string"
     && Number.isSafeInteger(item.quantity) && item.quantity >= 1 && item.quantity <= 999999);
+}
+function mergeWithAccountCart(local: CartItem[], account: CartItem[]) {
+  const serverIds = new Set(account.map((item) => item.id));
+  return [...account, ...local.filter((item) => !serverIds.has(item.id))];
+}
+function saveAccountCartIfLoggedIn(items: CartItem[]) {
+  const token = sessionStorage.getItem(ACCOUNT_TOKEN_KEY);
+  if (!token) return;
+  void saveAccountCart(token, items).catch(() => {
+    // Giữ giỏ cục bộ; lần thay đổi hoặc tải lại kế tiếp sẽ thử đồng bộ lại.
+  });
 }
 export function useCart() {
   const [items,setItems] = useState<CartItem[]>([]);
   useEffect(() => {
     const sync = () => { try { setItems(readCart()); } catch { setItems([]); } };
     sync();
+    async function syncAccountCart() {
+      const token = sessionStorage.getItem(ACCOUNT_TOKEN_KEY);
+      if (!token) return;
+      try {
+        const serverItems = await loadAccountCart(token);
+        const next = mergeWithAccountCart(readCart(), serverItems);
+        localStorage.setItem(KEY, JSON.stringify(next));
+        setItems(next);
+        window.dispatchEvent(new Event("dan-khue-cart-change"));
+        await saveAccountCart(token, next);
+      } catch {
+        // Giữ giỏ cục bộ nếu máy chủ giỏ hàng chưa sẵn sàng.
+      }
+    }
+    void syncAccountCart();
     window.addEventListener("dan-khue-cart-change", sync);
     window.addEventListener("storage", sync);
-    return () => { window.removeEventListener("dan-khue-cart-change", sync); window.removeEventListener("storage", sync); };
+    window.addEventListener(ACCOUNT_TOKEN_CHANGE, syncAccountCart);
+    return () => {
+      window.removeEventListener("dan-khue-cart-change", sync);
+      window.removeEventListener("storage", sync);
+      window.removeEventListener(ACCOUNT_TOKEN_CHANGE, syncAccountCart);
+    };
   }, []);
   function persist(next:CartItem[]) {
     try {
       localStorage.setItem(KEY, JSON.stringify(next));
       setItems(next);
       window.dispatchEvent(new Event("dan-khue-cart-change"));
+      saveAccountCartIfLoggedIn(next);
     } catch {
       throw new Error("Trình duyệt đang chặn lưu giỏ hàng. Hãy cho phép lưu trữ rồi thử lại.");
     }
@@ -83,12 +124,14 @@ export default function GioHang() {
   const [district,setDistrict]=useState("");
   const [ward,setWard]=useState("");
   const [note,setNote]=useState("");
-  const [paymentMethod,setPaymentMethod]=useState<"cod"|"transfer">("cod");
   const [coupon,setCoupon]=useState("");
   const [submitError,setSubmitError]=useState("");
   const [submitting,setSubmitting]=useState(false);
   const [exportingPdf,setExportingPdf]=useState(false);
   const orderPending = useRef(false);
+  const successDialogRef=useRef<HTMLDialogElement>(null);
+  const [successDetails,setSuccessDetails]=useState("");
+  const [receipt,setReceipt]=useState<{code:string; quote:boolean; signedIn:boolean} | null>(null);
   useEffect(() => {
     const token = sessionStorage.getItem("dan-khue-account-token");
     if (!token) return;
@@ -129,18 +172,19 @@ export default function GioHang() {
     if (orderPending.current || selectedItems.length === 0) return;
     setSubmitError("");
     if (contactName.trim().length < 2 || phone.trim().length < 8) {
+      document.getElementById(contactName.trim().length < 2 ? "checkout-name" : "checkout-phone")?.focus();
       setSubmitError("Vui lòng nhập họ tên và số điện thoại hợp lệ trước khi gửi yêu cầu báo giá.");
       return;
     }
     const addressFull = [address.trim(), ward.trim(), district.trim(), province.trim()].filter(Boolean).join(", ");
     const productLines = selectedItems.map((item, index) => {
       const details = [item.variantName, item.sku && `SKU ${item.sku}`].filter(Boolean).join(" · ");
-      return `${index + 1}. ${item.name}${details ? ` (${details})` : ""} — ${item.quantity} ${item.unit || "đơn vị"}`;
+      return `SẢN PHẨM ${index + 1}\n${item.name}${details ? `\n${details}` : ""}\nSố lượng: ${item.quantity} ${item.unit || "đơn vị"}`;
     });
     const message = [
       "YÊU CẦU BÁO GIÁ TỪ GIỎ HÀNG",
       companyName.trim() && `Doanh nghiệp: ${companyName.trim()}`,
-      `Danh sách sản phẩm:\n${productLines.join("\n")}`,
+      `Danh sách sản phẩm:\n\n${productLines.join("\n\n")}`,
       note.trim() && `Ghi chú: ${note.trim()}`,
     ].filter(Boolean).join("\n\n");
     if (message.length > 3000) {
@@ -151,15 +195,40 @@ export default function GioHang() {
     orderPending.current = true;
     setSubmitting(true);
     try {
+      const accountToken = sessionStorage.getItem(ACCOUNT_TOKEN_KEY) || undefined;
       const result = await submitConsultation({
         name: contactName,
         phone,
         email,
         address: addressFull,
         message,
+        items: selectedItems.map((item) => ({
+          name: item.name,
+          sku: item.sku,
+          unit: item.unit,
+          quantity: item.quantity,
+          variantName: item.variantName,
+          unitPrice: item.unitPrice,
+        })),
+        accountToken,
       });
       if ("error" in result) throw new Error(result.error);
-      setNotice(result.message);
+      try {
+        removeOrdered(selectedItems);
+      } catch {
+        // Yêu cầu đã được lưu; giỏ hàng cục bộ sẽ được đồng bộ ở lần thay đổi kế tiếp.
+      }
+      setSelectedIds(new Set());
+      const delivery = [
+        "emailSent" in result && result.emailSent ? "đã gửi email thông báo" : null,
+        "zaloSent" in result && result.zaloSent ? "đã gửi thông báo Zalo" : null,
+      ].filter(Boolean).join(" và ");
+      setSuccessDetails(delivery ? `Hệ thống ${delivery} cho bộ phận phụ trách.` : "Yêu cầu đã được lưu để bộ phận phụ trách liên hệ lại.");
+      setReceipt({code:result.requestCode,quote:true,signedIn:!!accountToken});
+      setNotice(`${result.requestCode} · ${result.message}`);
+      queueMicrotask(() => {
+        if (successDialogRef.current && !successDialogRef.current.open) successDialogRef.current.showModal();
+      });
     } catch (error) {
       setSubmitError(error instanceof Error ? error.message : "Chưa gửi được yêu cầu báo giá. Vui lòng thử lại.");
     } finally {
@@ -212,7 +281,11 @@ export default function GioHang() {
 
   async function placeOrder(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (orderPending.current || selectedItems.length === 0 || needsQuote) return;
+    if (orderPending.current || selectedItems.length === 0) return;
+    if (needsQuote) {
+      await requestQuote();
+      return;
+    }
     setSubmitError("");
     if (!companyName.trim() || !contactName.trim() || !phone.trim() || !address.trim() || !province.trim()) {
       setSubmitError("Vui lòng nhập đầy đủ các trường bắt buộc.");
@@ -226,17 +299,18 @@ export default function GioHang() {
     setSubmitting(true);
     try {
       const addressFull=[address.trim(),ward.trim(),district.trim(),province.trim()].filter(Boolean).join(", ");
+      const accountToken = sessionStorage.getItem(ACCOUNT_TOKEN_KEY) || undefined;
       const response=await fetch("/api/dat-hang",{
         method:"POST",
         headers:{ "Content-Type":"application/json" },
         body:JSON.stringify({
+          accountToken,
           companyName,
           contactName,
           phone,
           email,
           address:addressFull,
           note,
-          paymentMethod,
           items:selectedItems.map((item)=>({
             id:item.id,
             name:item.name,
@@ -248,7 +322,8 @@ export default function GioHang() {
         }),
       });
       const result=await response.json() as {ok?:boolean;orderCode?:string;error?:string;zaloSent?:boolean;zaloConfigured?:boolean};
-      if (!response.ok || !result.ok) throw new Error(result.error || "Không thể tạo đơn hàng.");
+      if (!response.ok || !result.ok || !result.orderCode) throw new Error(result.error || "Không thể tạo đơn hàng.");
+      setReceipt({code:result.orderCode,quote:false,signedIn:!!accountToken});
       setSelectedIds(new Set());
       let cartNotice = "";
       try {
@@ -262,6 +337,10 @@ export default function GioHang() {
           ? " Đơn đã được lưu nhưng thông báo Zalo chưa gửi được; bộ phận phụ trách cần kiểm tra."
           : " Đơn đã được lưu; thông báo Zalo chưa được cấu hình.";
       setNotice(`Đã ghi nhận yêu cầu ${result.orderCode}. Đan Khuê sẽ gọi xác nhận giá, hàng và giao nhận.${thongBaoZalo}${cartNotice}`);
+      setSuccessDetails(thongBaoZalo.trim());
+      queueMicrotask(() => {
+        if (successDialogRef.current && !successDialogRef.current.open) successDialogRef.current.showModal();
+      });
       setCompanyName("");
       setContactName("");
       setPhone("");
@@ -281,119 +360,177 @@ export default function GioHang() {
 
   return (
     <main id="noi-dung" tabIndex={-1} className="cart-page">
-      <div className="cart-shell container">
+      <div className="cart-shell dk-container">
         <div className="cart-heading">
-          <div>
-            <h1>Đơn hàng dự kiến <span>({items.length})</span></h1>
-          </div>
-          {items.length > 0 && <p className="cart-vat-note"><span aria-hidden="true">ⓘ</span> Báo giá đã thực hiện theo mức thuế VAT hiện hành</p>}
+          <h1>Giỏ hàng <span>{items.length} sản phẩm</span></h1>
+          {!!items.length && <Link className="checkout-back" href="/tim-kiem"><CartIcon name="back"/>Tiếp tục xem danh mục</Link>}
         </div>
 
-        {items.length===0 ? (
+        {!items.length ? (
           <section className="cart-empty" aria-labelledby="cart-empty-heading">
-            <div className="cart-empty-icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48" fill="none">
-                <path d="M7 10h5l4.5 20h17.8l4.2-14H13"/>
-                <circle cx="20" cy="38" r="2"/>
-                <circle cx="33" cy="38" r="2"/>
-              </svg>
-            </div>
+            <CartIcon name="cart"/>
             <h2 id="cart-empty-heading">Giỏ hàng đang trống</h2>
-            <p>Thêm sản phẩm hoặc quy cách bạn quan tâm để gom thành một danh sách trao đổi.</p>
-            <Link className="cart-primary-action" href="/tim-kiem">Tìm sản phẩm <span aria-hidden="true">→</span></Link>
+            <p>Thêm sản phẩm để đặt hàng hoặc yêu cầu báo giá.</p>
+            <Link className="cart-primary-action" href="/tim-kiem">Tìm sản phẩm <CartIcon name="arrow"/></Link>
             {notice && <p className="checkout-notice" role="status">{notice}</p>}
           </section>
         ) : (
           <div className="checkout-layout">
-            <div className="checkout-main">
-              <section className="checkout-promo" aria-label="Ưu đãi đơn hàng">
-                <span className="checkout-promo-icon" aria-hidden="true">%</span>
-                <p>Bổ sung thêm giá trị đơn hàng để nhận ưu đãi giao hàng tân kho.</p>
-                <strong>{money.format(subtotal)}đ</strong>
-              </section>
-
-              <form id="checkout-form" className="checkout-form" onSubmit={placeOrder}>
-                <section className="checkout-lines" aria-label="Sản phẩm trong giỏ hàng">
-                  <div className="checkout-selection">
-                    <label>
-                      <input type="checkbox" checked={allSelected} disabled={submitting}
-                        ref={(input) => { if (input) input.indeterminate = !allSelected && selectedItems.length > 0; }}
-                        onChange={(event) => selectAll(event.target.checked)} />
-                      Chọn tất cả
-                    </label>
-                    <span role="status">Đã chọn {selectedItems.length}/{items.length} sản phẩm</span>
-                  </div>
-                  <div className="checkout-lines-header"><span>Sản phẩm</span><span>Đơn giá</span><span>Số lượng</span><span>Thành tiền</span></div>
-                  {items.map(item=>(
+            <form id="checkout-form" className="checkout-form" onSubmit={placeOrder}>
+              <section className="checkout-lines" aria-label="Sản phẩm trong giỏ hàng">
+                <div className="checkout-selection">
+                  <label className="u433-row">
+                    <CartCheck checked={allSelected} disabled={submitting}
+                      mixed={!allSelected && selectedItems.length > 0}
+                      onChange={event => selectAll(event.target.checked)} />
+                    Chọn tất cả
+                  </label>
+                  <span role="status">Đã chọn <b>{selectedItems.length}/{items.length}</b> sản phẩm</span>
+                </div>
+                <div className="checkout-lines-header" aria-hidden="true">
+                  <span>Sản phẩm</span><span>Đơn giá</span><span>Số lượng</span><span>Thành tiền</span>
+                </div>
+                {items.map(item => {
+                  const priced = hasConfirmedPrice(item);
+                  return (
                     <article className="checkout-line" key={item.id}>
                       <div className="checkout-product">
-                        <label className="checkout-line-selection">
-                          <input type="checkbox" checked={selectedIds.has(item.id)} disabled={submitting}
+                        <label className="u433-row">
+                          <CartCheck checked={selectedIds.has(item.id)} disabled={submitting}
                             aria-label={`Chọn ${item.name}${item.variantName ? ` · ${item.variantName}` : ""}`}
-                            onChange={(event) => selectItem(item.id, event.target.checked)} />
+                            onChange={event => selectItem(item.id, event.target.checked)} />
                         </label>
-                        <Link className="checkout-product-image" href={item.href}><img src={item.image} alt="" width="72" height="72"/></Link>
-                        <div><h2><Link href={item.href}>{item.name}</Link></h2>{item.variantName && <p>{item.variantName}</p>}<p>{item.sku ? `SKU: ${item.sku}` : item.unit ? `Đơn vị: ${item.unit}` : ""}</p></div>
+                        <Link className="checkout-product-image" href={item.href} tabIndex={-1} aria-hidden="true">
+                          <Image src={item.image} alt="" width={96} height={96} unoptimized/>
+                        </Link>
+                        <div>
+                          <h2><Link href={item.href}>{item.name}</Link></h2>
+                          {item.variantName && <p>{item.variantName}</p>}
+                          {(item.sku || item.unit) && <small>{item.sku ? `SKU: ${item.sku}` : `Đơn vị: ${item.unit}`}</small>}
+                        </div>
                       </div>
-                      <strong className="checkout-unit-price">{hasConfirmedPrice(item) ? `${money.format(item.unitPrice ?? 0)}đ` : "Liên hệ báo giá"}</strong>
-                      <div className="checkout-quantity">
-                        <button type="button" aria-label={`Giảm số lượng ${item.name}`} disabled={submitting || item.quantity<=1} onClick={()=>changeQuantity(item,item.quantity-1)}>−</button>
-                        <input aria-label={`Số lượng ${item.name}`} type="number" inputMode="numeric" min="1" max="999999" value={item.quantity} disabled={submitting} onChange={(event)=>{const next=Number(event.target.value);if(event.target.value!==""&&Number.isSafeInteger(next))changeQuantity(item,next);}}/>
-                        <button type="button" aria-label={`Tăng số lượng ${item.name}`} disabled={submitting || item.quantity>=999999} onClick={()=>changeQuantity(item,item.quantity+1)}>+</button>
-                      </div>
-                      <div className="checkout-line-end"><strong>{hasConfirmedPrice(item) ? `${money.format((item.unitPrice ?? 0)*item.quantity)}đ` : "Liên hệ báo giá"}</strong><button type="button" aria-label={`Xóa ${item.name}`} disabled={submitting} onClick={()=>removeItem(item)}>×</button></div>
+                      <span className="checkout-unit-price">
+                        {priced ? `${money.format(item.unitPrice ?? 0)}đ` : "Liên hệ báo giá"}
+                      </span>
+                      <QuantityStepper item={item} disabled={submitting} onChange={changeQuantity}/>
+                      <strong className="checkout-amount" key={priced ? item.quantity : "quote"}>
+                        {priced ? `${money.format((item.unitPrice ?? 0) * item.quantity)}đ` : <span aria-label="Chưa có giá">—</span>}
+                      </strong>
+                      <button className="checkout-remove" type="button" aria-label={`Xóa ${item.name}`} disabled={submitting} onClick={() => removeItem(item)}>
+                        <CartIcon name="remove"/>
+                      </button>
                     </article>
-                  ))}
-                </section>
+                  );
+                })}
+                <div className="checkout-promo">
+                  <CartIcon name="truck"/>
+                  <p>Thêm sản phẩm để nhận ưu đãi giao hàng tận kho.</p>
+                </div>
+              </section>
 
-                <label className="checkout-note"><span><span aria-hidden="true">▣</span> Ghi chú đơn hàng</span><textarea value={note} onChange={(event)=>setNote(event.target.value)} maxLength={1000} placeholder="Nhập yêu cầu đóng gói, thông tin xuất hóa đơn GTGT, ghi nhận hàng thay thế..." /></label>
-                <Link className="checkout-back" href="/tim-kiem"><span aria-hidden="true">←</span> Tiếp tục xem danh mục</Link>
+              <section className="checkout-info" aria-labelledby="checkout-info-heading">
+                <h2 id="checkout-info-heading"><CartIcon name="location"/>Thông tin giao hàng</h2>
+                <div className="checkout-fields">
+                  <label><span>Họ và tên <b>*</b></span><input id="checkout-name" autoComplete="name" value={contactName} onChange={(event)=>setContactName(event.target.value)} required placeholder="Người nhận hàng"/></label>
+                  <label><span>Số điện thoại <b>*</b></span><div className="checkout-phone"><em>VN</em><input id="checkout-phone" type="tel" autoComplete="tel" value={phone} onChange={(event)=>setPhone(event.target.value)} required inputMode="tel" placeholder="Nhập số điện thoại"/></div></label>
+                  <label><span>Tên công ty{!needsQuote && <b> *</b>}</span><input autoComplete="organization" value={companyName} onChange={(event)=>setCompanyName(event.target.value)} required={!needsQuote} placeholder="Nhập tên công ty"/></label>
+                  <label><span>Email</span><input autoComplete="email" value={email} onChange={(event)=>setEmail(event.target.value)} inputMode="email" type="email" placeholder="Nhập email (không bắt buộc)"/></label>
+                  <label><span>Tỉnh / thành phố{!needsQuote && <b> *</b>}</span><input value={province} onChange={(event)=>setProvince(event.target.value)} required={!needsQuote} placeholder="Tỉnh / thành phố"/></label>
+                  <label><span>Quận / huyện</span><input value={district} onChange={(event)=>setDistrict(event.target.value)} placeholder="Quận / huyện"/></label>
+                  <label><span>Phường / xã</span><input value={ward} onChange={(event)=>setWard(event.target.value)} placeholder="Phường / xã"/></label>
+                  <label><span>Địa chỉ nhận hàng{!needsQuote && <b> *</b>}</span><input autoComplete="street-address" value={address} onChange={(event)=>setAddress(event.target.value)} required={!needsQuote} placeholder="Số nhà, tên đường"/></label>
+                </div>
+                <label className="checkout-note">
+                  <span>Ghi chú đơn hàng</span>
+                  <textarea value={note} onChange={event => setNote(event.target.value)} maxLength={1000}
+                    placeholder="Yêu cầu đóng gói, thông tin xuất hóa đơn GTGT hoặc hàng thay thế…"/>
+                </label>
+              </section>
 
-                <section className="checkout-info" aria-labelledby="checkout-info-heading">
-                  <h2 id="checkout-info-heading">Thông tin giao hàng</h2>
-                  <div className="checkout-fields">
-                    <label><span>Họ và tên <b>*</b></span><input value={contactName} onChange={(event)=>setContactName(event.target.value)} required placeholder="Người nhận hàng"/></label>
-                    <label><span>Số điện thoại <b>*</b></span><div className="checkout-phone"><em>VN</em><input value={phone} onChange={(event)=>setPhone(event.target.value)} required inputMode="tel" placeholder="Nhập số điện thoại"/></div></label>
-                    <label><span>Tên công ty <b>*</b></span><input value={companyName} onChange={(event)=>setCompanyName(event.target.value)} required placeholder="Nhập tên công ty"/></label>
-                    <label><span>Email</span><input value={email} onChange={(event)=>setEmail(event.target.value)} inputMode="email" type="email" placeholder="Nhập email (không bắt buộc)"/></label>
-                    <label><span>Tỉnh / thành phố <b>*</b></span><input value={province} onChange={(event)=>setProvince(event.target.value)} required placeholder="Tỉnh / thành phố"/></label>
-                    <label><span>Quận / huyện</span><input value={district} onChange={(event)=>setDistrict(event.target.value)} placeholder="Quận / huyện"/></label>
-                    <label><span>Phường / xã</span><input value={ward} onChange={(event)=>setWard(event.target.value)} placeholder="Phường / xã"/></label>
-                    <label><span>Địa chỉ nhận hàng <b>*</b></span><input value={address} onChange={(event)=>setAddress(event.target.value)} required placeholder="Số nhà, tên đường"/></label>
-                  </div>
-                </section>
-
-                <section className="checkout-method" aria-labelledby="checkout-method-heading">
-                  <h2 id="checkout-method-heading">Phương thức thanh toán</h2>
-                  <label className={paymentMethod==="cod"? "is-selected":""}><input type="radio" name="payment" checked={paymentMethod==="cod"} onChange={()=>setPaymentMethod("cod")}/><span className="checkout-radio" aria-hidden="true"/><span><strong>Thanh toán khi nhận hàng (COD)</strong></span></label>
-                  <label className={paymentMethod==="transfer"? "is-selected":""}><input type="radio" name="payment" checked={paymentMethod==="transfer"} onChange={()=>setPaymentMethod("transfer")}/><span className="checkout-radio" aria-hidden="true"/><span><strong>Chuyển khoản qua ngân hàng</strong></span></label>
-                </section>
-
-                {submitError && <p className="checkout-error" role="alert">{submitError}</p>}
-              </form>
-            </div>
+            </form>
 
             <aside className="checkout-summary" aria-labelledby="checkout-summary-heading">
-              <h2 id="checkout-summary-heading">Tóm tắt đơn hàng</h2>
-              <div className="checkout-mini-cart">
-                {selectedItems.map(item=>(
-                  <article key={item.id}><Link href={item.href}><img src={item.image} alt="" width="56" height="56"/></Link><div><h3><Link href={item.href}>{item.name}</Link></h3>{item.variantName && <p>{item.variantName}</p>}<strong>{hasConfirmedPrice(item) ? `${money.format(item.unitPrice ?? 0)}đ` : "Liên hệ báo giá"}</strong></div><div className="checkout-mini-quantity">{item.quantity}</div></article>
-                ))}
+              <h2 id="checkout-summary-heading"><CartIcon name="receipt"/>Tóm tắt đơn hàng</h2>
+              <div className="checkout-coupon">
+                <label htmlFor="coupon">Mã khuyến mãi</label>
+                <div>
+                  <input id="coupon" value={coupon} onChange={event => setCoupon(event.target.value)} placeholder="Nhập mã khuyến mãi"/>
+                  <button type="button" onClick={()=>setNotice(coupon.trim()?`Đang chờ kiểm tra mã ${coupon.trim()}.`:"Nhập mã khuyến mãi trước.")}>Áp dụng</button>
+                </div>
               </div>
-              <section className="checkout-coupon" aria-labelledby="checkout-coupon-heading"><h3 id="checkout-coupon-heading">Mã khuyến mãi</h3><div><input value={coupon} onChange={(event)=>setCoupon(event.target.value)} placeholder="Nhập mã khuyến mãi"/><button type="button" onClick={()=>setNotice(coupon.trim()?`Đang chờ kiểm tra mã ${coupon.trim()}.`:"Nhập mã khuyến mãi trước.")}>Áp dụng</button></div></section>
-              <dl className="checkout-totals"><div><dt>{needsQuote ? "Tạm tính hàng đã có giá" : `Tạm tính (${totalQuantity})`}</dt><dd>{money.format(subtotal)}đ</dd></div><div><dt>Phí vận chuyển</dt><dd>Tính theo địa chỉ kho nhận</dd></div><div className="checkout-total"><dt>Tổng thanh toán</dt><dd><strong>{needsQuote ? "Chờ báo giá" : `${money.format(total)}đ`}</strong><small>(Hỗ trợ xuất hóa đơn GTGT theo thông tin doanh nghiệp)</small></dd></div></dl>
-              <label className="checkout-invoice"><input type="checkbox"/> Yêu cầu xuất hóa đơn GTGT (VAT) cho doanh nghiệp</label>
-              <button className="checkout-submit" type="submit" form="checkout-form" disabled={submitting || !selectedItems.length || needsQuote}>{submitting?"Đang tạo đơn...":"Đặt hàng"} <span aria-hidden="true">→</span></button>
-              <button className="checkout-quote" type="button" disabled={submitting || !selectedItems.length} onClick={() => void requestQuote()}>{submitting ? "Đang gửi yêu cầu…" : "Yêu cầu báo giá"}</button>
-              <button className="checkout-quote" type="button" disabled={!selectedItems.length || exportingPdf} onClick={() => void exportQuotePdf()}>{exportingPdf ? "Đang tạo PDF…" : "Tải PDF danh sách"}</button>
-              {!selectedItems.length && <p className="checkout-selection-help">Tích chọn sản phẩm để đặt hàng hoặc yêu cầu báo giá.</p>}
-              {needsQuote && <p className="checkout-selection-help">Có sản phẩm cần báo giá. Bỏ chọn các sản phẩm này để đặt hàng, hoặc gửi yêu cầu báo giá cho cả danh sách đã chọn.</p>}
-              <p className="checkout-notice" role="status" aria-live="polite">{notice}</p>
-              <div className="checkout-trust"><p><span aria-hidden="true">✓</span> Kiểm soát chất lượng: Đảm bảo quy cách và hàng hóa phù hợp với đơn vị cung ứng.</p><p><span aria-hidden="true">✓</span> Đồng kiểm tại kho: Kiểm tra quy cách và số lượng hàng theo từng bản bàn giao.</p></div>
+              <dl className="checkout-totals">
+                <div>
+                  <dt>{needsQuote && subtotal > 0 ? "Tạm tính hàng đã có giá" : `Tạm tính (${totalQuantity})`}</dt>
+                  <dd>{needsQuote && subtotal === 0 ? "Chờ báo giá" : `${money.format(subtotal)}đ`}</dd>
+                </div>
+                <div><dt>Phí vận chuyển</dt><dd>Tính theo địa chỉ kho nhận</dd></div>
+                <div className="checkout-total">
+                  <dt>Tổng thanh toán</dt>
+                  <dd aria-live="polite"><strong key={needsQuote ? "quote" : total}>{needsQuote ? "Chờ báo giá" : `${money.format(total)}đ`}</strong></dd>
+                </div>
+              </dl>
+              <p className="cart-vat-note">Báo giá áp dụng mức thuế VAT hiện hành.</p>
+              <label className="checkout-invoice u433-row"><CartCheck/> Xuất hóa đơn GTGT (VAT) cho doanh nghiệp</label>
+              <div className="checkout-actions">
+                <button className="checkout-submit" type="submit" form="checkout-form" disabled={submitting || !selectedItems.length}>
+                  {submitting ? "Đang xử lý…" : "Đặt hàng"} <CartIcon name="arrow"/>
+                </button>
+                <button className={needsQuote ? "checkout-quote primary" : "checkout-quote"} type="button" disabled={submitting || !selectedItems.length} onClick={() => void requestQuote()}>
+                  <CartIcon name="quote"/>{submitting ? "Đang xử lý…" : "Yêu cầu báo giá"}
+                </button>
+                <button className="checkout-pdf" type="button" disabled={!selectedItems.length || exportingPdf} onClick={() => void exportQuotePdf()}>
+                  <CartIcon name="download"/>{exportingPdf ? "Đang tạo PDF…" : "Tải PDF danh sách"}
+                </button>
+              </div>
+              {!selectedItems.length && <p className="checkout-selection-help">Chọn sản phẩm để đặt hàng hoặc yêu cầu báo giá.</p>}
+              {needsQuote && <p className="checkout-selection-help">Gửi yêu cầu báo giá cho cả danh sách hoặc bỏ chọn sản phẩm chưa có giá để đặt hàng.</p>}
+              {submitError && <p className="checkout-error" role="alert">{submitError}</p>}
+              <p className="checkout-notice" role="status">{notice}</p>
+              <div className="checkout-trust">
+                <p><CartIcon name="shield"/>Kiểm soát chất lượng và quy cách hàng hóa theo đơn vị cung ứng.</p>
+                <p><CartIcon name="box"/>Đồng kiểm quy cách và số lượng tại kho theo biên bản bàn giao.</p>
+              </div>
             </aside>
           </div>
         )}
       </div>
+      <dialog
+        ref={successDialogRef}
+        className="checkout-success-dialog"
+        aria-labelledby="checkout-success-title"
+        onClick={(event) => {
+          if (event.target === successDialogRef.current) successDialogRef.current?.close();
+        }}
+      >
+        <div className="checkout-success-dialog-inner">
+          <span className="checkout-success-icon" aria-hidden="true"><CartCheck checked /></span>
+          <h2 id="checkout-success-title">{receipt?.quote ? "Đã gửi yêu cầu báo giá" : "Đã đặt hàng"} {receipt?.code}</h2>
+          <p>Đan Khuê đã tiếp nhận yêu cầu của bạn. Chúng tôi sẽ liên hệ xác nhận giá, hàng và thời gian giao nhận.</p>
+          {successDetails && <p className="checkout-success-detail">{successDetails}</p>}
+          {receipt?.signedIn && <Link className="text-link" href="/lich-su-don-hang" onClick={() => successDialogRef.current?.close()}>Xem lịch sử đơn hàng</Link>}
+          <button type="button" onClick={() => successDialogRef.current?.close()}>Đóng</button>
+        </div>
+      </dialog>
     </main>
   );
+}
+
+const paths = {
+  back: "M20 12H4m7-7-7 7 7 7",
+  arrow: "M4 12h16m-7-7 7 7-7 7",
+  cart: "M2 3h3l3 13h11l3-10H6M10 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0m10 0a1 1 0 1 1-2 0 1 1 0 1 1 2 0",
+  box: "m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5",
+  truck: "M3 17H1V5h13v12H8m6-9h5l4 5v4h-2m-5 0h-2M8 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0m13 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0",
+  location: "M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
+  remove: "M3 6h18M9 6V3h6v3M5 6l1 14q0 1 2 1h8q2 0 2-1l1-14M10 10v7m4-7v7",
+  receipt: "M4 22V2l4 2 4-2 4 2 4-2v20l-4-2-4 2-4-2zM8 9h8m-8 5h5",
+  quote: "M4 4h16q2 0 2 2v10q0 2-2 2H9l-6 4v-4q-1 0-1-2V6q0-2 2-2ZM7 9h10M7 13h6",
+  download: "M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4",
+  shield: "M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6",
+};
+
+function CartIcon({name}: {name: keyof typeof paths}) {
+  return <svg aria-hidden="true" className="cart-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <path d={paths[name]}/>
+  </svg>;
 }

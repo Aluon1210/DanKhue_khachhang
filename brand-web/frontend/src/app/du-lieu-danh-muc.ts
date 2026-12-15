@@ -2,6 +2,7 @@
 export type NhomHang = {
   id: string;
   name: string;
+  productSlug: string;
   filter: string;
   image: string;
   description: string;
@@ -37,12 +38,12 @@ export const linhVuc: LinhVuc[] = [
       { title: "Số lượng theo vị trí", text: "Tách số lượng, đơn vị cho mỗi loại; ghi yêu cầu in/thêu khi cần đồng phục." },
     ],
     groups: [
-      { id: "dau-mat", name: "Bảo vệ đầu và mặt", filter: "Đầu, mặt & hô hấp", image: "/nhom-mu-bao-ho.png", description: "Mũ, kính và phụ kiện bảo vệ mặt. Ghi loại trang bị và yêu cầu cần đối chiếu.", examples: "Mũ bảo hộ · Kính bảo hộ · Kính gắn nón", page: 8 },
-      { id: "trang-phuc", name: "Áo phản quang", filter: "Trang phục & chân", image: "/nhom-ao-phan-quang.png", description: "Tập hợp kích cỡ, kiểu áo và số lượng cần trang bị cho từng vị trí.", examples: "Áo phản quang lưới · Áo phản quang vải dù", page: 4 },
-      { id: "giay-ung", name: "Giày và ủng bảo hộ", filter: "Trang phục & chân", image: "/nhom-giay-bao-ho.png", description: "Chuẩn bị cỡ giày, số lượng từng cỡ và yêu cầu bảo vệ theo công việc.", examples: "Giày bảo hộ · Ủng bảo hộ", page: 8 },
-      { id: "gang-tay", name: "Găng tay bảo hộ", filter: "Tay & làm việc trên cao", image: "/nhom-gang-tay.png", description: "Ghi công việc, kích cỡ và yêu cầu kỹ thuật để đối chiếu đúng loại găng.", examples: "Găng tay chịu nhiệt · Găng tay chống hóa chất", page: 11 },
-      { id: "ho-hap", name: "Hô hấp và thính giác", filter: "Đầu, mặt & hô hấp", image: "/nhom-ho-hap.png", description: "Trao đổi model, phụ kiện và tài liệu phù hợp với yêu cầu bảo vệ đã xác định.", examples: "Mặt nạ · Khẩu trang · Chụp tai · Nút tai", page: 9 },
-      { id: "tren-cao", name: "Trang bị an toàn trên cao", filter: "Tay & làm việc trên cao", image: "/nhom-day-an-toan.png", description: "Gửi cấu hình và yêu cầu từ người phụ trách an toàn để trao đổi sản phẩm.", examples: "Dây đai an toàn · Dây an toàn", page: 10 },
+      { id: "dau-mat", name: "Bảo vệ đầu và mặt", productSlug: "bao-ve-dau-va-mat", filter: "Đầu, mặt & hô hấp", image: "/nhom-mu-bao-ho.png", description: "Mũ, kính và phụ kiện bảo vệ mặt. Ghi loại trang bị và yêu cầu cần đối chiếu.", examples: "Mũ bảo hộ · Kính bảo hộ · Kính gắn nón", page: 8 },
+      { id: "trang-phuc", name: "Áo phản quang", productSlug: "ao-phan-quang", filter: "Trang phục & chân", image: "/nhom-ao-phan-quang.png", description: "Tập hợp kích cỡ, kiểu áo và số lượng cần trang bị cho từng vị trí.", examples: "Áo phản quang lưới · Áo phản quang vải dù", page: 4 },
+      { id: "giay-ung", name: "Giày và ủng bảo hộ", productSlug: "giay-va-ung-bao-ho", filter: "Trang phục & chân", image: "/nhom-giay-bao-ho.png", description: "Chuẩn bị cỡ giày, số lượng từng cỡ và yêu cầu bảo vệ theo công việc.", examples: "Giày bảo hộ · Ủng bảo hộ", page: 8 },
+      { id: "gang-tay", name: "Găng tay bảo hộ", productSlug: "gang-tay-bao-ho", filter: "Tay & làm việc trên cao", image: "/nhom-gang-tay.png", description: "Ghi công việc, kích cỡ và yêu cầu kỹ thuật để đối chiếu đúng loại găng.", examples: "Găng tay chịu nhiệt · Găng tay chống hóa chất", page: 11 },
+      { id: "ho-hap", name: "Hô hấp và thính giác", productSlug: "ho-hap-va-thinh-giac", filter: "Đầu, mặt & hô hấp", image: "/nhom-ho-hap.png", description: "Trao đổi model, phụ kiện và tài liệu phù hợp với yêu cầu bảo vệ đã xác định.", examples: "Mặt nạ · Khẩu trang · Chụp tai · Nút tai", page: 9 },
+      { id: "tren-cao", name: "Trang bị an toàn trên cao", productSlug: "trang-bi-an-toan-tren-cao", filter: "Tay & làm việc trên cao", image: "/nhom-day-an-toan.png", description: "Gửi cấu hình và yêu cầu từ người phụ trách an toàn để trao đổi sản phẩm.", examples: "Dây đai an toàn · Dây an toàn", page: 10 },
     ],
   },
   {
@@ -56,9 +57,9 @@ export const linhVuc: LinhVuc[] = [
       { title: "Điều kiện mua sắm", text: "Nêu số lượng, đơn vị, nơi nhận và thời điểm dự kiến cần hàng." },
     ],
     groups: [
-      { id: "pccc", name: "PCCC và cứu nạn", filter: "PCCC & cứu nạn", image: "/nhom-pccc.png", description: "Trao đổi theo loại thiết bị và thông số đã được xác định cho công việc.", examples: "Bình chữa cháy · Áo phao cứu hộ", page: 4 },
-      { id: "ban-ghe", name: "Bàn ghế văn phòng", filter: "Nội thất văn phòng", image: "/nhom-ban-ghe.png", photo: true, description: "Chuẩn bị số chỗ ngồi, kích thước khu vực và quy cách bàn ghế cần mua.", examples: "Bàn làm việc · Ghế văn phòng", page: 14 },
-      { id: "tu-ke", name: "Tủ kệ và lưu trữ", filter: "Nội thất văn phòng", image: "/nhom-tu-ke.png", photo: true, description: "Ghi kích thước, nhu cầu chứa hồ sơ và vị trí bố trí để cùng đối chiếu.", examples: "Tủ hồ sơ · Kệ lưu trữ", page: 14 },
+      { id: "pccc", name: "PCCC và cứu nạn", productSlug: "pccc-va-cuu-nan", filter: "PCCC & cứu nạn", image: "/nhom-pccc.png", description: "Trao đổi theo loại thiết bị và thông số đã được xác định cho công việc.", examples: "Bình chữa cháy · Áo phao cứu hộ", page: 4 },
+      { id: "ban-ghe", name: "Bàn ghế văn phòng", productSlug: "ban-ghe-van-phong", filter: "Nội thất văn phòng", image: "/nhom-ban-ghe.png", photo: true, description: "Chuẩn bị số chỗ ngồi, kích thước khu vực và quy cách bàn ghế cần mua.", examples: "Bàn làm việc · Ghế văn phòng", page: 14 },
+      { id: "tu-ke", name: "Tủ kệ và lưu trữ", productSlug: "tu-ke-va-luu-tru", filter: "Nội thất văn phòng", image: "/nhom-tu-ke.png", photo: true, description: "Ghi kích thước, nhu cầu chứa hồ sơ và vị trí bố trí để cùng đối chiếu.", examples: "Tủ hồ sơ · Kệ lưu trữ", page: 14 },
     ],
   },
   {
@@ -72,10 +73,10 @@ export const linhVuc: LinhVuc[] = [
       { title: "Kỳ mua và nơi nhận", text: "Nêu thời điểm cần, số lượng mỗi quy cách và nơi nhận trong cùng yêu cầu." },
     ],
     groups: [
-      { id: "giay", name: "Giấy văn phòng", filter: "Giấy & viết", image: "/nhom-giay-van-phong.png", photo: true, description: "Tách từng dòng theo khổ, định lượng, số tờ mỗi gói và số gói cần mua.", examples: "Giấy in · Giấy photocopy", page: 15 },
-      { id: "but", name: "Bút và dụng cụ viết", filter: "Giấy & viết", image: "/nhom-but-viet.png", photo: true, description: "Ghi loại bút, màu mực, cỡ ngòi và đơn vị đóng gói cần tìm.", examples: "Bút viết · Bút đánh dấu", page: 15 },
-      { id: "bia", name: "Bìa và lưu trữ hồ sơ", filter: "Lưu trữ & dụng cụ", image: "/nhom-bia-ho-so.png", photo: true, description: "Chọn theo khổ hồ sơ, kiểu bìa, màu và số lượng cho mỗi bộ phận.", examples: "Bìa hồ sơ · Bìa còng · Túi hồ sơ", page: 15 },
-      { id: "dung-cu", name: "Dụng cụ văn phòng", filter: "Lưu trữ & dụng cụ", image: "/nhom-dung-cu-van-phong.png", photo: true, description: "Gửi tên hoặc ảnh dụng cụ, quy cách và số lượng cần bổ sung.", examples: "Máy tính cầm tay · Dụng cụ bấm kim", page: 15 },
+      { id: "giay", name: "Giấy văn phòng", productSlug: "giay-van-phong", filter: "Giấy & viết", image: "/nhom-giay-van-phong.png", photo: true, description: "Tách từng dòng theo khổ, định lượng, số tờ mỗi gói và số gói cần mua.", examples: "Giấy in · Giấy photocopy", page: 15 },
+      { id: "but", name: "Bút và dụng cụ viết", productSlug: "but-va-dung-cu-viet", filter: "Giấy & viết", image: "/nhom-but-viet.png", photo: true, description: "Ghi loại bút, màu mực, cỡ ngòi và đơn vị đóng gói cần tìm.", examples: "Bút viết · Bút đánh dấu", page: 15 },
+      { id: "bia", name: "Bìa và lưu trữ hồ sơ", productSlug: "bia-va-luu-tru-ho-so", filter: "Lưu trữ & dụng cụ", image: "/nhom-bia-ho-so.png", photo: true, description: "Chọn theo khổ hồ sơ, kiểu bìa, màu và số lượng cho mỗi bộ phận.", examples: "Bìa hồ sơ · Bìa còng · Túi hồ sơ", page: 15 },
+      { id: "dung-cu", name: "Dụng cụ văn phòng", productSlug: "dung-cu-van-phong", filter: "Lưu trữ & dụng cụ", image: "/nhom-dung-cu-van-phong.png", photo: true, description: "Gửi tên hoặc ảnh dụng cụ, quy cách và số lượng cần bổ sung.", examples: "Máy tính cầm tay · Dụng cụ bấm kim", page: 15 },
     ],
   },
 ];
@@ -92,10 +93,10 @@ linhVuc.push({
     { title: "Nội dung in hoặc thêu", text: "Chuẩn bị tệp logo, tên/số, vị trí và kích thước mong muốn; nêu thời điểm cần nhận." },
   ],
   groups: [
-    { id: "dong-phuc-lao-dong", name: "Đồng phục lao động", filter: "Đồng phục làm việc", image: "/khong-gian-bao-ho.jpg", photo: true, description: "Trao đổi kiểu đồng phục công nhân, kỹ sư và yêu cầu may, in/thêu cho đơn vị.", examples: "Đồng phục công nhân · Đồng phục kỹ sư", page: 4 },
-    { id: "ao-polo", name: "Áo polo đồng phục", filter: "Đồng phục làm việc", image: "/nhom-ao-polo.png", description: "Gửi màu áo, kiểu cổ, bảng cỡ và vị trí logo cần thể hiện.", examples: "Áo có cổ · Màu sắc · Bảng cỡ", page: 13 },
-    { id: "the-thao", name: "Trang phục thể thao", filter: "Thể thao & hội nhóm", image: "/nhom-trang-phuc-the-thao.png", description: "Tổng hợp số lượng theo cỡ, mẫu áo, tên và số cần in cho từng người.", examples: "Áo thể thao · Bộ thể thao · In tên, số", page: 13 },
-    { id: "hoi-nhom", name: "Trang phục hội nhóm", filter: "Thể thao & hội nhóm", image: "/nhom-trang-phuc-hoi-nhom.png", description: "Gửi mẫu tham khảo, màu, logo và số lượng dự kiến cho cả nhóm.", examples: "Áo nhóm · In/thêu theo yêu cầu", page: 13 },
+    { id: "dong-phuc-lao-dong", name: "Đồng phục lao động", productSlug: "dong-phuc-lao-dong", filter: "Đồng phục làm việc", image: "/khong-gian-bao-ho.jpg", photo: true, description: "Trao đổi kiểu đồng phục công nhân, kỹ sư và yêu cầu may, in/thêu cho đơn vị.", examples: "Đồng phục công nhân · Đồng phục kỹ sư", page: 4 },
+    { id: "ao-polo", name: "Áo polo đồng phục", productSlug: "ao-polo-dong-phuc", filter: "Đồng phục làm việc", image: "/nhom-ao-polo.png", description: "Gửi màu áo, kiểu cổ, bảng cỡ và vị trí logo cần thể hiện.", examples: "Áo có cổ · Màu sắc · Bảng cỡ", page: 13 },
+    { id: "the-thao", name: "Trang phục thể thao", productSlug: "trang-phuc-the-thao", filter: "Thể thao & hội nhóm", image: "/nhom-trang-phuc-the-thao.png", description: "Tổng hợp số lượng theo cỡ, mẫu áo, tên và số cần in cho từng người.", examples: "Áo thể thao · Bộ thể thao · In tên, số", page: 13 },
+    { id: "hoi-nhom", name: "Trang phục hội nhóm", productSlug: "trang-phuc-hoi-nhom", filter: "Thể thao & hội nhóm", image: "/nhom-trang-phuc-hoi-nhom.png", description: "Gửi mẫu tham khảo, màu, logo và số lượng dự kiến cho cả nhóm.", examples: "Áo nhóm · In/thêu theo yêu cầu", page: 13 },
   ],
 });
 

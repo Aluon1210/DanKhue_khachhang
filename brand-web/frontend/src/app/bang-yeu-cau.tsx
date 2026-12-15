@@ -29,10 +29,10 @@ export default function BangYeuCau({ tuGioHang = false }: { tuGioHang?: boolean 
         "Kính gửi Đan Khuê,\nTôi muốn nhận báo giá cho các sản phẩm sau:",
         ...((banNhap?.items ?? []).map((item, index) => {
           const details = [item.variantName, item.sku && `SKU ${item.sku}`].filter(Boolean).join(" · ");
-          return `${index + 1}. ${item.name}${details ? ` (${details})` : ""} — ${item.quantity} ${item.unit || "đơn vị"}`;
+          return `SẢN PHẨM ${index + 1}\n${item.name}${details ? `\n${details}` : ""}\nSố lượng: ${item.quantity} ${item.unit || "đơn vị"}`;
         })),
         banNhap?.note && `Ghi chú: ${banNhap.note}`,
-      ].filter(Boolean).join("\n")
+      ].filter(Boolean).join("\n\n")
     : `Kính gửi Đan Khuê,\nTôi muốn trao đổi báo giá cho các nhu cầu sau:\n\n${rows.map((row, index) => `${index + 1}. ${row.group.name} (${row.group.field})\nTên hàng / mã / quy cách: ${row.specification || "Cần trao đổi thêm"}\nSố lượng: ${row.quantity} ${row.unit}`).join("\n\n")}\n\nThời điểm cần:\nNơi nhận:\nTên người liên hệ / đơn vị:\nThông tin liên hệ phản hồi:\n\nTôi sẽ đính kèm ảnh hoặc tài liệu nếu có.`;
   const subject = tuGioHang ? "Yêu cầu báo giá từ giỏ hàng Đan Khuê" : "Yêu cầu báo giá từ danh mục Đan Khuê";
   const fullMail = `mailto:baoholaodongdankhue@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -82,7 +82,26 @@ export default function BangYeuCau({ tuGioHang = false }: { tuGioHang?: boolean 
     setThongBao("");
     try {
       const accountToken = sessionStorage.getItem("dan-khue-account-token") || undefined;
-      const result = await submitConsultation({ name: ten, phone: dienThoai, email, address: noiNhan, message: noiDung, accountToken });
+      const result = await submitConsultation({
+        name: ten,
+        phone: dienThoai,
+        email,
+        address: noiNhan,
+        message: noiDung,
+        accountToken,
+        items: tuGioHang ? (banNhap?.items ?? []).map((item) => ({
+          name: item.name,
+          sku: item.sku,
+          unit: item.unit,
+          quantity: item.quantity,
+          variantName: item.variantName,
+        })) : rows.map((row) => ({
+          name: row.group.name,
+          unit: row.unit,
+          quantity: Number(row.quantity),
+          variantName: row.specification,
+        })),
+      });
       if (result.error) setLoi(result.error);
       else if (result.ok) {
         setThongBao(result.message);

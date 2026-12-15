@@ -9,22 +9,11 @@ services:
       MYSQL_USER: ${MYSQL_USER:?Set MYSQL_USER in .env}
       MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}
     ports:
-      - "${DB_EXTERNAL_PORT:-3307}:3306"
+      - "127.0.0.1:${DB_EXTERNAL_PORT:-3307}:3306"
     volumes:
       - dankhue_mariadb_data:/var/lib/mysql
-      - ./docker/mariadb/init.sql:/docker-entrypoint-initdb.d/001-init.sql:ro
-      - ./database/mariadb/006-quan-tri-san-pham.sql:/docker-entrypoint-initdb.d/006-san-pham.sql:ro
-      - ./database/mariadb/007-thu-vien-mo-ta.sql:/docker-entrypoint-initdb.d/007-thu-vien.sql:ro
-      - ./database/mariadb/008-yeu-cau-tu-van.sql:/docker-entrypoint-initdb.d/008-yeu-cau-tu-van.sql:ro
-      - ./database/mariadb/009-binh-luan-san-pham.sql:/docker-entrypoint-initdb.d/009-binh-luan-san-pham.sql:ro
-      - ./database/mariadb/010-bien-the-linh-vuc.sql:/docker-entrypoint-initdb.d/010-bien-the-linh-vuc.sql:ro
-      - ./database/mariadb/011-bao-gia-theo-bac.sql:/docker-entrypoint-initdb.d/011-bao-gia-theo-bac.sql:ro
-      - ./database/mariadb/012-danh-muc-san-pham.sql:/docker-entrypoint-initdb.d/012-danh-muc-san-pham.sql:ro
-      - ./database/mariadb/013-nhan-san-pham.sql:/docker-entrypoint-initdb.d/013-nhan-san-pham.sql:ro
-      - ./database/mariadb/014-thong-tin-lien-he-tai-khoan.sql:/docker-entrypoint-initdb.d/014-thong-tin-lien-he-tai-khoan.sql:ro
-      - ./database/mariadb/015-cau-hinh-bien-the.sql:/docker-entrypoint-initdb.d/015-cau-hinh-bien-the.sql:ro
+      - ./database/mariadb/001-schema-day-du.sql:/docker-entrypoint-initdb.d/001-schema-day-du.sql:ro
       - ./database/mariadb/du-lieu-san-pham.sql:/docker-entrypoint-initdb.d/016-du-lieu-san-pham.sql:ro
-      - ./database/mariadb/017-danh-muc-bai-viet.sql:/docker-entrypoint-initdb.d/017-danh-muc-bai-viet.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "mariadb-admin ping -h 127.0.0.1 -u root -p$${MYSQL_ROOT_PASSWORD} --silent"]
       interval: 5s

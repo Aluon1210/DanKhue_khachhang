@@ -241,11 +241,6 @@ export default function ChiTietSanPham({ product, children }: { product: SanPham
               {item.name} · {item.sku}
             </option>)}
           </select>
-          {variant.attributes.length > 0 && <dl className="product-variant-attributes" aria-label="Thuộc tính quy cách đang chọn" aria-live="polite">
-            {variant.attributes.map((attribute, index) => <div key={index}>
-              <dt>{attribute.label}</dt><dd>{attribute.value}</dd>
-            </div>)}
-          </dl>}
         </div>}
 
         <div className="product-order-line">

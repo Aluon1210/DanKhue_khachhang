@@ -1,16 +1,24 @@
 # Cơ sở dữ liệu
 
-## Catalogue sản phẩm cho VPS
+## Seeder website cho VPS
 
-[`mariadb/du-lieu-san-pham.sql`](./mariadb/du-lieu-san-pham.sql) chứa catalogue từ cơ sở dữ liệu local ngày 10/12/2026. Bản xuất gồm 18 sản phẩm đã xuất bản, 4 danh mục, 51 biến thể, 20 ảnh được lưu trong SQL và 3 bậc báo giá. Một tài khoản kỹ thuật bị khóa giữ liên kết người tạo và người cập nhật sản phẩm.
+[`mariadb/001-schema-day-du.sql`](./mariadb/001-schema-day-du.sql) và [`mariadb/du-lieu-san-pham.sql`](./mariadb/du-lieu-san-pham.sql) được cập nhật từ database local ngày 15/12/2026. Bộ khởi tạo dùng MariaDB 11.4, gồm 26 bảng, 18 sản phẩm, 3 danh mục hiện tại, 51 biến thể, 35 cấu hình thuộc tính, 20 ảnh sản phẩm, 3 banner và 3 bậc báo giá. Toàn bộ ảnh sản phẩm và banner hiện tại được nhúng trong SQL.
 
-Với volume MariaDB mới, chạy `docker compose up -d --build` từ `brand-web`. Docker Compose nạp catalogue vào database `MYSQL_DATABASE` sau khi hoàn tất các migration. Các lần khởi động sau dùng dữ liệu trong volume.
+Với VPS và volume MariaDB mới, sao chép `brand-web/.env.example` thành `.env`, đặt mật khẩu riêng, rồi chạy `docker compose up -d --build` từ `brand-web`. Docker Compose nạp schema đầy đủ trước, sau đó nạp seeder vào database `MYSQL_DATABASE`. Schema đã bao gồm giỏ hàng tài khoản và lịch sử đơn hàng. Không chạy thêm dữ liệu mẫu hoặc chuỗi migration cũ khi khởi tạo theo cách này.
 
-Với volume đã khởi tạo, giữ nguyên volume. Nếu database chưa có sản phẩm và đã chạy đủ các migration từ 006 đến 015, nạp catalogue một lần từ thư mục `brand-web`. Bản nạp cập nhật bốn danh mục theo slug.
+Với volume đã có dữ liệu, Docker không tự chạy lại các tệp khởi tạo. Dùng migration tương ứng để nâng cấp schema; seeder dừng trước khi ghi nếu phát hiện nội dung đã có. Seeder không mang theo tài khoản thật, phiên đăng nhập, giỏ hàng, tư vấn hay giao dịch khách hàng. Một tài khoản kỹ thuật bị khóa giữ quan hệ người tạo nội dung.
+
+Hướng dẫn dựng VPS, tạo quản trị viên và cập nhật seeder: [TRIEN-KHAI-VPS.md](./TRIEN-KHAI-VPS.md).
+
+Xuất lại từ database local bằng Node.js 22 trở lên, sau khi đã cài dependency trong `frontend`:
 
 ```sh
-docker compose exec -T db sh -c 'mariadb --default-character-set=utf8mb4 -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE" < /docker-entrypoint-initdb.d/016-du-lieu-san-pham.sql'
+node --env-file=frontend/.env.local scripts/xuat-seeder.mjs
+docker compose build frontend
+node scripts/kiem-tra-seeder.mjs
 ```
+
+Chạy từ `brand-web`. Phép kiểm tra tạo database và frontend Docker riêng, đối chiếu schema, số lượng, checksum dữ liệu/ảnh, thử chặn nạp trùng và kiểm tra các trang/API trên database mới; sau đó dọn tài nguyên kiểm tra. [`mariadb/seeder-manifest.json`](./mariadb/seeder-manifest.json) ghi số bản ghi và checksum của lần xuất.
 
 ## Dữ liệu mẫu MariaDB và MySQL
 
@@ -31,7 +39,7 @@ MongoDB được bổ sung riêng, chưa thay thế API MariaDB hiện tại. D�
 
 Schema MariaDB đang dùng cho API, album nhiều ảnh, giỏ hàng và vận đơn được mô tả riêng tại [`mariadb/README.md`](./mariadb/README.md). Các bảng MongoDB bên dưới vẫn là thiết kế tham khảo, chưa phải luồng nghiệp vụ đang hoạt động.
 
-Migration Laravel và seeder danh mục dùng cho API nằm trong [`backend/database`](../backend/database); hướng dẫn chạy tại [`mariadb/README.md`](./mariadb/README.md).
+Ứng dụng đang chạy là Next.js, kết nối trực tiếp MariaDB qua `frontend/src/lib/co-so-du-lieu.ts`. Thông tin schema và migration cũ nằm trong [`mariadb/README.md`](./mariadb/README.md).
 
 Trong `brand-web/.env`, đặt `MONGO_ROOT_USER`, `MONGO_ROOT_PASSWORD` bằng thông tin riêng. Chạy từ `brand-web`:
 

@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRef, useState } from "react";
 import type { LinhVuc } from "./du-lieu-danh-muc";
 import { chonNhom, useYeuCau } from "./kho-yeu-cau";
@@ -33,15 +32,10 @@ export default function BoLocDanhMuc({ field }: { field: LinhVuc }) {
     filterToggle.current?.focus({ preventScroll: true });
   }
 
-  return <section className="catalog-section container" id="danh-sach" aria-labelledby="catalog-heading" onKeyDown={(event) => {
+  return <section className="catalog-section container" id="danh-sach" aria-label="Danh sách nhóm hàng" onKeyDown={(event) => {
     if (expanded && event.key === "Escape") closeFilter();
   }}>
-    <div className="catalog-section-heading">
-      <div>
-        <h2 id="catalog-heading">Chọn nhóm hàng cần tìm</h2>
-        <p>Nhóm hàng từ hồ sơ Đan Khuê. Quy cách, đơn vị và tình trạng hàng sẽ được xác nhận khi báo giá.</p>
-      </div>
-      <span className="catalog-total">{field.groups.length} nhóm hàng</span>
+    <div className="catalog-filter-toolbar">
       <button
         className="catalog-filter-toggle"
         type="button"
@@ -95,8 +89,8 @@ export default function BoLocDanhMuc({ field }: { field: LinhVuc }) {
           return (
             <TheSanPham
               key={group.id} id={group.id} name={group.name} image={group.image}
-              description={group.examples} selected={selected}
-              action={selected ? "Đã chọn · Bỏ chọn" : "Thêm vào yêu cầu"}
+              description={group.examples} href={`/san-pham/${group.productSlug}`} selected={selected}
+              action="Liên hệ"
               onToggle={() => {
                 chonNhom(key);
                 setNotice(`${selected ? "Đã bỏ" : "Đã thêm"} ${group.name} ${selected ? "khỏi" : "vào"} yêu cầu báo giá.`);
@@ -106,6 +100,5 @@ export default function BoLocDanhMuc({ field }: { field: LinhVuc }) {
         })}</LuoiSanPham> : <div className="catalog-empty"><h3>Chưa có nhóm hàng</h3><p>Nếu bạn đã có ảnh hay mã hàng, hãy gửi cho Đan Khuê để cùng đối chiếu.</p><a className="text-link" href="https://zalo.me/0989062212" target="_blank" rel="noreferrer">Gửi thông tin qua Zalo</a></div>}
       </div>
     </div>
-    {items.length > 0 && <div className="catalog-selection-bar"><div><strong>{items.length} nhóm đã chọn</strong><span>Có thể thêm hàng từ các danh mục khác.</span></div><Link className="button button-orange" href="/yeu-cau-bao-gia">Xem yêu cầu báo giá</Link></div>}
   </section>;
 }

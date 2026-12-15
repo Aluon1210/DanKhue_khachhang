@@ -1,0 +1,4 @@
+const task = await taskSpace(2);
+const page = task.page("p1");
+await page.goto("http://127.0.0.1:3000/san-pham/ao-polo-dong-phuc", { timeout: 60000 });
+console.log(await page.snapshot({ scope: "full_page" }));

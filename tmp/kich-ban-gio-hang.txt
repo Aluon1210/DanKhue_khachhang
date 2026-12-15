@@ -1,0 +1,30 @@
+const checkWidth=async()=>{const result=await js("({view:innerWidth,scroll:document.documentElement.scrollWidth,over:[...document.querySelectorAll('.cart-page *')].filter(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+2&&!e.matches('input,textarea')).map(e=>[e.className||e.nodeName,e.clientWidth,e.scrollWidth])})"); console.log(result);assert(result.scroll<=result.view)};
+const info=()=>js("({order:document.querySelector('.checkout-submit').disabled,quote:document.querySelector('.checkout-quote').disabled,pdf:document.querySelector('.checkout-pdf').disabled,total:document.querySelector('.checkout-total strong').innerText,quantity:document.querySelector('.u018-num input').value,mixed:document.querySelector('.checkout-selection input').indeterminate})");
+await checkWidth();
+assert((await info()).order);
+await js("document.querySelector('.checkout-selection input').focus()");await key(' ','Space');await wait(550);console.log(await info());
+assert(!(await info()).quote);
+await shot('selected');
+await shot('full',{captureBeyondViewport:true,clip:{x:0,y:0,width:1425,height:await js('document.documentElement.scrollHeight'),scale:1}});
+await click('.checkout-quote');await wait(400);console.log('focus',await js("document.activeElement.id"));
+await js('window.scrollTo({top:0,behavior:"instant"})');
+await click('.checkout-selection label');await wait(240);
+for (const w of [320,375,430,600,768,915,1024,1280,1366,1920]){await size(w,w<600?850:w===915?412:960);await checkWidth(); if([320,375,768,1024,1280,1920].includes(w))await shot('cart'+w)}
+await size(1440,1000);await seed([{...items[0],unitPrice:125000},items[1]]);
+await click('.checkout-product label');await wait(600);assert((await info()).mixed&&!(await info()).order);await shot('priced');
+for(const reduced of [false,true]){
+await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:reduced?'reduce':'no-preference'},{name:'prefers-color-scheme',value:reduced?'dark':'light'}]});
+await js("document.querySelector('.pl').focus()");const area=await js("(()=>{const b=document.querySelector('.checkout-line').getBoundingClientRect();return {x:b.x,y:b.y,width:b.width,height:b.height,scale:1}})()");
+const mode=reduced?'reduced':'normal';await shot(mode+'-before',{clip:area});
+await key('ArrowRight');await wait(55);
+console.log(mode,await js("document.querySelector('.checkout-line').getAnimations({subtree:true}).map(a=>a.animationName||a.transitionProperty)"));
+await shot(mode+'-during',{clip:area});await wait(620);await shot(mode+'-after',{clip:area});
+console.log(await info());assert.equal((await info()).quantity,reduced?'8':'7');
+}
+await size(375,812);await shot('mobile-price');
+await shot('mobile-full',{captureBeyondViewport:true,clip:{x:0,y:0,width:360,height:await js('document.documentElement.scrollHeight'),scale:1}});
+await click('.checkout-remove');await wait(250);await click('.checkout-remove');await wait(200);assert(await js("!!document.querySelector('.cart-empty')"));await shot('empty');
+await seed([{...items[0],name:'Găng tay bảo hộ chịu nhiệt cao và chống trượt cho công việc trong nhà máy',sku:'DK-TEST-ABCDEFGHIJKLMNOPQRSTUVXYZ',quantity:999999,unitPrice:1234567}]);await checkWidth();await shot('long');
+await click('.pl');assert.equal((await info()).quantity,'999999');
+await size(1440,960);await checkWidth();await shot('long-desktop');
+console.log('OK')

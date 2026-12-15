@@ -1,0 +1,448 @@
+{
+  "exportedAt": "2026-12-15T01:24:16.386Z",
+  "sourceVersion": "11.4.13-MariaDB-ubu2404",
+  "schema": {
+    "account_carts": "548128cc56abf5f507d82142dd2d37223ccbc2c83f2baf29f0844eb4957b1274",
+    "api_rate_limits": "dff8b6bf60e989e6f5793f067e50bfaace9c10c97468ba24c011f77262d6ebd1",
+    "api_tokens": "a6cf7a296c0219f911f584f7436774243847b532d3b59089f2e04ec70f922ee6",
+    "consultation_requests": "16b86506e6be96f6388f84e864a71627b54b4c4bc51669c459f0ce4403b8e751",
+    "homepage_banners": "649124b0dcafa30cc7edb42a4916007f46ef5cce678efb8def5ccef80ca7c408",
+    "order_items": "d4e2c9ebddac70c002980e5815e9f1aa75bd232720aa20afcf6bc63729dcd966",
+    "orders": "cfd174c3f7a0a98cb410f84fd5984ef9b9c6ed2490c6128430f8937aeb4a338e",
+    "payments": "63f6d332fa57c19807dd9756cdceff912c0cbb935744607c73217805af9e4df0",
+    "post_categories": "9df944fcd4081f5e834ca7933fac2b71ccee636f569d8a26037673bdef4f82bf",
+    "post_tags": "053fa2892d0c19673947d471c9cebac04acf60cee348cfe0a5c6e097b207badd",
+    "posts": "5a717305cfeb91d0b30bb65f2fc1d0026bcdfa794716b21c621b0d18d06089f1",
+    "product_categories": "2dd21e86d98cb4a237f930c40e3cadaec5202fba1f322c724de7d8d7ed76b97a",
+    "product_category_links": "a4bd560f1feb0eb1e62eb1af04d8db265f943115cc3c3561653f7bfaf606ffd0",
+    "product_comments": "b199841d0a417e480e17aac015308a2a92e4788c4e0dc96a45b1456406755154",
+    "product_description_media": "c8aa4ee9275fcbb09cad1040afc065780018f5d09738e65fe481decc1abce5a9",
+    "product_image_albums": "8128c6080238aef80c53b2ffda180093bac149746e13eb5a20a6bb2ef62316d8",
+    "product_images": "99bf35211727a822536c83d92f9903d87777c6a36d4de361055bb93429de5b82",
+    "product_quote_tiers": "d2fcce2401e7ad3b461b35dc68fde7ec44e8934111faad89a5b9e26d75ce14e7",
+    "product_terms": "e8dce6937a3ea73087e8945671ee31eeced9deac6c40fc33a03fd5e60340cf39",
+    "product_variants": "a8bb4392bd673dcd46565c7237754663bdd9203e71d49ec83b151ede6b891fb2",
+    "products": "514fd5f82051ccb4c3c303a210edc41427cab38d73287a644387b851d9a523bb",
+    "quote_requests": "49dcdbb528072b0b88025d96efae75b09e28be313244dd0088630d165c5e8234",
+    "related_products": "ae17f9416d8082f4f0cedb5246a3506cbbd94cbd5900c85940a4a93e70681ed0",
+    "tags": "2e68a6f2b16ed078b9f4badacef18e8b140f1f233ebe8befb8747e843722b9b6",
+    "users": "0584d52915d20cb1d0e3a6b20f278bcd2dec507dd309bdd5b48b1e479f7bd64d",
+    "variant_attribute_definitions": "d5df3d8ab0c942fb9b0c22e5e8cdfa65192c0e58914aa5f88c04c2ca23ecb64c"
+  },
+  "data": {
+    "product_description_media": {
+      "count": 0,
+      "columns": [
+        "id",
+        "title",
+        "mime_type",
+        "image_data",
+        "created_at"
+      ],
+      "orderBy": [
+        "id"
+      ],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "product_categories": {
+      "count": 3,
+      "columns": [
+        "id",
+        "parent_id",
+        "name",
+        "slug",
+        "description",
+        "seo_title",
+        "meta_description",
+        "canonical_url",
+        "created_at",
+        "updated_at",
+        "display_type",
+        "image_id",
+        "sector_slug",
+        "sort_order"
+      ],
+      "orderBy": [
+        "id"
+      ],
+      "sha256": "cfec0f60b8d46bfd964a87ad55fe28be69ffd6cde870d360f1e73994a7762c1e"
+    },
+    "variant_attribute_definitions": {
+      "count": 35,
+      "columns": [
+        "id",
+        "field_slug",
+        "code",
+        "label",
+        "data_type",
+        "unit",
+        "allowed_values",
+        "applies_to_groups",
+        "help_text",
+        "is_required",
+        "is_filterable",
+        "is_active",
+        "sort_order",
+        "created_at",
+        "updated_at"
+      ],
+      "orderBy": [
+        "id"
+      ],
+      "sha256": "0dcdfe2a5085d57c61d462af2ddbff153d7ba57a364ac0e1f452637c67a26c66"
+    },
+    "product_terms": {
+      "count": 0,
+      "columns": [
+        "kind",
+        "name"
+      ],
+      "orderBy": [
+        "kind",
+        "name"
+      ],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "products": {
+      "count": 18,
+      "columns": [
+        "id",
+        "category_id",
+        "sku",
+        "name",
+        "slug",
+        "short_description",
+        "description",
+        "unit",
+        "pricing_mode",
+        "price_vnd",
+        "sale_price_vnd",
+        "quote_base_price_vnd",
+        "stock_status",
+        "status",
+        "seo_title",
+        "meta_description",
+        "canonical_url",
+        "og_image_url",
+        "noindex",
+        "published_at",
+        "created_by",
+        "updated_by",
+        "created_at",
+        "updated_at",
+        "brand_name",
+        "product_type",
+        "is_featured",
+        "gtin",
+        "stock_quantity",
+        "sold_individually",
+        "tag_names",
+        "shipping_note",
+        "catalog_attributes",
+        "variant_field_slug",
+        "variation_configuration"
+      ],
+      "orderBy": [
+        "id"
+      ],
+      "sha256": "a1ef93ac8b01a9da697471a18393f666fd9f16c41457536bfc2695226746d9ad"
+    },
+    "product_category_links": {
+      "count": 13,
+      "columns": [
+        "product_id",
+        "category_id"
+      ],
+      "orderBy": [
+        "product_id",
+        "category_id"
+      ],
+      "sha256": "81874643b7c5ae815e187a1cadb14d06dcc6a0caffddcea0e0a135d348f8c64a"
+    },
+    "product_variants": {
+      "count": 51,
+      "columns": [
+        "id",
+        "product_id",
+        "sku",
+        "name",
+        "attributes",
+        "unit",
+        "units_per_package",
+        "base_unit",
+        "pricing_mode",
+        "price_vnd",
+        "stock_status",
+        "status",
+        "is_default",
+        "sort_order",
+        "created_at",
+        "updated_at"
+      ],
+      "orderBy": [
+        "id"
+      ],
+      "sha256": "1e6de54f27f9d75b7775bd141095adee870f43144c7e42cce8d7402b36470281"
+    },
+    "product_quote_tiers": {
+      "count": 3,
+      "columns": [
+        "id",
+        "product_id",
+        "quantity_from",
+        "quantity_to",
+        "discount_type",
+        "discount_value",
+        "created_at",
+        "updated_at"
+      ],
+      "orderBy": [
+        "id"
+      ],
+      "sha256": "618fe3f79599de39adce3c7c8a20ada3041a6cdf59fc5676cadecb7d06590935"
+    },
+    "product_image_albums": {
+      "count": 18,
+      "columns": [
+        "id",
+        "product_id",
+        "name",
+        "created_at",
+        "updated_at"
+      ],
+      "orderBy": [
+        "id"
+      ],
+      "sha256": "65f8b6bbfc70a4a09f203e362cc41c51d234db3a75bf559bc628a4b7cb82822f"
+    },
+    "product_images": {
+      "count": 20,
+      "columns": [
+        "id",
+        "album_id",
+        "image_url",
+        "alt_text",
+        "caption",
+        "sort_order",
+        "is_cover",
+        "created_at",
+        "updated_at",
+        "image_blob",
+        "mime_type"
+      ],
+      "orderBy": [
+        "id"
+      ],
+      "sha256": "778d8ec1892d33405a7bfed16ec900ec5c140bb2cedf4eea0948cb15765ee785"
+    },
+    "related_products": {
+      "count": 0,
+      "columns": [
+        "product_id",
+        "related_id"
+      ],
+      "orderBy": [
+        "product_id",
+        "related_id"
+      ],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "homepage_banners": {
+      "count": 3,
+      "columns": [
+        "id",
+        "title",
+        "sort_order",
+        "image_path",
+        "image_data",
+        "mime_type"
+      ],
+      "orderBy": [
+        "id"
+      ],
+      "sha256": "d2c83f51e5e3f0e60f96e81b0261289aacfc724e288b2f18c031675c2f722965"
+    },
+    "post_categories": {
+      "count": 0,
+      "columns": [
+        "id",
+        "parent_id",
+        "name",
+        "slug",
+        "description",
+        "sort_order"
+      ],
+      "orderBy": [
+        "id"
+      ],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tags": {
+      "count": 0,
+      "columns": [
+        "id",
+        "name",
+        "slug"
+      ],
+      "orderBy": [
+        "id"
+      ],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "posts": {
+      "count": 0,
+      "columns": [
+        "id",
+        "author_id",
+        "title",
+        "slug",
+        "excerpt",
+        "content",
+        "status",
+        "seo_title",
+        "meta_description",
+        "canonical_url",
+        "og_image_url",
+        "noindex",
+        "published_at",
+        "created_at",
+        "updated_at",
+        "category_id"
+      ],
+      "orderBy": [
+        "id"
+      ],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "post_tags": {
+      "count": 0,
+      "columns": [
+        "post_id",
+        "tag_id"
+      ],
+      "orderBy": [
+        "post_id",
+        "tag_id"
+      ],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "assets": [
+    {
+      "route": "/api/anh-san-pham/1",
+      "mimeType": "image/jpeg",
+      "sha256": "e593768d4b70e9baf4fbb3aa59f94e3af24007ddb988d7e7a4e43d29163cc7cd"
+    },
+    {
+      "route": "/api/anh-san-pham/2",
+      "mimeType": "image/jpeg",
+      "sha256": "01b349e10e26e47961e59213ccbd39e03509a894343679d9b93c9505af8baced"
+    },
+    {
+      "route": "/api/anh-san-pham/3",
+      "mimeType": "image/jpeg",
+      "sha256": "3fe03c6ea7265ee4945ac2aa76ac8c0781a70da56afee82e2db96cd410d781c0"
+    },
+    {
+      "route": "/api/anh-san-pham/4",
+      "mimeType": "image/png",
+      "sha256": "8ecf0df7abca78b6d23111355f3bacb37b0350a5a26b726575172a5c3f80a361"
+    },
+    {
+      "route": "/api/anh-san-pham/5",
+      "mimeType": "image/png",
+      "sha256": "197a0855536e0925a368c80763b501ef911c8717ebaeb181b256bbb09d008192"
+    },
+    {
+      "route": "/api/anh-san-pham/6",
+      "mimeType": "image/png",
+      "sha256": "a3606db81dd70d718fdf7358d2cf602f54e4288b84efb606de890159280db1bc"
+    },
+    {
+      "route": "/api/anh-san-pham/7",
+      "mimeType": "image/png",
+      "sha256": "4d09a7398072e406ed0cd73c8e47b4e77461b86ebc2aeb1fa3138a99ac7ef214"
+    },
+    {
+      "route": "/api/anh-san-pham/8",
+      "mimeType": "image/png",
+      "sha256": "8a795b0df5a8bd838533445782899467b36a996d903e799ba857777010d24a4d"
+    },
+    {
+      "route": "/api/anh-san-pham/9",
+      "mimeType": "image/png",
+      "sha256": "80676c3e6cff6db8e9f412dfd482220aaa53084d166b66b02e857197039251b0"
+    },
+    {
+      "route": "/api/anh-san-pham/10",
+      "mimeType": "image/png",
+      "sha256": "45426b9edc9137afe25bdc213bd172aba9639553aa9105b5ada0c45a1a25c561"
+    },
+    {
+      "route": "/api/anh-san-pham/11",
+      "mimeType": "image/png",
+      "sha256": "4291cefedfa4ee578aaf8e62987d7028c4b5ba1f1ac8aaa49c84efd03704fae7"
+    },
+    {
+      "route": "/api/anh-san-pham/12",
+      "mimeType": "image/png",
+      "sha256": "993650faab39be10d35e7f10daeb8db080c20f2932debeb3b7e2db0ca0826722"
+    },
+    {
+      "route": "/api/anh-san-pham/13",
+      "mimeType": "image/png",
+      "sha256": "205d2a84d620c802556a69e3b407f8b8f6d613a9d34d9b2ba7a72483946963ed"
+    },
+    {
+      "route": "/api/anh-san-pham/14",
+      "mimeType": "image/png",
+      "sha256": "75f0b96ee01b013e461212ead21864f94fea8a9323951c6d9ebc1d311dfbb39b"
+    },
+    {
+      "route": "/api/anh-san-pham/15",
+      "mimeType": "image/png",
+      "sha256": "f4c8c46746d2623b5a0f0824204e6d979b8676b19bf9e196eecd92d89114a5b3"
+    },
+    {
+      "route": "/api/anh-san-pham/16",
+      "mimeType": "image/png",
+      "sha256": "2515cc629af6d065bbdc91a822121fe266111298eeb4ad3ea5c42af3798673f2"
+    },
+    {
+      "route": "/api/anh-san-pham/17",
+      "mimeType": "image/jpeg",
+      "sha256": "c7aebec3eef6d533c1c517684c920e963c90b3a142e1c8510dc0c4a72aaa187c"
+    },
+    {
+      "route": "/api/anh-san-pham/18",
+      "mimeType": "image/png",
+      "sha256": "c52b56f83db916426b3832fa793aa3f0b26f8b390c53c31865197c477245b02e"
+    },
+    {
+      "route": "/api/anh-san-pham/19",
+      "mimeType": "image/png",
+      "sha256": "2f7c35c4430cc6e1cb6d3d7f3756a3f6c09f3ce85153ac467b20f8dac1d573b8"
+    },
+    {
+      "route": "/api/anh-san-pham/20",
+      "mimeType": "image/png",
+      "sha256": "7fe76153686209f9ea0f2bd65e6d5e220333e560d357bf4652fb59a114fd7316"
+    },
+    {
+      "route": "/api/banner/1",
+      "mimeType": "image/jpeg",
+      "sha256": "7a796c2905ea5d3c6897b3ecc6855fe8a027603f48fa6623536716429a67359a"
+    },
+    {
+      "route": "/api/banner/2",
+      "mimeType": "image/jpeg",
+      "sha256": "986dc56456b8dd40598e67bf9e634febca7ede97f553b8029bd6c5a694265363"
+    },
+    {
+      "route": "/api/banner/3",
+      "mimeType": "image/jpeg",
+      "sha256": "bcc0374cd2280ff95b195e974eedc1f280c17863862e802f913a0efda2488cdc"
+    }
+  ],
+  "sampleProductSlug": "page-a4"
+}

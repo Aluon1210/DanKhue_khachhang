@@ -155,6 +155,7 @@ export default function DieuHuongChung() {
             <MenuDanhMuc {...postMenu} onNavigate={closeMobileMenu} />
             <Link href="/#cau-hoi" onClick={closeMobileMenu}>Hỗ trợ</Link>
             <Link className="dk-mobile-account" href="/tai-khoan" onClick={closeMobileMenu}>Tài khoản</Link>
+            {accountName && <Link className="dk-mobile-account" href="/lich-su-don-hang" onClick={closeMobileMenu}>Lịch sử đơn hàng</Link>}
             <Link className="dk-mobile-quote" href="/yeu-cau-bao-gia" onClick={closeMobileMenu}>Yêu cầu báo giá</Link>
           </nav>
         </details>

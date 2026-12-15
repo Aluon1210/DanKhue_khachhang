@@ -73,6 +73,61 @@ export async function addProductTerm(token:string,kind:"brand"|"tag",raw:string)
   return result.affectedRows ? "" : "Tên này đã có trong danh sách.";
 }
 
+export async function updateProductTerm(token:string,kind:"brand"|"tag",oldName:string,newName:string) {
+  await editor(token);
+  const name=typeof newName==="string"?newName.trim():"";
+  if(!["brand","tag"].includes(kind)||!oldName||!name||name.length>160||(kind==="tag"&&name.includes(",")))return "Hãy nhập một tên hợp lệ.";
+  if(oldName===name)return "";
+  const conn=await db.getConnection();
+  try {
+    await conn.beginTransaction();
+    const [result]=await conn.execute<ResultSetHeader>("UPDATE product_terms SET name=? WHERE kind=? AND name=?",[name,kind,oldName]);
+    if(!result.affectedRows){await conn.rollback();return "Nhãn không còn tồn tại. Tải lại danh sách và thử lại.";}
+    if(kind==="brand"){
+      await conn.execute("UPDATE products SET brand_name=? WHERE brand_name=?",[name,oldName]);
+    }else{
+      const [rows]=await conn.query<RowDataPacket[]>("SELECT id,tag_names FROM products WHERE FIND_IN_SET(?,REPLACE(tag_names, ', ', ','))",[oldName]);
+      for(const row of rows){
+        const tags=String(row.tag_names??"").split(",").map(tag=>tag.trim()).filter(Boolean).map(tag=>tag===oldName?name:tag);
+        await conn.execute("UPDATE products SET tag_names=? WHERE id=?",[tags.join(", "),row.id]);
+      }
+    }
+    await conn.commit();
+    return "";
+  } catch(error) {
+    await conn.rollback();
+    if(typeof error==="object"&&error&&"code" in error&&error.code==="ER_DUP_ENTRY")return "Tên này đã có trong danh sách.";
+    throw error;
+  } finally {
+    conn.release();
+  }
+}
+
+export async function deleteProductTerm(token:string,kind:"brand"|"tag",name:string) {
+  await editor(token);
+  if(!["brand","tag"].includes(kind)||!name)return "Tên nhãn không hợp lệ.";
+  const conn=await db.getConnection();
+  try {
+    await conn.beginTransaction();
+    await conn.execute("DELETE FROM product_terms WHERE kind=? AND name=?",[kind,name]);
+    if(kind==="brand"){
+      await conn.execute("UPDATE products SET brand_name=NULL WHERE brand_name=?",[name]);
+    }else{
+      const [rows]=await conn.query<RowDataPacket[]>("SELECT id,tag_names FROM products WHERE FIND_IN_SET(?,REPLACE(tag_names, ', ', ','))",[name]);
+      for(const row of rows){
+        const tags=String(row.tag_names??"").split(",").map(tag=>tag.trim()).filter(tag=>tag&&tag!==name);
+        await conn.execute("UPDATE products SET tag_names=? WHERE id=?",[tags.join(", "),row.id]);
+      }
+    }
+    await conn.commit();
+  } catch(error) {
+    await conn.rollback();
+    throw error;
+  } finally {
+    conn.release();
+  }
+}
+
 export async function addAttribute(token:string,form:FormData) {
   await editor(token);
   const sector=String(form.get("sector")??""), label=String(form.get("label")??"").trim();
@@ -83,6 +138,25 @@ export async function addAttribute(token:string,form:FormData) {
   if(type==="option"&&(!options.length||options.length>200||options.some(s=>s.length>160)))return "Nhập từ 1 đến 200 lựa chọn, mỗi dòng một giá trị, tối đa 160 ký tự.";
   const [result]=await db.execute<ResultSetHeader>("INSERT IGNORE INTO variant_attribute_definitions(field_slug,code,label,data_type,allowed_values,is_required) VALUES (?,?,?,?,?,0)",[sector,code,label,type,type==="option"?JSON.stringify(options):null]);
   return result.affectedRows ? "" : "Lĩnh vực này đã có thuộc tính trùng mã.";
+}
+
+export async function updateAttribute(token:string,sector:Sector,code:string,form:FormData) {
+  await editor(token);
+  if(!isSector(sector)||!code)return "Không tìm thấy thuộc tính.";
+  const label=String(form.get("label")??"").trim();
+  const type=String(form.get("type")??"");
+  const options=[...new Set(String(form.get("options")??"").split("\n").map(s=>s.trim()).filter(Boolean))];
+  if(!label||label.length>160||!["text","option","integer","decimal","boolean"].includes(type))return "Kiểm tra tên và kiểu dữ liệu.";
+  if(type==="option"&&(!options.length||options.length>200||options.some(s=>s.length>160)))return "Nhập từ 1 đến 200 lựa chọn, mỗi dòng một giá trị, tối đa 160 ký tự.";
+  const [result]=await db.execute<ResultSetHeader>("UPDATE variant_attribute_definitions SET label=?,data_type=?,allowed_values=?,updated_at=NOW() WHERE field_slug=? AND code=? AND is_active=1",[label,type,type==="option"?JSON.stringify(options):null,sector,code]);
+  return result.affectedRows ? "" : "Thuộc tính không còn tồn tại hoặc không có thay đổi.";
+}
+
+export async function deleteAttribute(token:string,sector:Sector,code:string) {
+  await editor(token);
+  if(!isSector(sector)||!code)return "Không tìm thấy thuộc tính.";
+  const [result]=await db.execute<ResultSetHeader>("UPDATE variant_attribute_definitions SET is_active=0,updated_at=NOW() WHERE field_slug=? AND code=? AND is_active=1",[sector,code]);
+  return result.affectedRows ? "" : "Thuộc tính không còn tồn tại.";
 }
 export async function assignProductSector(token:string,id:number,sector:string) {
   await editor(token);

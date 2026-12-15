@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { authenticate, getAccount, logout as logoutAction, saveAccountProfile } from "@/app/actions";
 import { ACCOUNT_TOKEN_KEY, setAccountToken } from "@/app/phien-tai-khoan";
@@ -48,6 +49,8 @@ export default function TaiKhoan() {
       const loggedInAccount = await loadAccount(result.token);
       if (!loggedInAccount) {
         setError("Chưa tải được thông tin tài khoản. Vui lòng đăng nhập lại.");
+      } else if (new URLSearchParams(window.location.search).get("next") === "lich-su-don-hang") {
+        router.replace("/lich-su-don-hang");
       } else if (mode === "login" && ["admin", "editor", "author"].includes(loggedInAccount.role)) {
         router.replace("/quan-tri");
       }
@@ -101,6 +104,7 @@ export default function TaiKhoan() {
         <div><dt>Loại tài khoản</dt><dd>{account.role === "customer" ? "Khách hàng" : "Nhân viên"}</dd></div>
         <div><dt>Ngày tạo</dt><dd>{new Date(account.created_at.includes("T") ? account.created_at : account.created_at.replace(" ", "T") + "Z").toLocaleDateString("vi-VN")}</dd></div>
       </dl>
+      <Link className="text-link" href="/lich-su-don-hang">Lịch sử đơn hàng →</Link>
       <h2>Thông tin liên hệ mặc định</h2>
       <p className="account-form-description">Dùng để điền nhanh thông tin báo giá và giao hàng. Bạn vẫn có thể điều chỉnh khi gửi yêu cầu.</p>
       <form onSubmit={saveProfile}>

@@ -1,13 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { getOrderHistory, type OrderHistoryItem } from "./actions";
-import { ACCOUNT_TOKEN_KEY, setAccountToken } from "@/app/phien-tai-khoan";
+import { useEffect, useState } from "react";
+import { getOrderHistory, type HistoryKind, type HistoryStatus, type OrderHistoryItem } from "./actions";
+import { ACCOUNT_TOKEN_CHANGE, ACCOUNT_TOKEN_KEY, setAccountToken } from "@/app/phien-tai-khoan";
 
-type Filter = "all" | "pending" | "processing" | "completed" | "cancelled";
-
-const statusLabels: Record<OrderHistoryItem["status"], string> = {
+const kinds = { all: "Tất cả", order: "Đơn hàng", request: "Báo giá & tư vấn" } as const;
+const labels: Record<HistoryStatus, string> = {
   pending_confirmation: "Chờ xác nhận",
   confirmed: "Đã xác nhận",
   processing: "Đang xử lý",
@@ -15,162 +14,157 @@ const statusLabels: Record<OrderHistoryItem["status"], string> = {
   shipped: "Đang giao",
   delivered: "Đã giao",
   cancelled: "Đã hủy",
+  new: "Đã tiếp nhận",
+  done: "Đã xử lý",
+  closed: "Đã đóng",
 };
+const requestStatuses = ["new", "processing", "done", "closed"];
+const money = new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" });
+const date = new Intl.DateTimeFormat("vi-VN", {
+  year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Ho_Chi_Minh",
+});
 
-const filterLabels: { value: Filter; label: string }[] = [
-  { value: "all", label: "Tất cả đơn hàng" },
-  { value: "pending", label: "Chờ xác nhận" },
-  { value: "processing", label: "Đang xử lý" },
-  { value: "completed", label: "Đã giao" },
-  { value: "cancelled", label: "Đã hủy" },
-];
-
-function getFilter(status: OrderHistoryItem["status"]): Filter {
-  if (status === "pending_confirmation" || status === "confirmed") return "pending";
-  if (status === "delivered") return "completed";
-  if (status === "cancelled") return "cancelled";
-  return "processing";
+function HistoryEntry({ entry }: { entry: OrderHistoryItem }) {
+  const quantity = entry.items.reduce((sum, item) => sum + item.quantity, 0);
+  return (
+    <details className="order-history-row">
+      <summary>
+        <span className="order-history-code">
+          <strong>{entry.code}</strong>
+          {entry.createdAt && <time dateTime={entry.createdAt}>{date.format(new Date(entry.createdAt))}</time>}
+        </span>
+        <span className="order-history-kind">{kinds[entry.kind]}</span>
+        <span className="order-history-status">{labels[entry.status]}</span>
+        <span className="order-history-summary">
+          {entry.totalVnd !== null && <><strong>{money.format(entry.totalVnd)}</strong>
+            <small>{quantity.toLocaleString("vi-VN")} sản phẩm</small></>}
+        </span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div className="order-history-detail">
+        {entry.kind === "request" ? (
+          <p>{entry.message || "Không có nội dung bổ sung."}</p>
+        ) : entry.items.length ? (
+          <ul>
+            {entry.items.map((item, index) => (
+              <li key={index}>
+                <span><strong>{item.name}</strong><small>{item.sku}</small></span>
+                <span>{item.quantity.toLocaleString("vi-VN")} {item.unit} × {money.format(item.price)}</span>
+                <strong>{money.format(item.total)}</strong>
+              </li>
+            ))}
+          </ul>
+        ) : <p>Chưa có chi tiết sản phẩm.</p>}
+      </div>
+    </details>
+  );
 }
 
-function formatCurrency(amount: string) {
-  return `${new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 0 }).format(Number(amount))} ₫`;
-}
-
-function formatDate(value: string | null) {
-  if (!value) return "Chưa ghi nhận ngày tạo";
-  return new Intl.DateTimeFormat("vi-VN", { dateStyle: "long" }).format(new Date(value));
-}
+type Result = Awaited<ReturnType<typeof getOrderHistory>>;
+const initial = { kind: "all" as HistoryKind, status: "", page: 1 };
 
 export default function LichSuDonHang() {
-  const [orders, setOrders] = useState<OrderHistoryItem[]>([]);
-  const [filter, setFilter] = useState<Filter>("all");
-  const [loading, setLoading] = useState(true);
-  const [authenticated, setAuthenticated] = useState(false);
-  const [error, setError] = useState("");
-
-  const loadOrders = useCallback(async () => {
-    setLoading(true);
-    setError("");
-
-    const token = sessionStorage.getItem(ACCOUNT_TOKEN_KEY);
-    if (!token) {
-      setAuthenticated(false);
-      setOrders([]);
-      setLoading(false);
-      return;
-    }
-
-    try {
-      const result = await getOrderHistory(token);
-      setAuthenticated(result.authenticated);
-      setOrders(result.orders);
-      if (!result.authenticated) setAccountToken(null);
-    } catch {
-      setError("Chưa thể tải lịch sử đơn hàng. Vui lòng thử lại.");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const [query, setQuery] = useState(initial);
+  const [result, setResult] = useState<Result | undefined>(undefined);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
-    void Promise.resolve().then(loadOrders);
-  }, [loadOrders]);
+    let active = true;
+    async function load() {
+      const token = sessionStorage.getItem(ACCOUNT_TOKEN_KEY);
+      const data = token ? await getOrderHistory(token, query.kind, query.status, query.page) : null;
+      if (!active) return;
+      if (token && !data) setAccountToken(null);
+      setResult(data);
+    }
+    function resetSession() {
+      active = false;
+      setResult(undefined);
+      setError(false);
+      setQuery({ ...initial });
+    }
+    window.addEventListener(ACCOUNT_TOKEN_CHANGE, resetSession);
+    void load().catch(() => { if (active) setError(true); });
+    return () => {
+      active = false;
+      window.removeEventListener(ACCOUNT_TOKEN_CHANGE, resetSession);
+    };
+  }, [query]);
 
-  const visibleOrders = useMemo(
-    () => filter === "all" ? orders : orders.filter((order) => getFilter(order.status) === filter),
-    [filter, orders],
-  );
+  function update(next: typeof initial) {
+    setResult(undefined);
+    setError(false);
+    setQuery({ ...next });
+  }
 
+  const filtered = query.kind !== "all" || !!query.status || query.page > 1;
+  const empty = result && !result.orders.length && !filtered;
   return (
     <main id="noi-dung" tabIndex={-1} className="order-history-main">
+      <nav className="order-history-breadcrumb" aria-label="Đường dẫn">
+        <Link href="/">Trang chủ</Link> / <Link href="/tai-khoan">Tài khoản</Link>
+      </nav>
       <div className="order-history-heading">
-        <div>
-          <p className="order-history-breadcrumb"><Link href="/">Trang chủ</Link><span aria-hidden="true">/</span>Tài khoản</p>
-          <h1>Lịch sử đơn hàng</h1>
-          <p className="order-history-lead">Theo dõi tình trạng các đơn hàng được đặt bằng email tài khoản của bạn.</p>
-        </div>
-        {authenticated && (
-          <Link className="order-history-shop-link" href="/tim-kiem">
-            Tiếp tục mua sắm <span aria-hidden="true">→</span>
-          </Link>
-        )}
+        <h1>Lịch sử đơn hàng</h1>
+        {result !== null && !empty && <Link href="/tim-kiem">Tiếp tục mua sắm <span aria-hidden="true">→</span></Link>}
       </div>
-
-      {!loading && !authenticated && !error ? (
-        <section className="order-history-message" aria-labelledby="order-history-login-title">
-          <div className="order-history-message-icon" aria-hidden="true">
-            <svg viewBox="0 0 48 48" fill="none">
-              <path d="M24 5 41 13v11c0 10.1-7.3 16.4-17 19C14.3 40.4 7 34.1 7 24V13l17-8Z" />
-              <path d="M18 23.5 22 27l8-8" />
-            </svg>
-          </div>
-          <h2 id="order-history-login-title">Đăng nhập để xem đơn hàng</h2>
-          <p>Lịch sử chỉ hiển thị những đơn hàng có email trùng với tài khoản đang đăng nhập.</p>
-          <Link href="/tai-khoan" className="order-history-primary">Đăng nhập tài khoản</Link>
+      {error ? (
+        <section className="order-history-message" role="alert">
+          <h2>Chưa tải được lịch sử đơn hàng</h2>
+          <p>Kiểm tra kết nối và thử lại.</p>
+          <button type="button" onClick={() => update(query)}>Thử lại</button>
         </section>
-      ) : loading ? (
-        <section className="order-history-loading" aria-label="Đang tải lịch sử đơn hàng" aria-busy="true">
-          <span /><span /><span />
-        </section>
-      ) : error ? (
-        <section className="order-history-message order-history-error" role="alert">
-          <h2>Không tải được lịch sử đơn hàng</h2>
-          <p>{error}</p>
-          <button type="button" className="order-history-primary" onClick={() => void loadOrders()}>Thử lại</button>
+      ) : result === null || empty ? (
+        <section className="order-history-message">
+          <svg width="56" height="56" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true">
+            <path d="m6 15 18-9 18 9v20L24 44 6 35V15Z M6 15l18 9 18-9M24 24v20M15 10l18 9" />
+          </svg>
+          {result === null ? <>
+            <h2>Đăng nhập để xem lịch sử</h2>
+            <p>Theo dõi đơn hàng và yêu cầu báo giá đã gửi từ tài khoản của bạn.</p>
+            <Link href="/tai-khoan?next=lich-su-don-hang">Đăng nhập</Link>
+          </> : <>
+            <h2>Bạn chưa có đơn hàng hoặc yêu cầu nào</h2>
+            <p>Đơn hàng và yêu cầu báo giá bạn gửi khi đăng nhập sẽ xuất hiện tại đây.</p>
+            <Link href="/tim-kiem">Khám phá sản phẩm</Link>
+          </>}
         </section>
       ) : (
-        <section className="order-history-content" aria-label="Các đơn hàng">
-          <div className="order-history-filters" role="group" aria-label="Lọc đơn hàng theo trạng thái">
-            {filterLabels.map((option) => (
-              <button
-                type="button"
-                key={option.value}
-                aria-pressed={filter === option.value}
-                onClick={() => setFilter(option.value)}
-              >
-                {option.label}
-              </button>
-            ))}
-          </div>
-
-          {orders.length === 0 ? (
-            <div className="order-history-empty">
-              <div className="order-history-empty-icon" aria-hidden="true">
-                <svg viewBox="0 0 48 48" fill="none">
-                  <path d="m6 15 18-9 18 9v20L24 44 6 35V15Z" />
-                  <path d="m6 15 18 9 18-9M24 24v20M15 10l18 9" />
-                </svg>
-              </div>
-              <h2>Bạn chưa có đơn hàng nào</h2>
-              <p>Khi đơn hàng được đặt bằng email tài khoản này, thông tin sẽ xuất hiện tại đây.</p>
-              <Link href="/tim-kiem" className="order-history-primary">Khám phá sản phẩm</Link>
-            </div>
-          ) : visibleOrders.length === 0 ? (
-            <div className="order-history-filter-empty">
-              <p>Không có đơn hàng phù hợp với trạng thái này.</p>
-              <button type="button" onClick={() => setFilter("all")}>Xem tất cả đơn hàng</button>
-            </div>
-          ) : (
-            <div className="order-history-list">
-              {visibleOrders.map((order) => (
-                <article className="order-history-row" key={order.orderCode}>
-                  <div className="order-history-order">
-                    <span className="order-history-order-label">Mã đơn hàng</span>
-                    <strong>{order.orderCode}</strong>
-                    <time dateTime={order.createdAt ?? undefined}>{formatDate(order.createdAt)}</time>
-                  </div>
-                  <div className="order-history-status">
-                    <span className={`order-history-status-dot status-${order.status}`} aria-hidden="true" />
-                    <span>{statusLabels[order.status]}</span>
-                  </div>
-                  <div className="order-history-summary">
-                    <span>{order.itemCount} sản phẩm</span>
-                    <strong>{formatCurrency(order.totalVnd)}</strong>
-                  </div>
-                </article>
+        <section className="order-history-content" aria-label="Đơn hàng và yêu cầu">
+          <div className="order-history-tools">
+            <div role="group" aria-label="Loại giao dịch">
+              {(Object.keys(kinds) as HistoryKind[]).map(kind => (
+                <button type="button" key={kind} aria-pressed={kind === query.kind}
+                  onClick={() => update({ ...initial, kind })}>{kinds[kind]}</button>
               ))}
             </div>
-          )}
+            <select aria-label="Lọc theo trạng thái" value={query.status}
+              onChange={event => update({ ...query, status: event.target.value, page: 1 })}>
+              <option value="">Tất cả trạng thái</option>
+              {Object.entries(labels).filter(([value]) => query.kind === "all" || value === "processing"
+                || requestStatuses.includes(value) === (query.kind === "request")).map(([value, label]) => (
+                <option key={value} value={value}>{label}</option>
+              ))}
+            </select>
+          </div>
+          {!result ? <p className="order-history-feedback" role="status">Đang tải lịch sử…</p>
+            : !result.orders.length ? (
+              <div className="order-history-feedback" role="status">
+                <p>Không có kết quả phù hợp.</p>
+                <button type="button" onClick={() => update(initial)}>Xem tất cả</button>
+              </div>
+            ) : (
+              <>
+                {result.orders.map(entry => <HistoryEntry key={entry.kind + entry.code} entry={entry} />)}
+                {(query.page > 1 || result.hasNext) && (
+                  <nav className="order-history-pages" aria-label="Phân trang">
+                    <button type="button" disabled={query.page === 1} onClick={() => update({ ...query, page: query.page - 1 })}>Trang trước</button>
+                    <span>Trang {query.page}</span>
+                    <button type="button" disabled={!result.hasNext} onClick={() => update({ ...query, page: query.page + 1 })}>Trang sau</button>
+                  </nav>
+                )}
+              </>
+            )}
         </section>
       )}
     </main>
