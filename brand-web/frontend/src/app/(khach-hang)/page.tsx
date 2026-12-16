@@ -18,6 +18,7 @@ import FormTuVan from "../form-tu-van";
 import GioiThieuDanKhue from "../gioi-thieu-dan-khue";
 import SanPhamNoiBat from "../san-pham-noi-bat";
 import ThuGonTrangChu from "../thu-gon-trang-chu";
+import "../danh-muc.css";
 import "../gioi-thieu-dan-khue.css";
 import "../trang-chu-cung-ung.css";
 
@@ -77,12 +78,6 @@ const giaiPhap = [
     subtitle: "Gom nhu cầu cho từng bộ phận", image: "/trang-chu-van-phong-pham.webp",
     description: "Giấy in, bút viết, bìa hồ sơ và dụng cụ cho các đợt mua sắm định kỳ.",
     groupOrder: ["giay", "but", "bia", "dung-cu"],
-  },
-  {
-    slug: "thiet-bi-vat-tu", sector: "thiet-bi-vat-tu", title: "Thiết bị vật tư", icon: "box",
-    subtitle: "Vật tư cho nhu cầu vận hành", image: "/khong-gian-thiet-bi.jpg",
-    description: "Thiết bị PCCC, bàn ghế và tủ kệ cho không gian làm việc.",
-    groupOrder: ["pccc", "ban-ghe", "tu-ke"],
   },
 ] as const satisfies ReadonlyArray<{
   slug: string; sector: string; title: string; icon: BieuTuongTrangChu;

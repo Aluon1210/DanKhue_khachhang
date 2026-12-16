@@ -5,10 +5,10 @@
 .tai-khoan-truy-cap {
   --truy-cap-nen: var(--brand-white);
   --truy-cap-hien: var(--brand-white);
-  --truy-cap-chu: var(--brand-primary);
-  --truy-cap-chu-phu: var(--brand-primary);
+  --truy-cap-chu: var(--brand-ink);
+  --truy-cap-chu-phu: var(--brand-muted);
   --truy-cap-duong: var(--brand-white);
-  --truy-cap-link: var(--dk-xanh-chu-dao);
+  --truy-cap-link: var(--brand-ink);
   --truy-cap-nut: var(--dk-xanh-chu-dao);
   --truy-cap-nut-hover: var(--dk-site-blue);
   --truy-cap-chu-nut: var(--brand-white);
@@ -17,7 +17,7 @@
   --ux-surface-2: var(--brand-white);
   --ux-ink: var(--truy-cap-chu);
   --ux-ink-2: var(--truy-cap-chu-phu);
-  --ux-ink-3: var(--brand-primary);
+  --ux-ink-3: var(--brand-muted);
   --ux-line-2: var(--brand-border);
   --ux-accent: var(--brand-primary);
   --ux-accent-soft: var(--brand-white);
@@ -131,7 +131,7 @@
 
 .truy-cap-khung h1 {
   margin: 0 0 10px;
-  font-size: 2.75rem;
+  font-size: var(--co-chu-tieu-de-trang);
   font-weight: 700;
   line-height: 1.18;
   letter-spacing: -0.036em;
@@ -200,7 +200,7 @@
   transform: translateY(-10px) scale(.86);
 }
 
-.u403-f:focus-within label { color: var(--ux-accent); }
+.u403-f:focus-within label { color: var(--ux-ink); }
 
 .u403-in {
   position: absolute;
@@ -432,14 +432,14 @@
 
 .truy-cap-tieu-de-anh {
   margin: 0;
-  font-size: clamp(2.125rem, 4.15vw, 4rem);
+  font-size: var(--co-chu-banner);
   font-weight: 450;
   line-height: 1.08;
   letter-spacing: -0.04em;
 }
 
 .truy-cap-tieu-de-anh strong {
-  color: var(--dk-xanh-chu-dao);
+  color: var(--brand-ink);
   font-weight: 450;
 }
 
@@ -492,7 +492,6 @@
 }
 
 @media (max-width: 530px) {
-  .truy-cap-khung h1 { font-size: 2rem; }
   .truy-cap-noi-dung { align-items: start; }
   .truy-cap-hang { grid-template-columns: 1fr; }
 }

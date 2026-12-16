@@ -41,7 +41,7 @@ export default function ChuyenDongKhiCuon({ children }: { children: ReactNode })
         delay = item.parentElement === previousParent ? Math.min(delay + 55, 165) : 0;
         previousParent = item.parentElement;
         const animation = item.animate(
-          [{ opacity: 0.2, translate: "0 18px" }, { opacity: 1, translate: "0 0" }],
+          [{ translate: "0 18px" }, { translate: "0 0" }],
           { duration: 780, delay, easing: "cubic-bezier(.22, .75, .25, 1)", fill: "backwards" },
         );
         active.add(animation);

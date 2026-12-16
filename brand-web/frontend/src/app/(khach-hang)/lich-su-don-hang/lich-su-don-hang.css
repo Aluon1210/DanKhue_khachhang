@@ -1,11 +1,11 @@
 .order-history-page {
-  --quiet: rgb(var(--brand-primary-rgb) / .75);
+  --quiet: var(--brand-muted);
   --line: rgb(var(--brand-primary-rgb) / .14);
   --tint: rgb(var(--brand-primary-rgb) / .055);
   --history-columns: minmax(0, 1.55fr) minmax(130px, 1.05fr) minmax(116px, .85fr) minmax(125px, 1fr) minmax(108px, .8fr) 20px;
   --history-inset: 24px;
   --history-column-gap: 16px;
-  color: var(--brand-primary);
+  color: var(--brand-ink);
   background: rgb(var(--brand-primary-rgb) / .032);
   min-height: 70vh;
   font: 450 14px/1.55 "Be Vietnam Pro", sans-serif;
@@ -20,7 +20,7 @@
 .order-history-breadcrumb { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--quiet); }
 .order-history-breadcrumb a, .order-history-heading a { display: inline-flex; align-items: center; min-height: 44px; gap: 12px; }
 .order-history-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; margin: 6px 0 24px; }
-.order-history-heading h1 { font-size: clamp(26px, 3vw, 34px); font-weight: 700; letter-spacing: -.025em; line-height: 1.3; }
+.order-history-heading h1 { font-size: var(--co-chu-tieu-de-trang); font-weight: 700; letter-spacing: -.025em; line-height: 1.3; }
 .order-history-heading a { font-weight: 600; }
 .order-history-heading a:hover, .order-history-breadcrumb a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .order-history-tools, .order-history-feedback, .order-history-message {

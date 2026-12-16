@@ -6,7 +6,7 @@
 .trang-chu :is(a,button,summary):focus-visible{outline:3px solid var(--dong);outline-offset:5px}
 .trang-chu .container{padding:0}
 .trang-chu .section{padding:112px 0}
-.trang-chu .section h2,.trang-chu .contact h2{font-family:inherit;font-size:clamp(34px,3.8vw,58px);font-weight:450;line-height:1.22;letter-spacing:-.035em;text-wrap:balance}
+.trang-chu .section h2,.trang-chu .contact h2{font-family:inherit;font-size:var(--co-chu-tieu-de-muc);font-weight:450;line-height:1.22;letter-spacing:-.035em;text-wrap:balance}
 .trang-chu h3{font-weight:450;letter-spacing:-.02em}
 .trang-chu .text-link{font-size:14px;font-weight:700;min-height:44px;border-color:currentColor}
 .trang-chu .section-heading{align-items:end;margin-bottom:54px;gap:50px}
@@ -23,7 +23,7 @@
 .trang-chu .brand small{font-size:9px;letter-spacing:.16em;font-weight:450;margin-top:10px}
 .lien-ket-may-tinh{display:flex;gap:28px;align-items:center;font-size:14px}
 .lien-ket-may-tinh a{padding:15px 0;transition:color .2s}
-.lien-ket-may-tinh a:hover{color:var(--dong)}
+.lien-ket-may-tinh a:hover{color:var(--brand-white)}
 .lien-he-dau-trang{min-height:46px;padding:10px 19px;border:1px solid rgb(var(--brand-white-rgb) / 0.502);font-size:14px;transition:background .2s}
 .lien-he-dau-trang:hover{background:var(--brand-white);color:var(--nen-sau)}
 .nut-menu{display:none;width:46px;height:46px;align-items:center;justify-content:center;border:1px solid rgb(var(--brand-white-rgb) / 0.502);color:var(--brand-white);background:transparent}
@@ -41,7 +41,7 @@
 .khong-gian-mo-dau .hero-product-label{right:12px;bottom:20px;color:var(--brand-white)}
 @media(max-width:700px){.khong-gian-mo-dau .hero-product{right:4%;top:440px;width:180px;height:180px;transform:none}.khong-gian-mo-dau .hero-product-label{bottom:0}}
 .noi-dung-mo-dau{padding-top:225px!important;flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-bottom:65px!important}
-.noi-dung-mo-dau h1{font-size:clamp(54px,6.45vw,94px);font-weight:450;line-height:1.17;letter-spacing:-.04em;margin:0 0 30px;text-wrap:balance}
+.noi-dung-mo-dau h1{font-size:var(--co-chu-banner);font-weight:450;line-height:1.17;letter-spacing:-.04em;margin:0 0 30px;text-wrap:balance}
 .noi-dung-mo-dau h1 span{color:var(--xanh-suong)}
 .noi-dung-mo-dau>p{font-size:19px;line-height:1.8;color:var(--brand-white);margin:0 0 34px;max-width:520px}
 .hanh-dong-mo-dau{display:flex;align-items:center;gap:32px;flex-wrap:wrap}
@@ -109,7 +109,7 @@
 .trang-chu .support-grid>div,.trang-chu .about-grid>div{width:auto;margin:0;padding:0}
 .trang-chu .steps>div{grid-template-columns:40px 1fr;padding:28px 0}
 .trang-chu .steps>div:first-child{padding-top:0}
-.trang-chu .steps span{font-size:15px;color:var(--brand-primary)}
+.trang-chu .steps span{font-size:15px;color:var(--brand-ink)}
 .trang-chu .steps h3{font-size:22px;line-height:1.45}
 .trang-chu .steps p{font-size:15px}
 .trang-chu .request-guide .section-heading{margin-bottom:0}
@@ -134,7 +134,7 @@
 .trang-chu .faq summary{font-size:16px;font-weight:450;min-height:88px}
 .trang-chu .faq details p{font-size:15px}
 .trang-chu .contact{background:var(--nen-dam);padding:90px 0}
-.trang-chu .contact h2{font-size:clamp(38px,4.5vw,66px);line-height:1.2}
+.trang-chu .contact h2{font-size:var(--co-chu-tieu-de-muc);line-height:1.2}
 .trang-chu .contact .button{background:var(--dong);color:var(--brand-white)}
 .trang-chu footer{background:var(--nen-sau);padding:56px 0;font-size:13px}
 .trang-chu .footer-inner{gap:45px;display:grid;grid-template-columns:1fr 1.4fr auto}
@@ -145,8 +145,8 @@
 @media(max-width:1150px){.lien-ket-may-tinh{gap:18px;font-size:12px}.thanh-dieu-huong{gap:20px}.trang-chu .brand{font-size:20px}.lien-he-dau-trang{font-size:12px;padding:10px 14px}.trang-chu .field-feature-image{height:370px}.trang-chu .support-grid,.trang-chu .about-grid{gap:50px}.gioi-thieu-luoi{gap:60px}.trang-chu .featured-links{flex-wrap:wrap;gap:0}.trang-chu .about-points>div{grid-template-columns:1fr;gap:4px}}
 .trang-chu .footer-inner>a svg{margin-left:8px;vertical-align:middle}
 @media(max-width:950px){.menu-di-dong:not([hidden]){display:block}.lien-ket-may-tinh{display:none}.nut-menu{display:flex}.lien-he-dau-trang{margin-left:auto;font-size:14px}.thanh-dieu-huong{min-height:88px}.noi-dung-mo-dau{padding-top:170px!important}.khong-gian-mo-dau{min-height:760px;height:90svh}.trang-chu .section{padding:80px 0}.trang-chu .field-list{gap:45px 28px}.trang-chu .field-feature-image,.trang-chu .field-feature:nth-child(even) .field-feature-image{height:340px}.trang-chu .field-feature:nth-child(even){margin-top:70px}.trang-chu .field-feature-copy h3{font-size:26px}.loi-vao-linh-vuc a{font-size:14px;padding:14px;text-align:center}.trang-chu .section-heading{gap:30px}.trang-chu .section-heading>p{max-width:340px}.gioi-thieu-luoi p{font-size:18px}.trang-chu .featured-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.trang-chu .quote-options,.trang-chu .quote-contact{gap:38px}.trang-chu .faq-grid{gap:40px}.trang-chu .footer-inner{grid-template-columns:1fr 1.4fr}.trang-chu .footer-inner>a{justify-self:start}}
-@media(max-width:700px){.trang-chu .section{padding:66px 0}.thanh-dieu-huong{min-height:82px;gap:12px}.trang-chu .brand{font-size:18px;gap:9px}.trang-chu .brand-symbol{width:38px;height:42px;font-size:20px}.trang-chu .brand small{font-size:7px;letter-spacing:.1em;margin-top:7px}.lien-he-dau-trang{padding:8px 10px;font-size:11px;min-height:44px;display:flex;align-items:center}.nut-menu{width:44px;height:44px;flex:none}.khong-gian-mo-dau{height:auto;min-height:740px}.noi-dung-mo-dau{padding-top:162px!important;padding-bottom:48px!important;justify-content:flex-start}.noi-dung-mo-dau h1{font-size:clamp(38px,8.8vw,60px);line-height:1.25;letter-spacing:-.035em;margin-bottom:25px}.noi-dung-mo-dau>p{font-size:16px;max-width:330px;line-height:1.85;margin-bottom:28px}.hanh-dong-mo-dau{gap:14px;flex-direction:column;align-items:flex-start}.nut-chinh{min-height:54px;padding:15px 22px}.nut-tren-anh{font-size:13px;min-height:44px}.lop-phu-anh{background:linear-gradient(90deg,rgb(var(--brand-primary-rgb) / 0.85),rgb(var(--brand-primary-rgb) / 0.3)),linear-gradient(0deg,rgb(var(--brand-primary-rgb) / 0.88),transparent 80%)}.chan-anh{align-items:end;padding-bottom:16px!important;gap:10px}.goi-y-cuon span{display:none}.bo-chon-anh{flex-direction:column;gap:0;align-items:flex-end}.bo-chon-anh p{font-size:12px}.loi-vao-linh-vuc>.container{width:100%;grid-template-columns:1fr}.loi-vao-linh-vuc a{min-height:50px;border:0;border-bottom:1px solid rgb(var(--brand-white-rgb) / 0.149);justify-content:flex-start;padding:12px 20px;font-size:14px}.loi-vao-linh-vuc a:first-child{border-left:0}.loi-vao-linh-vuc a:last-child{border-bottom:0}.gioi-thieu-luoi{grid-template-columns:1fr;gap:26px}.trang-chu .section h2{font-size:34px}.gioi-thieu-luoi p{font-size:17px}.trang-chu .section-heading{align-items:flex-start;flex-direction:column;gap:22px;margin-bottom:34px}.trang-chu .section-heading>p{max-width:none;font-size:15px}.trang-chu .field-list{grid-template-columns:1fr;gap:44px}.trang-chu .field-feature:nth-child(even){margin-top:0}.trang-chu .field-feature-image,.trang-chu .field-feature:nth-child(even) .field-feature-image{height:360px}.trang-chu .field-feature-copy{padding-top:23px}.trang-chu .field-feature-copy h3{font-size:27px}.trang-chu .field-feature-copy>p{font-size:15px}.trang-chu .field-feature-copy .field-guidance{font-size:14px}.trang-chu .field-tags li{font-size:12px}.trang-chu .featured-grid{grid-template-columns:1fr 1fr;gap:30px 18px}.trang-chu .featured-image{aspect-ratio:1}.trang-chu .featured-image img{padding:12px}.trang-chu .featured-copy h3{font-size:18px;line-height:1.5}.trang-chu .featured-copy p{font-size:14px;min-height:0}.trang-chu .featured-links{flex-direction:column;align-items:start}.trang-chu .featured-links .text-link{font-size:12px}.trang-chu .source-link{font-size:11px}.trang-chu .quote-start .section-heading{margin-bottom:34px}.trang-chu .quote-options,.trang-chu .quote-contact{grid-template-columns:1fr;gap:38px}.trang-chu .quote-options h3{font-size:23px}.trang-chu .quote-options p{font-size:15px}.trang-chu .quote-contact{margin-top:36px}.trang-chu .support-grid,.trang-chu .about-grid{grid-template-columns:1fr;gap:40px}.trang-chu .scenario{align-items:flex-start;flex-direction:column;gap:12px}.trang-chu .scenario h3{font-size:22px}.trang-chu .scenario p{font-size:15px}.trang-chu .about-photo{height:400px;margin-top:30px}.trang-chu .about .about-lead{font-size:22px}.trang-chu .advice-list article{grid-template-columns:1fr;gap:12px;padding:28px 0}.trang-chu .advice-field{order:1;font-size:13px}.trang-chu .advice-list h3{font-size:23px}.trang-chu .faq-grid{grid-template-columns:1fr;gap:32px}.trang-chu .faq summary{font-size:15px;min-height:78px}.trang-chu .contact{padding:64px 0}.trang-chu .contact-inner{align-items:flex-start;gap:30px}.trang-chu .contact h2{font-size:38px}.trang-chu .footer-inner{grid-template-columns:1fr;gap:22px}.trang-chu footer{padding:42px 0}}
-@media(max-width:370px){.lien-he-dau-trang{font-size:10px;padding:8px}.trang-chu .brand{font-size:16px}.trang-chu .brand-symbol{width:32px}.thanh-dieu-huong{gap:8px}.trang-chu .featured-grid{grid-template-columns:1fr}.trang-chu .featured-image{aspect-ratio:1.5}.noi-dung-mo-dau h1{font-size:36px}}
+@media(max-width:700px){.trang-chu .section{padding:66px 0}.thanh-dieu-huong{min-height:82px;gap:12px}.trang-chu .brand{font-size:18px;gap:9px}.trang-chu .brand-symbol{width:38px;height:42px;font-size:20px}.trang-chu .brand small{font-size:7px;letter-spacing:.1em;margin-top:7px}.lien-he-dau-trang{padding:8px 10px;font-size:11px;min-height:44px;display:flex;align-items:center}.nut-menu{width:44px;height:44px;flex:none}.khong-gian-mo-dau{height:auto;min-height:740px}.noi-dung-mo-dau{padding-top:162px!important;padding-bottom:48px!important;justify-content:flex-start}.noi-dung-mo-dau h1{line-height:1.25;letter-spacing:-.035em;margin-bottom:25px}.noi-dung-mo-dau>p{font-size:16px;max-width:330px;line-height:1.85;margin-bottom:28px}.hanh-dong-mo-dau{gap:14px;flex-direction:column;align-items:flex-start}.nut-chinh{min-height:54px;padding:15px 22px}.nut-tren-anh{font-size:13px;min-height:44px}.lop-phu-anh{background:linear-gradient(90deg,rgb(var(--brand-primary-rgb) / 0.85),rgb(var(--brand-primary-rgb) / 0.3)),linear-gradient(0deg,rgb(var(--brand-primary-rgb) / 0.88),transparent 80%)}.chan-anh{align-items:end;padding-bottom:16px!important;gap:10px}.goi-y-cuon span{display:none}.bo-chon-anh{flex-direction:column;gap:0;align-items:flex-end}.bo-chon-anh p{font-size:12px}.loi-vao-linh-vuc>.container{width:100%;grid-template-columns:1fr}.loi-vao-linh-vuc a{min-height:50px;border:0;border-bottom:1px solid rgb(var(--brand-white-rgb) / 0.149);justify-content:flex-start;padding:12px 20px;font-size:14px}.loi-vao-linh-vuc a:first-child{border-left:0}.loi-vao-linh-vuc a:last-child{border-bottom:0}.gioi-thieu-luoi{grid-template-columns:1fr;gap:26px}.trang-chu .section h2{font-size:var(--co-chu-tieu-de-muc)}.gioi-thieu-luoi p{font-size:17px}.trang-chu .section-heading{align-items:flex-start;flex-direction:column;gap:22px;margin-bottom:34px}.trang-chu .section-heading>p{max-width:none;font-size:15px}.trang-chu .field-list{grid-template-columns:1fr;gap:44px}.trang-chu .field-feature:nth-child(even){margin-top:0}.trang-chu .field-feature-image,.trang-chu .field-feature:nth-child(even) .field-feature-image{height:360px}.trang-chu .field-feature-copy{padding-top:23px}.trang-chu .field-feature-copy h3{font-size:27px}.trang-chu .field-feature-copy>p{font-size:15px}.trang-chu .field-feature-copy .field-guidance{font-size:14px}.trang-chu .field-tags li{font-size:12px}.trang-chu .featured-grid{grid-template-columns:1fr 1fr;gap:30px 18px}.trang-chu .featured-image{aspect-ratio:1}.trang-chu .featured-image img{padding:12px}.trang-chu .featured-copy h3{font-size:18px;line-height:1.5}.trang-chu .featured-copy p{font-size:14px;min-height:0}.trang-chu .featured-links{flex-direction:column;align-items:start}.trang-chu .featured-links .text-link{font-size:12px}.trang-chu .source-link{font-size:11px}.trang-chu .quote-start .section-heading{margin-bottom:34px}.trang-chu .quote-options,.trang-chu .quote-contact{grid-template-columns:1fr;gap:38px}.trang-chu .quote-options h3{font-size:23px}.trang-chu .quote-options p{font-size:15px}.trang-chu .quote-contact{margin-top:36px}.trang-chu .support-grid,.trang-chu .about-grid{grid-template-columns:1fr;gap:40px}.trang-chu .scenario{align-items:flex-start;flex-direction:column;gap:12px}.trang-chu .scenario h3{font-size:22px}.trang-chu .scenario p{font-size:15px}.trang-chu .about-photo{height:400px;margin-top:30px}.trang-chu .about .about-lead{font-size:22px}.trang-chu .advice-list article{grid-template-columns:1fr;gap:12px;padding:28px 0}.trang-chu .advice-field{order:1;font-size:13px}.trang-chu .advice-list h3{font-size:23px}.trang-chu .faq-grid{grid-template-columns:1fr;gap:32px}.trang-chu .faq summary{font-size:15px;min-height:78px}.trang-chu .contact{padding:64px 0}.trang-chu .contact-inner{align-items:flex-start;gap:30px}.trang-chu .footer-inner{grid-template-columns:1fr;gap:22px}.trang-chu footer{padding:42px 0}}
+@media(max-width:370px){.lien-he-dau-trang{font-size:10px;padding:8px}.trang-chu .brand{font-size:16px}.trang-chu .brand-symbol{width:32px}.thanh-dieu-huong{gap:8px}.trang-chu .featured-grid{grid-template-columns:1fr}.trang-chu .featured-image{aspect-ratio:1.5}}
 /* Những tình huống mua sắm được kể bằng ảnh thật và hướng dẫn cụ thể. */
 .trang-chu .shopping-scenarios{background:var(--brand-white)}
 .trang-chu .scenario-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
@@ -157,8 +157,8 @@
 .trang-chu .scenario:hover .scenario-image img{transform:scale(1.035)}
 .trang-chu .scenario-copy{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:28px}
 .trang-chu .scenario-copy h3{font-size:22px;line-height:1.4;margin:0 0 14px}
-.trang-chu .scenario-copy p{font-size:15px;line-height:1.75;color:var(--brand-primary);margin:0 0 18px}
-.trang-chu .scenario-copy>span{font-size:13px;line-height:1.6;color:var(--brand-primary);margin-bottom:16px}
+.trang-chu .scenario-copy p{font-size:15px;line-height:1.75;color:var(--brand-muted);margin:0 0 18px}
+.trang-chu .scenario-copy>span{font-size:13px;line-height:1.6;color:var(--brand-ink);margin-bottom:16px}
 .trang-chu .scenario-copy .text-link{margin-top:auto}
 .trang-chu .dong-phuc-story{background:var(--brand-white)}
 .dong-phuc-luoi{display:grid;grid-template-columns:1.1fr 1fr;gap:0;align-items:stretch}
@@ -166,10 +166,10 @@
 .dong-phuc-anh img{object-fit:cover}
 .dong-phuc-noi-dung{background:var(--brand-white);padding:clamp(32px,5vw,76px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
 .dong-phuc-noi-dung h2{margin:0 0 24px}
-.dong-phuc-noi-dung p{font-size:17px;line-height:1.8;max-width:40ch;color:var(--brand-primary)}
-.dong-phuc-noi-dung ul{padding-left:20px;margin:12px 0 22px;color:var(--brand-primary);line-height:1.8}
+.dong-phuc-noi-dung p{font-size:17px;line-height:1.8;max-width:40ch;color:var(--brand-muted)}
+.dong-phuc-noi-dung ul{padding-left:20px;margin:12px 0 22px;color:var(--brand-ink);line-height:1.8}
 .dong-phuc-noi-dung li+li{margin-top:8px}
-.dong-phuc-nguon{font-size:13px;color:var(--brand-primary);text-decoration:underline;text-underline-offset:4px;margin-top:12px}
+.dong-phuc-nguon{font-size:13px;color:var(--brand-ink);text-decoration:underline;text-underline-offset:4px;margin-top:12px}
 @media(max-width:950px){.trang-chu .scenario-list{gap:16px}.trang-chu .scenario-copy{padding:22px}.dong-phuc-anh{min-height:440px}}
 @media(max-width:700px){.trang-chu .scenario-list{grid-template-columns:1fr;gap:20px}.trang-chu .scenario-image{aspect-ratio:1.65}.trang-chu .scenario-copy{padding:24px}.dong-phuc-luoi{grid-template-columns:1fr}.dong-phuc-anh{min-height:300px}.dong-phuc-noi-dung{padding:32px 24px}.dong-phuc-noi-dung p{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.trang-chu .scenario:hover .scenario-image img{transform:none}}
@@ -211,22 +211,22 @@
 .anh-khong-gian{left:48%;bottom:84px}
 .lop-phu-anh{left:48%;bottom:84px;background:linear-gradient(90deg,var(--brand-primary) 0%,rgb(var(--brand-primary-rgb) / 0.18) 32%,rgb(var(--brand-primary-rgb) / 0.08) 100%)}
 .noi-dung-mo-dau{min-height:585px;padding-top:160px!important;padding-bottom:90px!important;justify-content:center}
-.noi-dung-mo-dau h1{font-size:clamp(46px,5vw,72px);line-height:1.16;font-weight:700;max-width:690px}
+.noi-dung-mo-dau h1{font-size:var(--co-chu-banner);line-height:1.16;font-weight:700;max-width:690px}
 .noi-dung-mo-dau h1 span{color:var(--brand-white)}
 .noi-dung-mo-dau>p{max-width:460px;font-size:17px;color:var(--brand-white)}
 .nut-chinh{background:var(--brand-primary);color:var(--brand-white)}
 .nut-chinh:hover{background:var(--brand-primary)}
 .nut-tren-anh{border:1px solid var(--brand-border);padding:12px 20px;text-decoration:none}
-.nut-tren-anh:hover{background:var(--brand-white);color:var(--brand-primary)}
+.nut-tren-anh:hover{background:var(--brand-white);color:var(--brand-ink)}
 .chan-anh{position:absolute;right:0;bottom:94px;left:0;pointer-events:none}
 .chan-anh .goi-y-cuon,.chan-anh .bo-chon-anh{pointer-events:auto}
-.loi-vao-linh-vuc{background:var(--brand-white);color:var(--brand-primary);border:0}
+.loi-vao-linh-vuc{background:var(--brand-white);color:var(--brand-ink);border:0}
 .loi-vao-linh-vuc a{min-height:84px;font-weight:700;border-color:var(--brand-border);justify-content:flex-start;padding:20px 28px}
 .loi-vao-linh-vuc a:first-child{border-color:var(--brand-border)}
 .loi-vao-linh-vuc a:hover{background:var(--brand-white)}
-.trang-chu .diem-noi-bat{background:var(--brand-white);color:var(--brand-primary)}
-.trang-chu .diem-noi-bat-luoi a{color:var(--brand-primary);border-color:var(--brand-border)}
-.trang-chu .diem-noi-bat-luoi span{color:var(--brand-primary)}
+.trang-chu .diem-noi-bat{background:var(--brand-white);color:var(--brand-ink)}
+.trang-chu .diem-noi-bat-luoi a{color:var(--brand-ink);border-color:var(--brand-border)}
+.trang-chu .diem-noi-bat-luoi span{color:var(--brand-ink)}
 .trang-chu .diem-noi-bat-luoi a:hover{background:var(--brand-white)}
 .trang-chu .gioi-thieu-moi{padding:70px 0}
 .trang-chu .section h2,.trang-chu .contact h2{font-weight:700;letter-spacing:-.025em}
@@ -246,14 +246,14 @@
 .trang-chu .quote-list-callout h3{font-weight:700}
 .trang-chu .button-orange,.trang-chu .contact .button{background:var(--brand-primary);color:var(--brand-white)}
 @media(max-width:1150px){.trang-chu .field-list{grid-template-columns:repeat(2,minmax(0,1fr))}.trang-chu .field-feature:nth-child(even){margin:0}.trang-chu .field-feature-image,.trang-chu .field-feature:nth-child(even) .field-feature-image{height:auto}}
-@media(max-width:950px){.khong-gian-mo-dau{height:auto;min-height:650px}.noi-dung-mo-dau{min-height:560px;padding-top:150px!important}.noi-dung-mo-dau h1{font-size:clamp(42px,6vw,60px)}.chan-anh{bottom:94px}.loi-vao-linh-vuc a{text-align:left}}
-@media(max-width:700px){.khong-gian-mo-dau{min-height:0}.anh-khong-gian{left:0;top:0;bottom:150px}.lop-phu-anh{left:0;bottom:150px;background:linear-gradient(90deg,rgb(var(--brand-primary-rgb) / 0.94),rgb(var(--brand-primary-rgb) / 0.54)),linear-gradient(0deg,rgb(var(--brand-primary-rgb) / 0.85),transparent)}.noi-dung-mo-dau{min-height:590px;padding-top:210px!important;padding-bottom:95px!important}.noi-dung-mo-dau h1{font-size:clamp(37px,9vw,52px);line-height:1.18}.noi-dung-mo-dau>p{font-size:16px}.hanh-dong-mo-dau{gap:12px}.chan-anh{bottom:154px}.loi-vao-linh-vuc>.container{grid-template-columns:1fr}.loi-vao-linh-vuc a{min-height:50px;border:0;border-bottom:1px solid var(--brand-border);padding:12px 20px}.trang-chu .diem-noi-bat-luoi a{border-color:var(--brand-border)}.trang-chu .field-list{grid-template-columns:1fr;gap:20px}.trang-chu .field-feature-image,.trang-chu .field-feature:nth-child(even) .field-feature-image{height:auto;aspect-ratio:1.6}.trang-chu .field-feature-copy{padding:22px}.trang-chu .gioi-thieu-moi{padding:55px 0}}
+@media(max-width:950px){.khong-gian-mo-dau{height:auto;min-height:650px}.noi-dung-mo-dau{min-height:560px;padding-top:150px!important}.chan-anh{bottom:94px}.loi-vao-linh-vuc a{text-align:left}}
+@media(max-width:700px){.khong-gian-mo-dau{min-height:0}.anh-khong-gian{left:0;top:0;bottom:150px}.lop-phu-anh{left:0;bottom:150px;background:linear-gradient(90deg,rgb(var(--brand-primary-rgb) / 0.94),rgb(var(--brand-primary-rgb) / 0.54)),linear-gradient(0deg,rgb(var(--brand-primary-rgb) / 0.85),transparent)}.noi-dung-mo-dau{min-height:590px;padding-top:210px!important;padding-bottom:95px!important}.noi-dung-mo-dau h1{line-height:1.18}.noi-dung-mo-dau>p{font-size:16px}.hanh-dong-mo-dau{gap:12px}.chan-anh{bottom:154px}.loi-vao-linh-vuc>.container{grid-template-columns:1fr}.loi-vao-linh-vuc a{min-height:50px;border:0;border-bottom:1px solid var(--brand-border);padding:12px 20px}.trang-chu .diem-noi-bat-luoi a{border-color:var(--brand-border)}.trang-chu .field-list{grid-template-columns:1fr;gap:20px}.trang-chu .field-feature-image,.trang-chu .field-feature:nth-child(even) .field-feature-image{height:auto;aspect-ratio:1.6}.trang-chu .field-feature-copy{padding:22px}.trang-chu .gioi-thieu-moi{padding:55px 0}}
 
 /* Thẻ và nút Bootstrap dùng bảng màu Đan Khuê; lưới tự đổi cột theo kích thước màn hình. */
 .trang-chu .featured-item.card{overflow:hidden;border:1px solid var(--brand-border);border-radius:8px;background:var(--brand-white)}
 .trang-chu .featured-item .featured-copy{padding:24px}
 .trang-chu .featured-item .featured-links{padding-top:18px;gap:12px;flex-wrap:wrap}
-.trang-chu .featured-item .btn-outline-primary{--bs-btn-color:var(--brand-primary);--bs-btn-border-color:var(--brand-primary);--bs-btn-hover-color:var(--brand-white);--bs-btn-hover-bg:var(--brand-primary);--bs-btn-hover-border-color:var(--brand-primary);--bs-btn-active-bg:var(--brand-primary);--bs-btn-active-border-color:var(--brand-primary);min-height:44px;display:inline-flex;align-items:center;font-size:13px;font-weight:700}
+.trang-chu .featured-item .btn-outline-primary{--bs-btn-color:var(--brand-ink);--bs-btn-border-color:var(--brand-primary);--bs-btn-hover-color:var(--brand-white);--bs-btn-hover-bg:var(--brand-primary);--bs-btn-hover-border-color:var(--brand-primary);--bs-btn-active-bg:var(--brand-primary);--bs-btn-active-border-color:var(--brand-primary);min-height:44px;display:inline-flex;align-items:center;font-size:13px;font-weight:700}
 .trang-chu .hanh-dong-mo-dau .btn{border-radius:6px}
 
 /* Bố cục mới: mở bằng ảnh trưng bày toàn khung, sau đó đưa bốn lối mua sắm lên trước. */
@@ -264,14 +264,14 @@
 .anh-khong-gian{inset:0 0 86px 0;left:0}
 .lop-phu-anh{inset:0 0 86px 0;left:0;background:linear-gradient(90deg,rgb(var(--brand-primary-rgb) / 0.88),rgb(var(--brand-primary-rgb) / 0.48) 48%,rgb(var(--brand-primary-rgb) / 0.06)),linear-gradient(0deg,rgb(var(--brand-primary-rgb) / 0.45),transparent 55%)}
 .noi-dung-mo-dau{min-height:0;margin:0 auto;padding:0 0 160px!important;justify-content:flex-end;position:relative;z-index:1}
-.noi-dung-mo-dau h1{font-size:clamp(54px,7vw,92px);line-height:1.04;letter-spacing:-.045em;font-weight:450;max-width:850px}
+.noi-dung-mo-dau h1{font-size:var(--co-chu-banner);line-height:1.04;letter-spacing:-.045em;font-weight:450;max-width:850px}
 .noi-dung-mo-dau h1 span{color:var(--brand-white)}
 .noi-dung-mo-dau>p{font-size:18px;max-width:520px}
 .chan-anh{bottom:116px;z-index:2}
 .loi-vao-linh-vuc{position:relative;z-index:2}
 .loi-vao-linh-vuc>.container{width:100%;max-width:none;display:grid;grid-template-columns:repeat(4,1fr)}
 .loi-vao-linh-vuc a{min-height:86px;padding:18px 28px;border-right:1px solid var(--brand-border)}
-.loi-vao-linh-vuc a::after{content:'↗';margin-left:auto;color:var(--brand-primary);font-size:20px}
+.loi-vao-linh-vuc a::after{content:'↗';margin-left:auto;color:var(--brand-ink);font-size:20px}
 .trang-chu .diem-noi-bat{background:var(--brand-primary);color:var(--brand-white)}
 .trang-chu .diem-noi-bat-luoi a{color:var(--brand-white);border-color:rgb(var(--brand-white-rgb) / 0.208)}
 .trang-chu .diem-noi-bat-luoi span{color:var(--brand-white)}
@@ -282,18 +282,18 @@
 .trang-chu .field-feature-copy{padding:clamp(22px,3vw,42px)}
 .trang-chu .field-feature-copy h3{font-size:clamp(22px,2.3vw,30px)}
 @media(max-width:950px){.khong-gian-mo-dau{min-height:740px;height:90svh}.noi-dung-mo-dau{padding-bottom:150px!important}.loi-vao-linh-vuc>.container{grid-template-columns:repeat(2,1fr)}.loi-vao-linh-vuc a{min-height:64px}.trang-chu .field-feature,.trang-chu .field-feature:nth-child(even){grid-template-columns:1fr}.trang-chu .field-feature-image,.trang-chu .field-feature:nth-child(even) .field-feature-image{aspect-ratio:1.7;min-height:0}}
-@media(max-width:700px){.khong-gian-mo-dau{height:auto;min-height:790px}.anh-khong-gian,.lop-phu-anh{bottom:128px}.lop-phu-anh{background:linear-gradient(90deg,rgb(var(--brand-primary-rgb) / 0.8),rgb(var(--brand-primary-rgb) / 0.22)),linear-gradient(0deg,rgb(var(--brand-primary-rgb) / 0.7),transparent 70%)}.noi-dung-mo-dau{min-height:620px;padding:0 0 190px!important;justify-content:flex-end}.noi-dung-mo-dau h1{font-size:clamp(42px,11vw,58px);line-height:1.1}.noi-dung-mo-dau>p{font-size:16px}.chan-anh{bottom:132px}.loi-vao-linh-vuc>.container{grid-template-columns:1fr 1fr}.loi-vao-linh-vuc a{font-size:12px;padding:12px;min-height:58px}.loi-vao-linh-vuc a::after{font-size:16px}.trang-chu .field-list{grid-template-columns:1fr}.trang-chu .field-feature-image,.trang-chu .field-feature:nth-child(even) .field-feature-image{aspect-ratio:1.5}.trang-chu .diem-noi-bat-luoi{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.khong-gian-mo-dau{height:auto;min-height:790px}.anh-khong-gian,.lop-phu-anh{bottom:128px}.lop-phu-anh{background:linear-gradient(90deg,rgb(var(--brand-primary-rgb) / 0.8),rgb(var(--brand-primary-rgb) / 0.22)),linear-gradient(0deg,rgb(var(--brand-primary-rgb) / 0.7),transparent 70%)}.noi-dung-mo-dau{min-height:620px;padding:0 0 190px!important;justify-content:flex-end}.noi-dung-mo-dau h1{line-height:1.1}.noi-dung-mo-dau>p{font-size:16px}.chan-anh{bottom:132px}.loi-vao-linh-vuc>.container{grid-template-columns:1fr 1fr}.loi-vao-linh-vuc a{font-size:12px;padding:12px;min-height:58px}.loi-vao-linh-vuc a::after{font-size:16px}.trang-chu .field-list{grid-template-columns:1fr}.trang-chu .field-feature-image,.trang-chu .field-feature:nth-child(even) .field-feature-image{aspect-ratio:1.5}.trang-chu .diem-noi-bat-luoi{grid-template-columns:1fr 1fr}}
 
 /* Khớp nhịp tham khảo: danh mục hàng dạng lưới, báo giá thành một điểm dừng đậm. */
 .trang-chu .featured-groups{background:var(--brand-white);padding-block:96px}
 .trang-chu .featured-groups .section-heading{align-items:end;margin-bottom:42px}
-.trang-chu .featured-groups .section-heading h2{font-size:clamp(38px,5vw,60px);line-height:1.04}
+.trang-chu .featured-groups .section-heading h2{font-size:var(--co-chu-tieu-de-muc);line-height:1.04}
 .trang-chu .featured-item.card{border:0;border-radius:0;background:var(--brand-white)}
 .trang-chu .featured-image{aspect-ratio:1.35;background:var(--brand-white)}
 .trang-chu .featured-image img{object-fit:cover;padding:0}
 .trang-chu .featured-copy{padding:18px 4px!important}
 .trang-chu .featured-copy h3{font-size:19px;margin-bottom:6px}
-.trang-chu .featured-copy p{font-size:14px;line-height:1.65;color:var(--brand-primary)}
+.trang-chu .featured-copy p{font-size:14px;line-height:1.65;color:var(--brand-muted)}
 .trang-chu .featured-links .btn{border-radius:0}
 .trang-chu .quote-start{background:var(--brand-primary);color:var(--brand-white)}
 .trang-chu .quote-start .section-heading p,.trang-chu .quote-contact p{color:var(--brand-white)}
@@ -348,6 +348,7 @@
 .trang-chu .field-feature-copy>p{font-size:15px;line-height:1.7}
 .trang-chu .featured-item.card{box-shadow:0 8px 24px rgb(var(--brand-primary-rgb) / 0.08)}
 .trang-chu .featured-copy h3{font-size:20px;line-height:1.4}
+.trang-chu .featured-copy h3 a{color:var(--brand-ink);font-weight:550}
 .trang-chu .scenario{border:0;background:var(--brand-white);padding:0;box-shadow:0 8px 24px rgb(var(--brand-primary-rgb) / 0.08)}
 .trang-chu .scenario-image{box-shadow:none}
 .trang-chu .scenario-copy{padding:28px}
@@ -366,7 +367,7 @@
   .khong-gian-mo-dau{min-height:0}
   .anh-khong-gian,.lop-phu-anh{bottom:156px}
   .noi-dung-mo-dau{min-height:610px;padding:150px 0 155px!important}
-  .noi-dung-mo-dau h1{font-size:clamp(36px,9vw,50px);line-height:1.16}
+  .noi-dung-mo-dau h1{line-height:1.16}
   .chan-anh{bottom:166px}
   .trang-chu .field-list{gap:22px}
   .trang-chu .field-feature-copy{padding:25px}

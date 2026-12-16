@@ -6,9 +6,9 @@
   --ux-surface:var(--brand-white);
   --ux-surface-2:var(--brand-white);
   --ux-surface-3:var(--brand-white);
-  --ux-ink:var(--brand-primary);
-  --ux-ink-2:var(--brand-primary);
-  --ux-ink-3:var(--brand-primary);
+  --ux-ink:var(--brand-ink);
+  --ux-ink-2:var(--brand-muted);
+  --ux-ink-3:var(--brand-muted);
   --ux-line:rgb(var(--brand-primary-rgb) / 0.09);
   --ux-line-2:rgb(var(--brand-primary-rgb) / 0.17);
   --ux-accent:var(--brand-primary);

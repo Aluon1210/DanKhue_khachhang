@@ -28,7 +28,7 @@
 .sp-admin .wp-tools select { flex: none; }
 .sp-admin .wp-tools button { min-width: 28px; border-color: transparent; background: transparent; }
 .sp-admin .wp-compose button[aria-pressed=true],
-.sp-admin .wp-tools button:hover:not(:disabled) { background: var(--tint); border-color: var(--control-line); color: var(--accent); }
+.sp-admin .wp-tools button:hover:not(:disabled) { background: var(--tint); border-color: var(--control-line); color: var(--brand-ink); }
 .wp-surface,.sp-admin textarea.wp-source { border: 1px solid var(--control-line); background: var(--brand-white); border-radius: 5px; }
 .wp-tools ~ .wp-surface { border-radius: 0 0 5px 5px; }
 .wp-surface:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; }
@@ -43,7 +43,7 @@
 .wp-surface th { background: var(--paper); }
 .wp-surface img { max-width: 100%; height: auto; }
 .wp-surface .ProseMirror-selectednode { outline: 2px solid var(--accent); }
-.wp-surface a { color: var(--accent); text-decoration: underline; text-underline-offset: .16em; }
+.wp-surface a { color: var(--brand-ink); text-decoration: underline; text-underline-offset: .16em; }
 .wp-library { display: flex; gap: 6px; flex-wrap: wrap; max-height: 170px; overflow: auto; }
 .wp-library img { display: block; width: 54px; height: 54px; object-fit: cover; }
 .sp-admin .wp-library button { padding: 2px; }

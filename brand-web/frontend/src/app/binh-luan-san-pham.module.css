@@ -1,6 +1,6 @@
 .comments {
-  --review-ink: var(--brand-primary);
-  --review-muted: var(--brand-primary);
+  --review-ink: var(--brand-ink);
+  --review-muted: var(--brand-muted);
   --review-line: var(--brand-border);
   color: var(--review-ink);
 }

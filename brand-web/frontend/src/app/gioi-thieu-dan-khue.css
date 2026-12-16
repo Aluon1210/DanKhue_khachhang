@@ -16,7 +16,7 @@
 }
 .dk-needs-table th:first-child { width: 22%; }
 .dk-needs-table th:nth-child(2) { width: 36%; }
-.dk-needs-table thead { background: var(--home-soft); color: var(--home-navy); }
+.dk-needs-table thead { background: var(--home-soft); color: var(--home-ink); }
 .dk-needs-table th,
 .dk-needs-table td { padding: 15px 20px; line-height: 1.55; }
 .dk-needs-table tbody tr {
@@ -29,7 +29,7 @@
 .dk-needs-list { display: none; }
 .dk-needs-list h3 {
   margin: 0 0 12px;
-  color: var(--home-navy);
+  color: var(--home-ink);
   font-size: 16px;
   font-weight: 700;
 }
@@ -58,7 +58,7 @@
   position: absolute;
   inset: auto 0 0;
   padding: 44px 20px 18px;
-  background: linear-gradient(transparent, rgb(var(--brand-primary-rgb) / 0.93));
+  background: linear-gradient(transparent, rgb(var(--brand-primary-rgb) / .86) 44px);
   color: var(--brand-white);
 }
 .dk-visit-content { padding: clamp(18px, 3vw, 40px); }
@@ -75,7 +75,7 @@
 }
 .dk-visit-details dt { color: var(--home-muted); }
 .dk-visit-details dd { margin: 0; }
-.dk-visit-details a { color: var(--home-blue); text-decoration: underline; text-underline-offset: 3px; }
+.dk-visit-details a { color: var(--home-ink); text-decoration: underline; text-underline-offset: 3px; }
 .dk-visit-profile { margin: 8px 0 16px; }
 .dk-visit-workshop {
   display: grid;

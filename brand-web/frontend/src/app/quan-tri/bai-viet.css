@@ -35,8 +35,8 @@
 }
 
 .admin-page.desk.desk-posts {
-  --ink: #242833;
-  --muted: #575f6d;
+  --ink: var(--brand-ink);
+  --muted: var(--brand-muted);
   --line: #e5e8ee;
   --control-line: #c8cdd7;
   --paper: #f6f7fa;
@@ -64,7 +64,7 @@
 .desk-posts .desk-group :is(a, button) { border-radius: var(--post-control-radius); }
 .desk-posts .desk-group a[aria-current=page] {
   background: var(--post-selected);
-  color: var(--accent);
+  color: var(--brand-ink);
 }
 .desk-posts .desk-toolbar { min-height: 54px; }
 .desk-posts .desk-toolbar a { color: var(--muted); }
@@ -140,7 +140,7 @@
 .post-admin .u039 {
   --ux-surface: var(--paper);
   --ux-line: var(--line);
-  --ux-ink: var(--accent);
+  --ux-ink: var(--ink);
   --ux-ink-2: var(--muted);
   --ux-accent: var(--accent);
   max-width: 100%;

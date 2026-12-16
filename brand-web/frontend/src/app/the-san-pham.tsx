@@ -10,6 +10,7 @@ type TheSanPhamProps = {
   image: string | null;
   description: string | null;
   action: string;
+  onAction?: () => void;
   style?: CSSProperties;
 } & (
   | { href: string; selected?: never; onToggle?: never }
@@ -30,8 +31,15 @@ export function LuoiSanPham({ children, animate, style }: {
 }
 
 export default function TheSanPham(props: TheSanPhamProps) {
-  const { id, name, image, description, action, style } = props;
-  const label = <>{action} <BieuTuong name="arrow" /></>;
+  const { id, name, image, description, action, onAction, style } = props;
+  const actionIcon = typeof props.onToggle === "function"
+    ? props.selected ? "check" : "quote"
+    : typeof onAction === "function" ? "quote" : "arrow";
+  const label = <>{action} <BieuTuong name={actionIcon} /></>;
+  const hasIndependentDetailLink = "href" in props && (typeof onAction === "function" || typeof props.onToggle === "function");
+  const title = hasIndependentDetailLink
+    ? <Link href={props.href} className="home-product-title-link">{name}</Link>
+    : name;
   const content = (
     <>
       <div className="home-product-image">
@@ -40,12 +48,17 @@ export default function TheSanPham(props: TheSanPhamProps) {
         ) : <BieuTuong name="box" />}
       </div>
       <div className="home-product-copy">
-        <h3>{name}</h3>
+        <h3>{title}</h3>
         {description && <p>{description}</p>}
-        {typeof props.onToggle === "function" ? (
+        {typeof onAction === "function" ? (
           <button
-            className="home-product-link" type="button" aria-pressed={props.selected}
-            aria-label={`${props.selected ? "Bỏ chọn" : action}: ${name}`} onClick={props.onToggle}
+            className="home-product-link home-product-link--quote" type="button"
+            aria-label={`${action}: ${name}`} onClick={onAction}
+          >{label}</button>
+        ) : typeof props.onToggle === "function" ? (
+          <button
+            className="home-product-link home-product-link--quote" type="button" aria-pressed={props.selected}
+            aria-label={`${props.selected ? "Bỏ khỏi yêu cầu báo giá" : "Thêm vào yêu cầu báo giá"}: ${name}`} onClick={props.onToggle}
           >{label}</button>
         ) : <span className="home-product-link">{label}</span>}
       </div>
@@ -55,7 +68,9 @@ export default function TheSanPham(props: TheSanPhamProps) {
 
   return (
     <li id={id} className="u039-row" style={style}>
-      {"href" in props && selectable
+      {typeof onAction === "function"
+        ? <div className="home-product">{content}</div>
+        : "href" in props && selectable
         ? <div className="home-product">
             <Link href={props.href} className="home-product-card-link" aria-label={`Xem chi tiết sản phẩm: ${name}`} />
             {content}

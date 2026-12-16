@@ -1,40 +1,49 @@
 ---
-name: "Đan Khuê — trang chủ"
-description: "Nền trắng cho nội dung, xanh chủ đạo #030382 cho header, footer và hành động."
+name: "Đan Khuê — B2B Industrial Modern"
+description: "Giữ nguyên bố cục trang chủ; dùng phân cấp chữ, bề mặt sáng và điểm nhấn xanh công nghiệp."
 colors:
   primary: "#030382"
+  primaryHover: "#02025E"
+  primaryLight: "#EEEEFA"
+  heading: "#182338"
+  body: "#263244"
+  secondary: "#475569"
+  muted: "#64748B"
   white: "#ffffff"
-  border: "rgb(3 3 130 / 22%)"
+  surface: "#F1F5F9"
+  border: "#E2E8F0"
 typography:
   display:
     fontFamily: '"Be Vietnam Pro", sans-serif'
-    fontSize: "clamp(54px,6.45vw,94px)"
-    fontWeight: 400
-    lineHeight: 1.17
-    letterSpacing: "-0.04em"
+    fontSize: "clamp(36px,calc(34px + 1vw),44px)"
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: "-0.025em"
   headline:
     fontFamily: '"Be Vietnam Pro", sans-serif'
-    fontSize: "clamp(34px,3.8vw,58px)"
-    fontWeight: 400
-    lineHeight: 1.22
-    letterSpacing: "-0.035em"
+    fontSize: "clamp(30px,calc(24px + .65vw),34px)"
+    fontWeight: 600
+    lineHeight: 1.3
+    letterSpacing: "-0.02em"
   title:
     fontFamily: '"Be Vietnam Pro", sans-serif'
-    fontSize: "31px"
-    fontWeight: 400
-    lineHeight: 1.35
-    letterSpacing: "-0.02em"
+    fontSize: "clamp(20px,calc(16px + .4vw),22px)"
+    fontWeight: 600
+    lineHeight: 1.4
+    letterSpacing: "-0.01em"
   body:
     fontFamily: '"Be Vietnam Pro", sans-serif'
-    fontSize: "14px"
+    fontSize: "15px"
     fontWeight: 400
-    lineHeight: 1.7
+    lineHeight: 1.6
   label:
     fontFamily: '"Be Vietnam Pro", sans-serif'
-    fontSize: "14px"
-    fontWeight: 700
+    fontSize: "15px"
+    fontWeight: 500
 rounded:
-  vuong: "0"
+  vuong: "8px"
+  card: "12px"
+  section: "16px"
   tron: "50%"
 spacing:
   nho: "12px"
@@ -50,9 +59,9 @@ components:
     textColor: "{colors.white}"
     typography: "{typography.label}"
     rounded: "{rounded.vuong}"
-    padding: "16px 28px"
+    padding: "10px 18px"
   button-primary-hover:
-    backgroundColor: "{colors.primary}"
+    backgroundColor: "{colors.primaryHover}"
   button-quote:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.white}"
@@ -78,80 +87,76 @@ components:
 
 ## Overview
 
-**Creative North Star: "Phòng trưng bày kiến trúc"**
+**Creative North Star: "B2B Industrial Modern"**
 
-Ảnh thật dẫn trải nghiệm, chữ lớn và khoảng trống rộng làm rõ từng nhu cầu cung ứng. Nền trắng giữ nội dung thoáng; header và footer dùng xanh chủ đạo #030382 với chữ trắng để đóng khung trang, đồng thời xanh tiếp tục nhận diện các hành động. Ngôn ngữ hình thức dùng cạnh thẳng và đường phân cách mảnh.
+Giữ nguyên thứ tự section, nội dung, hình ảnh, dữ liệu và chức năng của trang chủ hiện có. Tạo cảm giác công nghiệp hiện đại bằng chữ dễ quét, bề mặt trắng/xám sáng, đường viền trung tính và bóng nhẹ; xanh #030382 chỉ nhấn ở hành động, biểu tượng, liên kết và vùng nhận diện.
 
-Tài liệu ghi hệ hình ảnh và màu sắc của trang chủ đã triển khai trong `src/app/trang-chu.css`, cùng các thành phần riêng của trang chủ. Font Be Vietnam Pro được dùng thống nhất toàn ứng dụng; cỡ nội dung tối thiểu là 14px, còn tiêu đề giữ phân cấp theo vai trò. Bảng màu được dùng chung cho trang chủ, danh mục, sản phẩm, bài viết, tài khoản, giỏ hàng, báo giá và quản trị; mỗi trang giữ bố cục riêng.
+Tài liệu ghi giao diện trang chủ đang triển khai tại `src/app/(khach-hang)/page.tsx`, `src/app/trang-chu-cung-ung.css` và `src/app/trang-chu-moi.css`. Font Be Vietnam Pro variable được tải bằng `next/font/local` ở `src/app/layout.tsx`, hỗ trợ trọng lượng 400–700 và ký tự tiếng Việt. Token nền tảng tập trung tại `src/app/bang-mau.css`; trang chủ ánh xạ token riêng mà không đổi màu nhận diện của các trang khác.
 
 **Key Characteristics:**
-- Ảnh không gian thật, khung ảnh vuông góc.
-- Chữ Be Vietnam Pro lớn, trọng lượng thường; hành động đậm.
-- Mặt phẳng rộng, đường phân cách thay cho bóng đổ.
-- Chuyển ảnh theo lựa chọn chủ động, giữ thao tác bàn phím.
+- Giữ ảnh thật, tỷ lệ/cách cắt và thứ tự section hiện tại.
+- H1 40–44px/700; H2 30–34px/600; H3 20–22px/600; tên sản phẩm 16px/600.
+- Body 15px/400, line-height 1.6; menu và nút 500–600.
+- Nút 8px, card 12px, section 16px; elevation mềm màu slate.
+- Giữ sticky header, carousel chủ động, FAQ, tab sản phẩm và biểu mẫu tư vấn.
 
-Bằng chứng: `src/app/trang-chu.css`, `khong-gian-mo-dau.tsx`, `page.tsx`, `noi-dung-trang-chu.tsx`, CSS kế thừa, `public/phong-chu`, `../../PRODUCT.md`, bản hướng `.impeccable/surfaces/src-app-page-tsx.md`; đối chiếu ảnh viewport 1440×900 và 390×844 trong `../../.impeccable/review/man-hinh/`. Đây là bản ghi nguồn triển khai, không phải chứng nhận toàn bộ tiêu chí WCAG.
+Bằng chứng: source trang chủ, CSS và font trong `public/phong-chu`; đối chiếu ảnh viewport 1440×900, 768×1024 và 390×844. Đây là bản ghi nguồn triển khai, không phải chứng nhận toàn bộ tiêu chí WCAG.
 
 ## Colors
 
-Cập nhật ngày 14/12/2026 theo yêu cầu: chỉ dùng trắng và **#030382**, không thêm màu nhấn thứ ba.
+Cập nhật ngày 15/12/2026 cho hệ B2B Industrial Modern; xanh nhận diện vẫn là **#030382**.
 
-- Nguồn chuẩn: src/app/bang-mau.css, được nhập từ globals.css.
-- --brand-primary: #030382 (RGB 3, 3, 130): chữ, liên kết, biểu tượng, nút chính và vòng lấy nét.
-- --brand-white: #ffffff: nền trang, thẻ, biểu mẫu, menu; chữ trên nút xanh.
-- --brand-border: chính màu #030382 với độ trong suốt 22%. Bóng và lớp phủ cũng chỉ dùng RGB của hai màu trên.
+- Nguồn chuẩn: `src/app/bang-mau.css`; biến `--dk-home-*` chỉ được dùng trong homepage.
+- Primary: #030382; hover: #02025E; tint: #EEEEFA.
+- Heading: #182338; body: #263244; secondary: #475569; muted: #64748B.
+- White: #FFFFFF; surface: #F1F5F9; border: #E2E8F0.
+- Chỉ dùng xanh thương hiệu cho CTA, icon, liên kết, trạng thái active và nhận diện chính; chữ trên nền xanh dùng trắng.
+- Bóng dùng slate trung tính, độ mờ thấp; không thêm bóng tím hoặc đổi màu nhận diện của trang khác.
 - Trạng thái lỗi/thành công phân biệt bằng nội dung, nhãn và biểu tượng, không thêm đỏ/xanh lá/cam.
 - Các tên biến cũ như --dk-orange, --dk-dong là bí danh tương thích của màu chủ đạo, không còn là màu cam/đồng.
-- Mẫu PDF báo giá dùng cùng #030382 và trắng. Ảnh sản phẩm, ảnh thực tế và logo gốc giữ màu nội dung.
-- Không dùng #030282, xanh hải quân khác hoặc bộ lọc brightness để đổi màu nút khi rê chuột. Dùng đảo nền/chữ, đường viền hoặc bóng với cùng bảng màu.
+- Mẫu PDF báo giá và các trang ngoài phạm vi trang chủ tiếp tục giữ hệ màu hiện có.
 
 ## Typography
 
-**Display Font:** Be Vietnam Pro, dự phòng sans-serif.
-**Body Font:** Be Vietnam Pro, dự phòng sans-serif.
+**Display Font:** Be Vietnam Pro, dự phòng Arial/sans-serif.
+**Body Font:** Be Vietnam Pro, dự phòng Arial/sans-serif.
 
-Bốn tệp WOFF2 tự lưu trữ trong `public/phong-chu` bao phủ Latin và tiếng Việt, trọng lượng 400/700, `font-display: swap`. Font được khai báo ở `src/app/globals.css` để dùng thống nhất cả website lẫn trang quản trị. Cỡ chữ tối thiểu cho nội dung, liên kết và điều khiển là 14px; tiêu đề và dấu hiệu thương hiệu giữ phân cấp lớn hơn. Tiêu đề dùng trọng lượng thường và khoảng chữ âm; nút và liên kết dùng chữ đậm.
+Be Vietnam Pro variable được tự lưu trữ tại `public/phong-chu/be-vietnam-pro-variable.ttf`, hỗ trợ tiếng Việt và dải trọng lượng 400–700. `next/font/local` tải font với `font-display: swap` và cung cấp biến cho CSS toàn cục lẫn trang chủ.
 
 ### Hierarchy
-- **Display**: vai trò `display`; ở ≤700px chuyển sang clamp(38px,8.8vw,60px), dòng 1.25, khoảng chữ −0.035em; ở ≤370px còn 36px.
-- **Headline**: vai trò `headline`; ở ≤700px tiêu đề mục là 34px. Tiêu đề liên hệ dùng clamp(38px,4.5vw,66px), dòng 1.2; điện thoại 38px.
-- **Title**: vai trò `title` dành tên lĩnh vực; tablet 26px, điện thoại 27px. Nhóm hàng 22px, điện thoại 18px; bước hướng dẫn 22px.
-- **Body**: vai trò `body`, cỡ chuẩn 14px; mô tả mở đầu vẫn lớn hơn để giữ độ nổi bật. Văn bản hỗ trợ không nhỏ hơn 14px; đoạn giới thiệu giữ vai trò nhấn bằng cấp độ tiêu đề.
-- **Label**: vai trò `label` cho nút/liên kết; nguồn hồ sơ 12px, điện thoại 11px. Không coi kích thước chữ thương hiệu phụ rất nhỏ là chuẩn cho nội dung đọc.
+- **H1**: 40–44px; 700/1.2, giữ tối thiểu 40px trên điện thoại.
+- **H2**: 30–34px; 600/1.3.
+- **H3**: 20–22px; 600/1.4. Riêng tên sản phẩm 16px/600.
+- **Body**: 15px/400, line-height 1.6; secondary/muted dùng palette có tương phản.
+- **Controls**: menu/nút 500–600, chiều cao nút chính 48px; input 48px và cỡ chữ 16px.
 
 ### Named Rules
-**The Chữ thường cho tiêu đề Rule.** Giữ trọng lượng 400 cho tiêu đề trang chủ; dùng 700 để làm rõ hành động và các nhãn cần quét nhanh.
+**B2B hierarchy rule.** Hạn chế chữ đậm: chỉ H1 700; tiêu đề và tên sản phẩm 600; body 400; menu/nút 500–600.
 
 ## Layout
 
-Khung nội dung tối đa 1320px, rộng `calc(100% - 112px)`; giảm tổng lề xuống 72px ở ≤1150px và 40px ở ≤700px. Nhịp mục lớn đi từ 112px sang 80px ở ≤950px rồi 66px ở ≤700px. Đây là các điểm đổi bố cục riêng, không đồng nhất với breakpoint Bootstrap kế thừa.
-
-Ảnh mở đầu phủ ngang, cao `min(960px,100svh)`, tối thiểu 780px; ≥1800px tối thiểu 860px. Ở ≤950px cao 90svh, tối thiểu 760px; ≤700px chiều cao tự động, tối thiểu 740px. Nội dung chừa khoảng đầu 225px, tablet 170px, điện thoại 162px cho thanh điều hướng. Ảnh `object-fit: cover`, tâm dọc 52–55%; ảnh doanh nghiệp phía dưới lấy tâm 60%.
-
-Lĩnh vực có hai cột lệch nhịp, cột chẵn hạ 100px, tablet 70px; điện thoại một cột và bỏ độ lệch. Ảnh lĩnh vực cao 460px, tablet 340px, điện thoại 360px. Quy tắc ≤1150px đặt 370px cho ảnh thường nhưng selector ảnh cột chẵn vẫn có độ ưu tiên cao hơn: đây là sai khác cascade, không phải nhịp mới để nhân rộng.
-
-Nhóm hàng có ba cột, hai cột ở ≤950px và một cột ở ≤370px; ảnh contain trên nền nhạt, tỷ lệ 1.3, điện thoại vuông, ≤370px là 1.5. Khối giới thiệu, hỗ trợ, doanh nghiệp, báo giá và FAQ chuyển một cột ở ≤700px. Danh sách chuẩn bị kế thừa 4/2/1 cột tại 900px/600px. Chân ảnh có ba lối danh mục ngang; điện thoại chuyển ba hàng cao tối thiểu 50px. Khoảng cuộn đến section là 32px.
+Giữ nguyên bố cục, thứ tự section, copy, hình ảnh, dữ liệu và luồng của `src/app/(khach-hang)/page.tsx`. Hero ảnh nền vẫn dùng lớp phủ trắng để chữ dễ đọc; danh mục, lợi ích, nhóm hàng, đối tác, quy trình, gallery, giới thiệu, FAQ và form tư vấn giữ nguyên thứ tự. Sticky header dùng bố cục desktop và chuyển sang menu/tìm kiếm trên mobile theo breakpoint của khung khách hàng. Các grid và carousel dùng breakpoint hiện có, không thay đổi cấu trúc component.
 
 ## Elevation & Depth
 
-Trang chủ dùng chồng lớp ảnh và nền bán trong suốt; bảng nhu cầu và khối cửa hàng là hai ngoại lệ có bóng đổ mềm để phân cấp bề mặt. Thanh điều hướng là lớp tuyệt đối trên ảnh, nền dùng biến màu nhận diện, không phải thanh cố định khi cuộn. Hai gradient phủ ảnh làm tối phía chữ và chân ảnh; chúng là chức năng bảo đảm đọc được trên ảnh, không phải họa tiết trang trí.
+Header dùng chung sticky trên đầu trang. Hero giữ ảnh thật cùng lớp phủ trắng chuyển sắc để đảm bảo tương phản chữ; lớp cong chân ảnh không mang bóng màu. Card dùng viền slate và bóng trung tính nhẹ, không có bóng tím hoặc elevation mạnh. Chuyển động carousel/tab giữ nguyên và tuân theo `prefers-reduced-motion`.
 
 ### Named Rules
-**The Độ sâu từ ảnh Rule.** Tách nội dung bằng nền, lớp phủ và đường viền; giữ thẻ nội dung phẳng như bản triển khai.
+**The Industrial surface Rule.** Tách nhóm nội dung bằng mặt trắng/xám sáng và viền slate; chỉ dùng bóng mềm, lệch nhẹ, không dùng halo xanh.
 
 ## Shapes
 
-Ảnh và nút chính vuông góc. Đường viền thường 1px, bộ chọn ảnh dùng vạch ngang thay cho chấm. Hình tròn vẫn có vai trò bản địa ở nút gợi ý cuộn và nền số/dấu trong phần chuẩn bị; không biến cạnh vuông thành lệnh cấm mọi hình tròn. Biểu tượng điều hướng dùng SVG nét 1.5, đầu nét bo tròn.
+Nút dùng bo 8px, card 12px, section 16px; nút điều khiển carousel và icon tròn giữ nguyên hình dạng bản địa. Đường viền component dùng #E2E8F0, biểu tượng điều hướng dùng SVG nét đồng nhất.
 
 ## Components
 
 ### Buttons
 
-Nút chính có nền #030382 và chữ trắng. Nút phụ có nền trắng, chữ và viền #030382; khi rê chuột có thể đảo thành nền xanh, chữ trắng. Vòng lấy nét dùng màu chủ đạo. Kích thước và bố cục theo CSS của từng trang. Liên kết bỏ qua đầu trang xuất hiện khi lấy nét.
+Nút chính cao 48px, bo 8px, nền #030382 và chữ trắng; hover dùng #02025E. Nút phụ có nền trắng, chữ #263244 và viền trung tính; trạng thái hover đảo sang xanh và chữ trắng. Menu/nút dùng trọng lượng 500–600; vòng lấy nét rõ và dùng màu chủ đạo.
 
 ### Cards / Containers
 
-Thẻ lĩnh vực phẳng, ảnh trước và chữ bên dưới; ảnh phóng 1.035 khi rê liên kết, chuyển 0.65s cubic-bezier(.16,1,.3,1). Thẻ nhóm hàng dùng ảnh contain, khoảng đệm 28px (điện thoại 12px), phóng 1.04 trong 0.4s khi rê ảnh. Luôn giữ liên kết đến danh mục và nguồn hồ sơ; nhóm hàng không được thể hiện như SKU có giá/tồn kho đã xác nhận.
+Card danh mục, sản phẩm và FAQ dùng bán kính 12px, viền #E2E8F0 và bóng neutral rất nhẹ. Section đối tác/form dùng 16px. Tên sản phẩm 16px/600; luôn giữ nguyên liên kết và nội dung dữ liệu, không biểu diễn nhóm hàng như SKU có giá/tồn kho đã xác nhận.
 
 ### Chips
 
@@ -159,9 +164,7 @@ Các tên mặt hàng dưới lĩnh vực là danh sách văn bản, không ph�
 
 ### Navigation
 
-Một header dùng chung cho các trang công khai, cao 76px; trên thanh đầu không hiển thị số điện thoại. Nút tìm hàng hình tròn dẫn tới `/tim-kiem`, bên cạnh lối yêu cầu báo giá. Ở ≤767px các liên kết desktop nhường chỗ cho menu, nút tìm và nút báo giá vẫn hiện. Menu có `aria-expanded`, `aria-controls`, nhãn mở/đóng, `hidden` khi đóng; chọn liên kết đóng menu, Escape đóng và đưa nét về nút. Menu là vùng mở rộng có thể cuộn, không phải hộp thoại có khóa tiêu điểm.
-
-Ba lối ở chân ảnh dẫn trực tiếp tới `/danh-muc/bao-ho-lao-dong`, `/danh-muc/thiet-bi-vat-tu`, `/danh-muc/van-phong-pham`; đồng phục có lối riêng trong nội dung và chân trang. Menu cũng dẫn tới `/yeu-cau-bao-gia`; tư vấn dẫn trang đọc theo slug. Liên kết PDF mở thẻ mới với `rel="noreferrer"` và số trang nguồn khi có.
+Header sticky hiện có giữ nguyên chức năng tìm kiếm, giỏ hàng, yêu cầu báo giá và menu responsive. Trên mobile, menu/tìm kiếm xếp lại theo layout hiện hữu; link, điều khiển và CTA giữ vùng tương tác tối thiểu 44px. Chỉ giảm độ nặng chữ menu/CTA ở trang chủ, không đổi route hoặc hành vi của header dùng chung.
 
 ### Bộ chọn ảnh
 
@@ -169,13 +172,11 @@ Ba nút 44×44px, mỗi nút có nhãn riêng và `aria-pressed`; trạng thái 
 
 ### Báo giá và câu hỏi
 
-Hai nút email mở thư nháp có nội dung điền trước; khách kiểm tra và tự gửi trong ứng dụng email. Zalo, điện thoại và email trực tiếp là lối thay thế. Trang chủ không có trường nhập, không có thao tác gửi biểu mẫu tự động; không tạo mẫu input mới từ hệ trang chủ để thay thế trang danh sách hiện hữu.
+FAQ dùng nút có `aria-expanded`/`aria-controls`; một câu trả lời mở tại một thời điểm, có thể đóng lại. Ảnh FAQ hiển thị cạnh danh sách trên desktop và ẩn trên điện thoại.
 
-FAQ dùng `details`/`summary` bản địa, có thể mở độc lập; hàng cao tối thiểu 88px, điện thoại 78px. Khi người dùng chọn giảm chuyển động, trang chủ tắt transition/animation và phóng ảnh; cuộn mượt trên html được CSS chung tắt.
+Form tư vấn giữ nguyên các trường tên, điện thoại, email, nội dung, trạng thái gửi và thông báo xác nhận. Input cao 48px, chữ nhập 16px để tránh zoom trên điện thoại; placeholder tương phản tối thiểu 4.5:1.
 
-Trên desktop, ảnh FAQ kéo giãn theo toàn bộ chiều cao danh sách câu hỏi; trên điện thoại ảnh giữ tỷ lệ ngang 16:10.
-
-Bảng nhu cầu lần lượt đưa các hàng vào tầm nhìn khi cuộn; khối cửa hàng nâng nhẹ cùng bóng đổ để báo hiệu một vùng nội dung mới. Mọi chuyển động này được bỏ qua khi bật `prefers-reduced-motion`.
+Carousel, tab sản phẩm, menu và FAQ tiếp tục hoạt động bằng các điều khiển hiện có. Chuyển động trang trí được tắt khi bật `prefers-reduced-motion`.
 
 ## Do's and Don'ts
 

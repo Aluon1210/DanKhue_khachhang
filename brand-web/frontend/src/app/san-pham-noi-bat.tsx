@@ -2,10 +2,11 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import type { SanPhamTrangChu } from "@/models/san-pham-trang-chu";
 import BieuTuong from "./bieu-tuong-trang-chu";
 import TheSanPham, { LuoiSanPham } from "./the-san-pham";
+import ProductQuoteDialog, { type ProductQuoteHandle } from "./(khach-hang)/san-pham/[slug]/product-quote-dialog";
 
 type NhomHang = { id: string; name: string; image: string; href: string };
 type DanhMuc = { id: string; title: string; href: string; products: SanPhamTrangChu[]; groups: NhomHang[] };
@@ -14,7 +15,13 @@ const tien = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 0 });
 export default function SanPhamNoiBat({ tabs }: { tabs: DanhMuc[] }) {
   const id = useId();
   const controls = useRef<HTMLDivElement>(null);
+  const quoteDialogRef = useRef<ProductQuoteHandle>(null);
+  const [quoteProduct, setQuoteProduct] = useState<SanPhamTrangChu | null>(null);
   const [{ active, direction, animate }, setTab] = useState({ active: 0, direction: 1, animate: false });
+
+  useEffect(() => {
+    if (quoteProduct) quoteDialogRef.current?.open("1");
+  }, [quoteProduct]);
 
   function select(index: number) {
     if (index !== active) setTab({ active: index, direction: index > active ? 1 : -1, animate: true });
@@ -47,7 +54,7 @@ export default function SanPhamNoiBat({ tabs }: { tabs: DanhMuc[] }) {
             >{tab.title}</button>
           ))}
         </div>
-        <Link href="/bao-gia-san-pham" className="home-text-link">Xem tất cả sản phẩm <BieuTuong name="arrow" /></Link>
+        <Link href="/#danh-muc" className="home-text-link">Xem tất cả sản phẩm <BieuTuong name="arrow" /></Link>
       </div>
 
       {tabs.map((tab, index) => {
@@ -70,7 +77,8 @@ export default function SanPhamNoiBat({ tabs }: { tabs: DanhMuc[] }) {
                 {cards.map((card, cardIndex) => (
                   <TheSanPham
                     key={card.id} name={card.name} image={card.image} href={card.href}
-                    description={card.price} action={hasProducts ? "Xem chi tiết" : "Xem nhóm hàng"}
+                    description={card.price} action={hasProducts ? "Nhận báo giá" : "Xem nhóm hàng"}
+                    onAction={hasProducts ? () => setQuoteProduct(tab.products.find((product) => product.id === card.id) ?? null) : undefined}
                     style={{ "--delay": `${cardIndex * 45}ms` } as CSSProperties}
                   />
                 ))}
@@ -79,6 +87,20 @@ export default function SanPhamNoiBat({ tabs }: { tabs: DanhMuc[] }) {
           </div>
         );
       })}
+      {quoteProduct && <div className="product-detail-surface">
+        <ProductQuoteDialog
+          ref={quoteDialogRef}
+          slug={quoteProduct.slug}
+          productName={quoteProduct.name}
+          imageId={quoteProduct.image_id ?? undefined}
+          sku={quoteProduct.sku}
+          unit={quoteProduct.unit || "đơn vị"}
+          specs={quoteProduct.short_description || ""}
+          quoteBase={null}
+          fixedPrice={quoteProduct.pricing_mode === "fixed" ? quoteProduct.price_vnd : null}
+          tiers={[]}
+        />
+      </div>}
     </div>
   );
 }

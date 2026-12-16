@@ -14,6 +14,7 @@
   --dk-product-columns: 5;
   --dk-header-height: 95px;
   --dk-header-control: 52px;
+  color: var(--brand-ink);
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -32,7 +33,7 @@
   }
 }
 .dk-site-content :is(main[id], main [id]) { scroll-margin-top: calc(var(--dk-header-height) + 13px); }
-.dk-site > .skip:focus { position: fixed; z-index: 1100; color: var(--brand-primary); }
+.dk-site > .skip:focus { position: fixed; z-index: 1100; color: var(--brand-ink); }
 
 .dk-header, .dk-footer { font-family: "Be Vietnam Pro", sans-serif; }
 .dk-site :is(.container, .dk-container, .bv-wrap, .account-main, .order-history-main) {
@@ -58,7 +59,7 @@
 }
 .dk-header-inner { position: relative; display: flex; align-items: center; min-height: calc(var(--dk-header-height) - 1px); gap: clamp(14px, 1.4vw, 22px); }
 .dk-brand { display: flex; align-items: center; gap: 12px; color: var(--brand-white); font-size: 22px; font-weight: 700; line-height: 1; white-space: nowrap; }
-.dk-header .dk-brand { font-size: 25px; }
+.dk-header .dk-brand { font-size: 20px; }
 .dk-brand small { display: block; margin-top: 6px; color: var(--brand-white); font-weight: 450; }
 .dk-logo { display: block; flex: none; width: 44px; height: auto; }
 .dk-header .dk-logo { width: var(--dk-header-control); }
@@ -67,12 +68,12 @@
   flex: 1;
   justify-content: center;
   gap: clamp(24px, 2vw, 36px);
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 700;
   white-space: nowrap;
 }
 .dk-header .dk-desktop-nav a { display: inline-flex; align-items: center; min-height: var(--dk-header-control); color: var(--brand-white); }
-.dk-header-actions { display: flex; flex: none; align-items: center; gap: 10px; font-size: 15px; white-space: nowrap; }
+.dk-header-actions { display: flex; flex: none; align-items: center; gap: 10px; font-size: 1rem; white-space: nowrap; }
 .dk-header-actions .dk-button {
   display: inline-flex;
   align-items: center;
@@ -107,7 +108,7 @@
   border: 1px solid var(--brand-border);
   border-radius: var(--dk-button-radius, 8px);
   background: var(--brand-white);
-  color: var(--brand-primary);
+  color: var(--brand-ink);
   box-shadow: 0 8px 24px rgb(var(--brand-primary-rgb) / 0.14);
   font-size: 14px;
   line-height: 1.55;
@@ -201,7 +202,7 @@
   border: 2px solid var(--brand-primary);
   border-radius: 20px;
   background: var(--brand-white);
-  color: var(--brand-primary);
+  color: var(--brand-ink);
   font-weight: 700;
   line-height: 1;
 }
@@ -227,11 +228,11 @@
   border: 0;
   border-radius: 6px;
   background: none;
-  color: var(--brand-primary);
+  color: var(--brand-ink);
   text-align: left;
   cursor: pointer;
 }
-.dk-account-dropdown :is(a, button):is(:hover, :focus-visible) { background: rgb(var(--brand-primary-rgb) / .09); color: var(--brand-primary); }
+.dk-account-dropdown :is(a, button):is(:hover, :focus-visible) { background: rgb(var(--brand-primary-rgb) / .09); color: var(--brand-ink); }
 .dk-mobile-menu { display: none; }
 
 .dk-footer { padding: 48px 0 20px; background: var(--brand-primary); color: var(--brand-white); font-size: 12px; overflow-wrap: anywhere; }
@@ -254,7 +255,7 @@
   :root { --dk-cart-feedback-header-height: 76px; }
   .dk-site { --dk-header-height: 76px; --dk-header-control: 48px; }
   .dk-header-inner { gap: 12px; }
-  .dk-header .dk-brand { font-size: 23px; }
+  .dk-header .dk-brand { font-size: 20px; }
   .dk-header .dk-desktop-nav { display: none; }
   .dk-header-actions { margin-inline-start: auto; gap: 8px; }
   .dk-header-actions .dk-button { min-height: var(--dk-header-control); padding: 8px 14px; }
@@ -292,8 +293,8 @@
     border-radius: 12px;
     background: var(--brand-primary);
     box-shadow: 0 12px 28px rgb(var(--brand-primary-rgb) / 0.28);
-    font-size: 15px;
-    font-weight: 600;
+    font-size: 1rem;
+    font-weight: 700;
   }
   .dk-mobile-menu nav a { display: flex; align-items: center; min-height: 44px; padding: 6px 12px; border-radius: 6px; color: var(--brand-white); }
   .dk-mobile-menu nav a:focus-visible { outline-offset: -3px; }
@@ -324,10 +325,10 @@
     border: 1px solid var(--brand-primary);
     border-radius: var(--dk-button-radius);
     background: var(--brand-white);
-    color: var(--brand-primary);
+    color: var(--brand-ink);
   }
   .dk-header .dk-search-button span { display: inline; }
-  .dk-header .dk-search-button:is(:hover, :focus-visible) { background: var(--brand-white); color: var(--brand-primary); }
+  .dk-header .dk-search-button:is(:hover, :focus-visible) { background: var(--brand-white); color: var(--brand-ink); }
 }
 
 @media (max-width: 900px) {
@@ -359,10 +360,10 @@
     border: 1px solid var(--brand-primary);
     border-radius: var(--dk-button-radius);
     background: var(--brand-white);
-    color: var(--brand-primary);
+    color: var(--brand-ink);
   }
   .dk-header .dk-search-button span { display: inline; }
-  .dk-header .dk-search-button:is(:hover, :focus-visible) { background: var(--brand-white); color: var(--brand-primary); }
+  .dk-header .dk-search-button:is(:hover, :focus-visible) { background: var(--brand-white); color: var(--brand-ink); }
   .dk-header .dk-header-actions > .dk-button { display: none; }
   .dk-mobile-menu nav .dk-mobile-quote {
     display: flex;
@@ -415,7 +416,7 @@
   .dk-header .dk-header-actions { display: contents; }
   .dk-header .dk-brand { gap: 8px; font-size: 16px; }
   .dk-header .dk-logo { width: 38px; }
-  .dk-header .dk-brand small { margin-top: 4px; font-size: 10px; }
+  .dk-header .dk-brand small { margin-top: 4px; font-size: 12px; }
   .dk-header .dk-cart-link { grid-area: cart; justify-self: end; }
   .dk-header .dk-live-search { grid-area: search; width: 100%; min-height: 44px; justify-self: stretch; }
   .dk-header .dk-header-actions > .dk-button { display: none; }
@@ -430,11 +431,11 @@
     border: 1px solid var(--brand-primary);
     border-radius: var(--dk-button-radius);
     background: var(--brand-white);
-    color: var(--brand-primary);
+    color: var(--brand-ink);
   }
   .dk-header .dk-search-button span { display: inline; }
   .dk-header:not(.dk-header--search-open) .dk-search-field { overflow: clip; }
-  .dk-header .dk-search-button:is(:hover, :focus-visible) { background: var(--brand-white); color: var(--brand-primary); }
+  .dk-header .dk-search-button:is(:hover, :focus-visible) { background: var(--brand-white); color: var(--brand-ink); }
   .dk-mobile-menu nav .dk-mobile-quote {
     display: flex;
     justify-content: center;

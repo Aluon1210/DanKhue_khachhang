@@ -1,22 +1,41 @@
-/* Hai màu giao diện: trắng là nền chính, #030382 là điểm nhấn duy nhất.
-   Đường viền và bóng chỉ dùng độ trong suốt của chính màu nhận diện. */
+/* Chữ đen than trên nền sáng; xanh thương hiệu dành cho điểm nhấn và hành động. */
 :root {
   color-scheme: light;
   --brand-primary: #030382;
   --brand-primary-rgb: 3 3 130;
+  --brand-ink: #202124;
+  --brand-muted: #5f6368;
   --brand-white: #ffffff;
   --brand-white-rgb: 255 255 255;
   --brand-border: rgb(var(--brand-primary-rgb) / .22);
+  --dk-home-primary-hover: #02025e;
+  --dk-home-primary-light: #eeeeFA;
+  --dk-home-heading: #182338;
+  --dk-home-body: #263244;
+  --dk-home-secondary: #475569;
+  --dk-home-muted: #64748b;
+  --dk-home-surface: #f1f5f9;
+  --dk-home-border: #e2e8f0;
+  --dk-home-button-radius: 8px;
+  --dk-home-card-radius: 12px;
+  --dk-home-section-radius: 16px;
+  --dk-home-h1-size: clamp(40px, calc(34px + 1vw), 44px);
+  --dk-home-h2-size: clamp(30px, calc(24px + .65vw), 34px);
+  --dk-home-h3-size: clamp(20px, calc(16px + .4vw), 22px);
+  --dk-home-body-size: 15px;
+  --dk-home-shadow: 0 2px 6px rgb(15 23 42 / .06), 0 12px 24px -18px rgb(15 23 42 / .16);
+  --dk-home-shadow-hover: 0 4px 10px rgb(15 23 42 / .08), 0 14px 26px -18px rgb(15 23 42 / .2);
   --bs-primary: var(--brand-primary);
   --bs-primary-rgb: 3, 3, 130;
-  --bs-body-color: var(--brand-primary);
+  --bs-body-color: var(--brand-ink);
+  --bs-body-color-rgb: 32, 33, 36;
   --bs-body-bg: var(--brand-white);
-  --bs-link-color: var(--brand-primary);
-  --bs-link-color-rgb: 3, 3, 130;
-  --bs-link-hover-color: var(--brand-primary);
-  --bs-link-hover-color-rgb: 3, 3, 130;
+  --bs-link-color: var(--brand-ink);
+  --bs-link-color-rgb: var(--bs-body-color-rgb);
+  --bs-link-hover-color: var(--brand-ink);
+  --bs-link-hover-color-rgb: var(--bs-body-color-rgb);
   --bs-border-color: var(--brand-border);
-  --bs-secondary-color: var(--brand-primary);
+  --bs-secondary-color: var(--brand-muted);
   --bs-secondary-bg: var(--brand-white);
   --bs-tertiary-bg: var(--brand-white);
 }
@@ -36,10 +55,10 @@
   --bs-btn-disabled-border-color: var(--brand-primary);
   --bs-btn-focus-shadow-rgb: 3, 3, 130;
 }
-.btn-outline-primary { --bs-btn-color: var(--brand-primary); --bs-btn-bg: var(--brand-white); }
+.btn-outline-primary { --bs-btn-color: var(--brand-ink); --bs-btn-bg: var(--brand-white); }
 
 :where(button, input, select, textarea) { color: inherit; accent-color: var(--brand-primary); }
-::placeholder { color: var(--brand-primary); opacity: .65; }
+::placeholder { color: var(--brand-muted); opacity: 1; }
 .form-control:focus, .form-select:focus {
   border-color: var(--brand-primary);
   box-shadow: 0 0 0 .25rem rgb(var(--brand-primary-rgb) / .2);

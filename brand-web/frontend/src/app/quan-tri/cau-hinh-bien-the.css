@@ -88,7 +88,7 @@
 .desk .sp-admin .sp-data-content button:not(.admin-primary) {
   padding-inline: 12px;
   border-color: var(--control-line);
-  color: var(--accent);
+  color: var(--brand-ink);
 }
 .desk .sp-admin .sp-data-content button:not(.admin-primary, :disabled):hover { background: var(--paper); }
 .desk .sp-admin .sp-data-content button:not(.admin-primary, :disabled):active { background: var(--tint); }
@@ -157,7 +157,7 @@
   padding: 1px 7px;
   border: 1px solid var(--line);
   background: var(--paper);
-  color: var(--accent);
+  color: var(--brand-muted);
 }
 .vc-order { display: inline-flex; gap: 4px; }
 .desk .sp-admin .sp-data-content .vc-order button {
@@ -224,7 +224,7 @@
 .vc-variant-head { gap: 8px 12px; padding-block: 12px; }
 .vc-variant-id { min-width: min(84px, 100%); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .vc-variant-id small { display: block; color: var(--muted); }
-.vc-variant-id > span { display: block; color: var(--accent); }
+.vc-variant-id > span { display: block; color: var(--brand-muted); }
 .vc-axis-values { display: flex; flex-wrap: wrap; flex: 1 1 min(220px, 100%); align-items: center; gap: 8px; min-width: 0; }
 .vc-axis-values label { flex: 1 1 min(105px, 100%); }
 .vc-count { color: var(--muted); font-variant-numeric: tabular-nums; }

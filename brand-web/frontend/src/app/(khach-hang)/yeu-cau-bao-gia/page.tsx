@@ -22,7 +22,6 @@ export default async function TrangYeuCauBaoGia({ searchParams }: {
           <h1>{tuGioHang ? "Yêu cầu báo giá từ giỏ hàng" : "Yêu cầu báo giá của bạn"}</h1>
           {tuGioHang ? <p>Kiểm tra sản phẩm, số lượng và điền thông tin liên hệ để Đan Khuê gửi báo giá.</p> : <>
             <p>Một danh sách cho nhiều nhu cầu. Kiểm tra nhóm hàng, bổ sung quy cách và số lượng trước khi trao đổi với Đan Khuê.</p>
-            <p className="request-pricing-link">Đã chọn sản phẩm có giá nền? <Link href="/bao-gia-san-pham">Lập báo giá theo số lượng và tải tệp CSV hoặc PDF</Link>.</p>
           </>}
         </div>
         <BangYeuCau key={tuGioHang ? "gio-hang" : "danh-muc"} tuGioHang={tuGioHang}/>

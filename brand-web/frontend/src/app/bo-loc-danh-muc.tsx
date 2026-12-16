@@ -89,7 +89,7 @@ export default function BoLocDanhMuc({ field }: { field: LinhVuc }) {
             <TheSanPham
               key={group.id} id={group.id} name={group.name} image={group.image}
               description={group.examples} href={`/san-pham/${group.productSlug}`} selected={selected}
-              action="Liên hệ"
+              action={selected ? "Đã thêm" : "Thêm báo giá"}
               onToggle={() => {
                 chonNhom(key);
                 setNotice(`${selected ? "Đã bỏ" : "Đã thêm"} ${group.name} ${selected ? "khỏi" : "vào"} yêu cầu báo giá.`);

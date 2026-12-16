@@ -11,7 +11,6 @@ import BieuTuong from "./product-icon";
 import ProductQuoteDialog, { type ProductQuoteHandle } from "./product-quote-dialog";
 import SaoChepLienKet from "./sao-chep-lien-ket";
 
-const STORAGE_KEY = "dan-khue-bao-gia-san-pham-v1";
 const quotePhone = { href: "tel:0989062212", display: "0989 062 212" };
 const money = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 0 });
 const displayMoney = (value: number) => `${money.format(value)} ₫`;
@@ -147,28 +146,6 @@ export default function ChiTietSanPham({ product, children }: { product: SanPham
     tabRefs.current[tabs[next].id]?.focus();
   }
 
-  function addToQuoteList() {
-    if (!quoteBase || !validQuantity || quoteBase > Math.floor(Number.MAX_SAFE_INTEGER / quantity)) {
-      setNotice("Không thể tính báo giá cho số lượng này. Kiểm tra giá nền và nhập số lượng hợp lệ.");
-      return;
-    }
-    try {
-      tinhGiaBaoGia(quoteBase, quantity, product.quote_tiers);
-      const current: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      if (!Array.isArray(current)) throw new Error("Danh sách báo giá đã lưu không đúng định dạng.");
-      const next = current.filter((entry) => entry && typeof entry === "object" && Number.isSafeInteger(entry.id)
-        && Number.isSafeInteger(entry.quantity) && entry.quantity >= 1 && entry.quantity <= 999999);
-      const item = { id: product.id, quantity, ...(variant ? { variantId: variant.id } : {}) };
-      const existing = next.findIndex((entry) => entry.id === product.id && (entry.variantId ?? null) === (variant?.id ?? null));
-      if (existing >= 0) next[existing] = item;
-      else next.push(item);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      setNotice(`${variant ? `${variant.name} của ` : ""}${product.name} đã được thêm vào bảng báo giá.`);
-    } catch (error) {
-      setNotice(error instanceof Error ? error.message : "Không lưu được danh sách báo giá. Hãy thử lại.");
-    }
-  }
-
   const quoteTierLabel = (tier: SanPhamChiTiet["quote_tiers"][number]) =>
     tier.discount_type === "percent" ? `Giảm ${tier.discount_value}%` : `Giảm ${displayMoney(tier.discount_value)} / ${unit}`;
   return <>
@@ -245,15 +222,14 @@ export default function ChiTietSanPham({ product, children }: { product: SanPham
           <div className="product-detail-actions">
             <button type="button" className="button product-primary-action" onClick={openQuote}><BieuTuong name="quote"/>Yêu cầu báo giá sỉ</button>
             <button ref={addCartButtonRef} type="button" className="button button-outline-dark product-add-cart" disabled={!validQuantity} onClick={addToCart}><BieuTuong name="cart"/>Thêm vào giỏ hàng</button>
-            {pricingMode === "quote" && quoteBase && <button type="button" className="button button-outline-dark product-save-quote" disabled={!validQuantity || !quotePrice} onClick={addToQuoteList}><BieuTuong name="list"/>Lưu vào bảng báo giá</button>}
           </div>
           {cartError && <p className="product-quote-error" role="alert">{cartError}</p>}
           {notice && <p className="product-detail-status" role="status">{notice}</p>}
         </div>
         <div className="product-order-footer">
           <p className="product-detail-disclaimer">Điều kiện cung ứng, thuế và giao nhận cần được xác nhận trước khi chốt đơn.</p>
-          <Link className="product-return-link" href="/bao-gia-san-pham#quote-summary-heading">
-            <BieuTuong name="file"/>Bảng báo giá sỉ
+          <Link className="product-return-link" href="/yeu-cau-bao-gia">
+            <BieuTuong name="file"/>Gửi yêu cầu báo giá
           </Link>
         </div>
       </div>
@@ -319,7 +295,7 @@ export default function ChiTietSanPham({ product, children }: { product: SanPham
           <a href="mailto:baoholaodongdankhue@gmail.com"><BieuTuong name="mail"/><span>Gửi email cho Đan Khuê</span></a>
         </div>
         <div className="product-purchase-links">
-          <Link href="/bao-gia-san-pham">Xem sản phẩm báo giá<BieuTuong name="right"/></Link>
+          <Link href="/yeu-cau-bao-gia">Gửi yêu cầu báo giá<BieuTuong name="right"/></Link>
           <a href="/ho-so-dan-khue.pdf" target="_blank" rel="noreferrer"><BieuTuong name="file"/>Hồ sơ năng lực</a>
         </div>
       </aside>

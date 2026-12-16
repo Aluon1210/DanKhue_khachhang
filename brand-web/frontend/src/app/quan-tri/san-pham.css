@@ -8,7 +8,7 @@
   border: 1px solid var(--control-line, var(--brand-border));
   border-radius: 5px;
   background: var(--brand-white);
-  color: var(--accent, var(--brand-primary));
+  color: var(--brand-ink);
   font: inherit;
 }
 .sp-admin button:hover:not(.admin-primary,:disabled) { background: var(--tint, var(--brand-white)); }
@@ -25,7 +25,7 @@
 .sp-box h2 { margin: 0 0 10px; }
 .sp-box label { display: block; color: var(--ink); margin-bottom: 8px; }
 .sp-box :is(label,details):last-child { margin-bottom: 0; }
-.sp-box summary { color: var(--accent); }
+.sp-box summary { color: var(--brand-ink); }
 .sp-admin :is(input:not([type=checkbox],[type=hidden]),select,textarea) {
   display: block;
   width: 100%;
@@ -38,7 +38,7 @@
   color: var(--ink);
   font: inherit;
 }
-.sp-admin :is(input,textarea)::placeholder { color: var(--muted); opacity: 1; }
+.sp-admin :is(input,textarea)::placeholder { color: var(--brand-muted); opacity: 1; }
 .sp-admin textarea { resize: vertical; }
 .sp-box label > .sp-title {
   min-height: 40px;
@@ -118,7 +118,7 @@
 .sp-save-dialog form { display: flex; justify-content: flex-end; }
 
 .desk a.sp-product-link {
-  color: var(--accent);
+  color: var(--brand-ink);
   text-decoration: underline;
   text-underline-offset: .2em;
 }
