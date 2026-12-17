@@ -1,4 +1,4 @@
-.dk-site:has(> .dk-site-content > .tai-khoan-truy-cap) > :is(.dk-header, .dk-footer) {
+.dk-site:has(> .dk-site-content > .tai-khoan-truy-cap) > :is(.dk-header, .dt-header, .dk-footer) {
   display: none;
 }
 

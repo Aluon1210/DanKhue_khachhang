@@ -12,6 +12,8 @@ colors:
   white: "#ffffff"
   surface: "#F1F5F9"
   border: "#E2E8F0"
+  bannerNavy: "#021642"
+  bannerDeep: "#010C28"
 typography:
   display:
     fontFamily: '"Be Vietnam Pro", sans-serif'
@@ -19,6 +21,12 @@ typography:
     fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "-0.025em"
+  hero:
+    fontFamily: '"Be Vietnam Pro", sans-serif'
+    fontSize: "clamp(40px,calc(18px + 3.4vw),72px)"
+    fontWeight: 700
+    lineHeight: 1.08
+    letterSpacing: "-0.028em"
   headline:
     fontFamily: '"Be Vietnam Pro", sans-serif'
     fontSize: "clamp(30px,calc(24px + .65vw),34px)"
@@ -77,10 +85,25 @@ components:
   text-link:
     typography: "{typography.label}"
     padding: "12px 0"
-  image-selector:
-    backgroundColor: "transparent"
-    width: "44px"
+  header:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.heading}"
+    height: "76px"
+  header-quote:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.white}"
+    rounded: "10px"
     height: "44px"
+  banner:
+    backgroundColor: "{colors.bannerNavy}"
+    textColor: "{colors.white}"
+    typography: "{typography.hero}"
+  banner-frame:
+    rounded: "20px"
+  banner-tab:
+    backgroundColor: "transparent"
+    textColor: "{colors.white}"
+    height: "104px"
 ---
 
 # Design System: Đan Khuê
@@ -91,14 +114,15 @@ components:
 
 Giữ nguyên thứ tự section, nội dung, hình ảnh, dữ liệu và chức năng của trang chủ hiện có. Tạo cảm giác công nghiệp hiện đại bằng chữ dễ quét, bề mặt trắng/xám sáng, đường viền trung tính và bóng nhẹ; xanh #030382 chỉ nhấn ở hành động, biểu tượng, liên kết và vùng nhận diện.
 
-Tài liệu ghi giao diện trang chủ đang triển khai tại `src/app/(khach-hang)/page.tsx`, `src/app/trang-chu-cung-ung.css` và `src/app/trang-chu-moi.css`. Font Be Vietnam Pro variable được tải bằng `next/font/local` ở `src/app/layout.tsx`, hỗ trợ trọng lượng 400–700 và ký tự tiếng Việt. Token nền tảng tập trung tại `src/app/bang-mau.css`; trang chủ ánh xạ token riêng mà không đổi màu nhận diện của các trang khác.
+Tài liệu ghi giao diện trang chủ đang triển khai tại `src/app/(khach-hang)/page.tsx`, `src/app/trang-chu-cung-ung.css` và `src/app/trang-chu-moi.css`. Header dùng chung nằm ở `src/app/dieu-huong-chung.tsx` + `src/app/dau-trang.css` (lớp `dt-`); banner trang chủ ở `src/app/banner-ba-nganh.tsx` + `src/app/banner-ba-nganh.css` (lớp `bn-`). Font Be Vietnam Pro variable được tải bằng `next/font/local` ở `src/app/layout.tsx`, hỗ trợ trọng lượng 400–700 và ký tự tiếng Việt. Token nền tảng tập trung tại `src/app/bang-mau.css`; trang chủ ánh xạ token riêng mà không đổi màu nhận diện của các trang khác.
 
 **Key Characteristics:**
 - Giữ ảnh thật, tỷ lệ/cách cắt và thứ tự section hiện tại.
-- H1 40–44px/700; H2 30–34px/600; H3 20–22px/600; tên sản phẩm 16px/600.
+- Banner H1 40–72px/700; H1 trang khác 40–44px/700; H2 30–34px/600; H3 20–22px/600; tên sản phẩm 16px/600.
 - Body 15px/400, line-height 1.6; menu và nút 500–600.
 - Nút 8px, card 12px, section 16px; elevation mềm màu slate.
-- Giữ sticky header, carousel chủ động, FAQ, tab sản phẩm và biểu mẫu tư vấn.
+- Header trắng một hàng dùng chung mọi trang; banner trang chủ là bảng điều khiển ba ngành trên nền xanh hải quân sâu.
+- Giữ tab sản phẩm, FAQ và biểu mẫu tư vấn.
 
 Bằng chứng: source trang chủ, CSS và font trong `public/phong-chu`; đối chiếu ảnh viewport 1440×900, 768×1024 và 390×844. Đây là bản ghi nguồn triển khai, không phải chứng nhận toàn bộ tiêu chí WCAG.
 
@@ -124,7 +148,8 @@ Cập nhật ngày 15/12/2026 cho hệ B2B Industrial Modern; xanh nhận diện
 Be Vietnam Pro variable được tự lưu trữ tại `public/phong-chu/be-vietnam-pro-variable.ttf`, hỗ trợ tiếng Việt và dải trọng lượng 400–700. `next/font/local` tải font với `font-display: swap` và cung cấp biến cho CSS toàn cục lẫn trang chủ.
 
 ### Hierarchy
-- **H1**: 40–44px; 700/1.2, giữ tối thiểu 40px trên điện thoại.
+- **H1 banner trang chủ**: 40–72px; 700/1.08, tracking -0.028em; ba dòng ngành, dòng đang chọn trắng, dòng khác trắng 34% (≥3:1 trên nền banner). Điện thoại 32–40px.
+- **H1 trang khác**: 40–44px; 700/1.2.
 - **H2**: 30–34px; 600/1.3.
 - **H3**: 20–22px; 600/1.4. Riêng tên sản phẩm 16px/600.
 - **Body**: 15px/400, line-height 1.6; secondary/muted dùng palette có tương phản.
@@ -135,18 +160,18 @@ Be Vietnam Pro variable được tự lưu trữ tại `public/phong-chu/be-viet
 
 ## Layout
 
-Giữ nguyên bố cục, thứ tự section, copy, hình ảnh, dữ liệu và luồng của `src/app/(khach-hang)/page.tsx`. Hero ảnh nền vẫn dùng lớp phủ trắng để chữ dễ đọc; danh mục, lợi ích, nhóm hàng, đối tác, quy trình, gallery, giới thiệu, FAQ và form tư vấn giữ nguyên thứ tự. Sticky header dùng bố cục desktop và chuyển sang menu/tìm kiếm trên mobile theo breakpoint của khung khách hàng. Các grid và carousel dùng breakpoint hiện có, không thay đổi cấu trúc component.
+Giữ nguyên bố cục, thứ tự section, copy, hình ảnh, dữ liệu và luồng của `src/app/(khach-hang)/page.tsx`. Banner trang chủ: lưới hai cột (chữ trái, khung ảnh ngành phải), dải ba tab ngành ở chân banner; điện thoại xếp ảnh trước, chữ sau, tab cuộn ngang. Ngay dưới là hàng bốn lợi ích nền trắng. Danh mục, lợi ích, nhóm hàng, đối tác, quy trình, gallery, giới thiệu, FAQ và form tư vấn giữ nguyên thứ tự. Header một hàng: từ 1180px hiện menu ngang; nhỏ hơn dùng ngăn kéo bên phải; dưới 768px ẩn tài khoản và nút báo giá khỏi hàng (có trong ngăn kéo). Các grid và carousel dùng breakpoint hiện có, không thay đổi cấu trúc component.
 
 ## Elevation & Depth
 
-Header dùng chung sticky trên đầu trang. Hero giữ ảnh thật cùng lớp phủ trắng chuyển sắc để đảm bảo tương phản chữ; lớp cong chân ảnh không mang bóng màu. Card dùng viền slate và bóng trung tính nhẹ, không có bóng tím hoặc elevation mạnh. Chuyển động carousel/tab giữ nguyên và tuân theo `prefers-reduced-motion`.
+Header sticky nền trắng 88% có blur; khi cuộn thu 76→64px (mobile 64→58px), bỏ viền đáy và thêm bóng mềm. Banner: ảnh banner quản trị là lớp nền (độ mờ 62%) dưới các lớp phủ xanh hải quân đậm dần sang trái để chữ luôn đạt tương phản; khung ảnh ngành nổi bằng bóng sâu ba lớp, thẻ chú thích trắng đè mép trái khung. Ba bậc bóng trang chủ (`--dk-bong-1/2/3`, sắc #02224A) ở `src/app/chieu-sau-trang-chu.css`. Card dùng viền slate và bóng trung tính nhẹ, không có bóng tím hoặc elevation mạnh. Chuyển động carousel/tab giữ nguyên và tuân theo `prefers-reduced-motion`.
 
 ### Named Rules
 **The Industrial surface Rule.** Tách nhóm nội dung bằng mặt trắng/xám sáng và viền slate; chỉ dùng bóng mềm, lệch nhẹ, không dùng halo xanh.
 
 ## Shapes
 
-Nút dùng bo 8px, card 12px, section 16px; nút điều khiển carousel và icon tròn giữ nguyên hình dạng bản địa. Đường viền component dùng #E2E8F0, biểu tượng điều hướng dùng SVG nét đồng nhất.
+Nút dùng bo 8px, card 12px, section 16px; khung ảnh banner bo 20px (điện thoại 16px), nút tạm dừng banner tròn. Đường viền component dùng #E2E8F0, biểu tượng điều hướng dùng SVG nét đồng nhất.
 
 ## Components
 
@@ -164,11 +189,11 @@ Các tên mặt hàng dưới lĩnh vực là danh sách văn bản, không ph�
 
 ### Navigation
 
-Header sticky hiện có giữ nguyên chức năng tìm kiếm, giỏ hàng, yêu cầu báo giá và menu responsive. Trên mobile, menu/tìm kiếm xếp lại theo layout hiện hữu; link, điều khiển và CTA giữ vùng tương tác tối thiểu 44px. Chỉ giảm độ nặng chữ menu/CTA ở trang chủ, không đổi route hoặc hành vi của header dùng chung.
+Header một hàng dùng chung mọi trang khách hàng: logo trái, menu giữa (Trang chủ, Về Đan Khuê, Giải pháp, Sản phẩm ▾, Bài viết ▾, Hỗ trợ), phải là tìm kiếm, tài khoản, giỏ hàng và nút "Yêu cầu báo giá" (#030382, bo 10px, cao 44px). Mục menu có gạch chân xanh 3px mọc từ giữa khi rê chuột/lấy nét và đứng yên ở mục đang xem (`aria-current`). Kính lúp mở thành ô tìm kiếm chiếm chỗ menu; từ 1440px nút tìm kiếm có chữ gợi ý. 1180–1279px ẩn dòng phụ logo và thu nút báo giá thành biểu tượng. Menu con và menu tài khoản là thẻ trắng bo 12px chỉ dùng bóng, không viền. Menu tài khoản là disclosure (`aria-expanded`, Esc đóng). Ngăn kéo là `<dialog>` modal trượt từ phải, chia nhóm Ngành hàng / Khám phá / Tài khoản. Mọi điều khiển tối thiểu 44px.
 
-### Bộ chọn ảnh
+### Banner ba ngành
 
-Ba nút 44×44px, mỗi nút có nhãn riêng và `aria-pressed`; trạng thái hiện tại dùng vạch dày 4px thay vạch 2px, đồng thời nhãn ảnh thông báo `aria-live="polite"`. Ảnh nền đánh dấu trang trí, ảnh đầu tải ưu tiên; chuyển opacity 0.7s ease, không tự chạy. Chỉ lựa chọn chủ động thay ảnh.
+Dải ba tab (`role="tablist"`, phím mũi tên/Home/End, roving tabindex) gồm biểu tượng, tên ngành và mô tả ngắn. Tab đang chọn có thanh tiến trình trắng 3px ở mép trên chạy 7 giây rồi chuyển ngành; dừng khi rê chuột, lấy nét trong banner hoặc bấm nút tạm dừng 44px; tắt hẳn khi `prefers-reduced-motion`. Chọn ngành thì dòng tương ứng trong H1 sáng lên, ảnh ngành hiện bằng clip-path từ phải (1s, ease-out) và thẻ chú thích đổi nội dung kèm liên kết vào danh mục ngành. Ảnh ngành lấy từ `/trang-chu-*.webp`; ảnh banner quản trị chỉ làm nền.
 
 ### Báo giá và câu hỏi
 
@@ -176,14 +201,14 @@ FAQ dùng nút có `aria-expanded`/`aria-controls`; một câu trả lời mở 
 
 Form tư vấn giữ nguyên các trường tên, điện thoại, email, nội dung, trạng thái gửi và thông báo xác nhận. Input cao 48px, chữ nhập 16px để tránh zoom trên điện thoại; placeholder tương phản tối thiểu 4.5:1.
 
-Carousel, tab sản phẩm, menu và FAQ tiếp tục hoạt động bằng các điều khiển hiện có. Chuyển động trang trí được tắt khi bật `prefers-reduced-motion`.
+Tab sản phẩm, menu và FAQ tiếp tục hoạt động bằng các điều khiển hiện có. Chuyển động trang trí được tắt khi bật `prefers-reduced-motion`.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** giữ phạm vi hệ trang chủ, kiểm tra CSS kế thừa trước khi áp dụng cho trang khác.
 - **Do** dùng ảnh thật có nguồn, giữ đường dẫn hồ sơ và văn bản tiếng Việt có dấu.
-- **Do** giữ lựa chọn ảnh chủ động, trạng thái bàn phím rõ và tùy chọn giảm chuyển động.
+- **Do** cho banner tự chuyển chỉ khi có nút tạm dừng, dừng khi rê chuột/lấy nét và tôn trọng giảm chuyển động.
 
 ### Don't:
 - **Don't** biến nhóm hàng thành sản phẩm có giá hoặc cam kết thương mại chưa được xác nhận.

@@ -13,6 +13,23 @@ const targets = [
   ".category-archive li", ".bv-feature", ".bv-card", ".bv-related-link",
 ].join(", ");
 
+// Chọn kiểu xuất hiện theo loại khối trên trang chủ: tiêu đề trượt ngang, khối lớn nổi lên từ xa, thẻ bật lên.
+function khungTrangChu(item: Element): Keyframe[] {
+  if (item.matches(".home-section-heading, .home-products-heading, .u339-hd")) {
+    return [{ opacity: 0, translate: "-36px 0" }, { opacity: 1, translate: "0 0" }];
+  }
+  if (item.matches(".home-partner, .dk-solution-strip, .dk-consult-inner, .dk-visit-grid, .dk-faq-image")) {
+    return [
+      { opacity: 0, translate: "0 64px", scale: ".94", filter: "blur(4px)" },
+      { opacity: 1, translate: "0 0", scale: "1", filter: "blur(0)" },
+    ];
+  }
+  return [
+    { opacity: 0, translate: "0 44px", scale: ".96" },
+    { opacity: 1, translate: "0 0", scale: "1" },
+  ];
+}
+
 export default function ChuyenDongKhiCuon({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -38,11 +55,16 @@ export default function ChuyenDongKhiCuon({ children }: { children: ReactNode })
         seen.add(item);
         if (!pending.delete(item) || motion.matches || item.matches(":focus-within")) continue;
 
-        delay = item.parentElement === previousParent ? Math.min(delay + 55, 165) : 0;
+        // Trang chủ dùng chuyển động đậm hơn (mờ + trượt + phóng) và so le dài hơn để tạo nhịp tầng lớp.
+        const trangChu = item.closest(".home-supply") !== null;
+        const buoc = trangChu ? 90 : 55;
+        delay = item.parentElement === previousParent ? Math.min(delay + buoc, trangChu ? 360 : 165) : 0;
         previousParent = item.parentElement;
         const animation = item.animate(
-          [{ translate: "0 18px" }, { translate: "0 0" }],
-          { duration: 780, delay, easing: "cubic-bezier(.22, .75, .25, 1)", fill: "backwards" },
+          trangChu ? khungTrangChu(item) : [{ translate: "0 18px" }, { translate: "0 0" }],
+          trangChu
+            ? { duration: 950, delay, easing: "cubic-bezier(.16, 1, .3, 1)", fill: "backwards" }
+            : { duration: 780, delay, easing: "cubic-bezier(.22, .75, .25, 1)", fill: "backwards" },
         );
         active.add(animation);
         animation.onfinish = animation.oncancel = () => active.delete(animation);

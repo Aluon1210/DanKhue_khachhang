@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState, type FocusEvent } from "react";
+import { useEffect, useRef, useState, type FocusEvent, type ReactNode } from "react";
 import type { CategoryMenuItem } from "@/models/cay-danh-muc";
 import { getAccount } from "./actions";
 import { useCart } from "./gio-hang";
@@ -11,27 +11,54 @@ import BieuTuong from "./bieu-tuong-trang-chu";
 import MenuDanhMuc from "./menu-danh-muc";
 import TimKiemNhanh from "./tim-kiem-nhanh";
 import { ACCOUNT_TOKEN_CHANGE, ACCOUNT_TOKEN_KEY, setAccountToken } from "./phien-tai-khoan";
+import "./dau-trang.css";
 
+const nganhChinh = [
+  ["bao-ho-lao-dong", "Bảo hộ lao động"],
+  ["trang-phuc-dong-phuc", "Đồng phục"],
+  ["van-phong-pham", "Văn phòng phẩm"],
+] as const;
+
+/* Mục menu có gạch chân xanh; mục đang xem giữ gạch chân. */
+function MucMenu({ active, children }: { active?: boolean; children: ReactNode }) {
+  return <span className="dt-nav-item" data-active={active ? "" : undefined}>{children}</span>;
+}
+
+/*
+  Đầu trang dùng chung cho mọi trang khách hàng: một hàng gồm logo, menu, tìm kiếm,
+  tài khoản, giỏ hàng và nút báo giá; thu gọn khi cuộn. Dưới 1180px menu chuyển vào ngăn kéo.
+*/
 export default function DieuHuongChung() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const [accountName, setAccountName] = useState("");
   const [categories, setCategories] = useState<CategoryMenuItem[]>([]);
   const [postCategories, setPostCategories] = useState<CategoryMenuItem[]>([]);
+  const [scrolled, setScrolled] = useState(false);
   const accountMenuRef = useRef<HTMLDivElement>(null);
-  const mobileMenuRef = useRef<HTMLDetailsElement>(null);
-  const router = useRouter();
-  const home = usePathname() === "/";
   const drawerRef = useRef<HTMLDialogElement>(null);
-
-  useEffect(() => {
-    if (!home) return;
-    const mobile = window.matchMedia("(max-width: 767px)");
-    const closeOnResize = () => { if (!mobile.matches) drawerRef.current?.close(); };
-    mobile.addEventListener("change", closeOnResize);
-    return () => mobile.removeEventListener("change", closeOnResize);
-  }, [home]);
+  const router = useRouter();
+  const pathname = usePathname();
   const { items } = useCart();
+
+  // Bật trạng thái thu gọn khi trang đã cuộn quá mép trên.
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 8);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  // Đóng ngăn kéo khi màn hình đủ rộng để hiện menu ngang.
+  useEffect(() => {
+    const wide = window.matchMedia("(min-width: 1180px)");
+    const close = () => { if (wide.matches) drawerRef.current?.close(); };
+    wide.addEventListener("change", close);
+    return () => wide.removeEventListener("change", close);
+  }, []);
+
+  // Đóng ngăn kéo khi chuyển trang.
+  useEffect(() => { drawerRef.current?.close(); }, [pathname]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -52,9 +79,7 @@ export default function DieuHuongChung() {
 
   useEffect(() => {
     function closeOnOutsidePress(event: PointerEvent) {
-      const target = event.target as Node;
-      if (!accountMenuRef.current?.contains(target)) setAccountOpen(false);
-      if (!mobileMenuRef.current?.contains(target)) closeMobileMenu();
+      if (!accountMenuRef.current?.contains(event.target as Node)) setAccountOpen(false);
     }
     document.addEventListener("pointerdown", closeOnOutsidePress);
     return () => document.removeEventListener("pointerdown", closeOnOutsidePress);
@@ -95,120 +120,93 @@ export default function DieuHuongChung() {
     if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setAccountOpen(false);
   }
 
-  function closeMobileMenu() {
-    if (mobileMenuRef.current) mobileMenuRef.current.open = false;
-  }
-
+  const closeDrawer = () => drawerRef.current?.close();
   const productMenu = { name: "Sản phẩm", href: "/#danh-muc", categoryPath: "/danh-muc/", categories };
   const postMenu = { name: "Bài viết", href: "/bai-viet", categoryPath: "/bai-viet?danh-muc=", categories: postCategories };
+  const onProducts = pathname.startsWith("/danh-muc") || pathname.startsWith("/san-pham");
 
   return (
-    <header className={`dk-header${searchOpen ? " dk-header--search-open" : ""}`}>
-      <div className="dk-container dk-header-inner">
-        <Link className="dk-brand" href="/" aria-label="Đan Khuê, trang chủ">
-          <Image className="dk-logo" src="/logo-dan-khue-khien.png" alt="" width={52} height={52} loading="eager" />
+    <header className="dt-header" data-scrolled={scrolled ? "" : undefined} data-search={searchOpen ? "" : undefined}>
+      <div className="dk-container dt-bar">
+        <Link className="dt-brand" href="/" aria-label="Đan Khuê, trang chủ">
+          <Image className="dt-logo" src="/logo-dan-khue-khien.png" alt="" width={52} height={52} loading="eager" />
           <span>ĐAN KHUÊ<small>Bảo hộ lao động</small></span>
         </Link>
-        <nav className="dk-desktop-nav" aria-label="Điều hướng chính">
-          <Link href="/">Trang chủ</Link>
-          <Link href="/#ve-dan-khue">Về Đan Khuê</Link>
-          <Link href="/#giai-phap">Giải pháp</Link>
-          <MenuDanhMuc {...productMenu} desktop />
-          <MenuDanhMuc {...postMenu} desktop />
-          <Link href="/#cau-hoi">Hỗ trợ</Link>
+
+        <nav className="dt-nav" aria-label="Điều hướng chính">
+          <MucMenu active={pathname === "/"}><Link href="/" aria-current={pathname === "/" ? "page" : undefined}>Trang chủ</Link></MucMenu>
+          <MucMenu><Link href="/#ve-dan-khue">Về Đan Khuê</Link></MucMenu>
+          <MucMenu><Link href="/#giai-phap">Giải pháp</Link></MucMenu>
+          <MucMenu active={onProducts}><MenuDanhMuc {...productMenu} desktop /></MucMenu>
+          <MucMenu active={pathname.startsWith("/bai-viet")}><MenuDanhMuc {...postMenu} desktop /></MucMenu>
+          <MucMenu><Link href="/#cau-hoi">Hỗ trợ</Link></MucMenu>
         </nav>
-        <div className="dk-header-actions">
+
+        <div className="dt-actions">
           <TimKiemNhanh open={searchOpen} onOpenChange={setSearchOpen} />
-          <div className="dk-account-menu" ref={accountMenuRef} onMouseEnter={() => setAccountOpen(true)} onMouseLeave={() => setAccountOpen(false)} onFocus={() => setAccountOpen(true)} onBlur={closeAccountMenuOnBlur}>
-            <button className="dk-account-link dk-account-trigger" type="button" aria-label={accountName ? `Tài khoản của ${accountName}` : "Đăng nhập hoặc đăng ký"} title={accountName || "Đăng nhập hoặc đăng ký"} aria-expanded={accountOpen} aria-haspopup="menu" onClick={handleAccountClick}>
+          <div className="dt-account" ref={accountMenuRef} onMouseEnter={() => setAccountOpen(true)} onMouseLeave={() => setAccountOpen(false)} onBlur={closeAccountMenuOnBlur}
+            onKeyDown={(event) => { if (event.key === "Escape" && accountOpen) { setAccountOpen(false); event.currentTarget.querySelector("button")?.focus(); } }}>
+            <button className="dt-icon-button" type="button" aria-label={accountName ? `Tài khoản của ${accountName}` : "Đăng nhập hoặc đăng ký"} title={accountName || "Đăng nhập hoặc đăng ký"} aria-expanded={accountOpen} aria-controls="dt-account-menu" onClick={handleAccountClick}>
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M5 20c.7-4 3-6 7-6s6.3 2 7 6" /></svg>
             </button>
-            {accountOpen && <div className="dk-account-dropdown" role="menu">
+            {accountOpen && <div className="dt-account-menu" id="dt-account-menu">
               {accountName ? <>
-                <Link href="/tai-khoan" role="menuitem" onClick={() => setAccountOpen(false)}>Thông tin cá nhân</Link>
-                <Link href="/lich-su-don-hang" role="menuitem" onClick={() => setAccountOpen(false)}>Lịch sử đơn hàng</Link>
-                <button type="button" role="menuitem" onClick={logout}>Đăng xuất</button>
-              </> : <Link href="/tai-khoan" role="menuitem" onClick={() => setAccountOpen(false)}>Đăng nhập / Đăng ký</Link>}
+                <p className="dt-account-name">{accountName}</p>
+                <Link href="/tai-khoan" onClick={() => setAccountOpen(false)}>Thông tin cá nhân</Link>
+                <Link href="/lich-su-don-hang" onClick={() => setAccountOpen(false)}>Lịch sử đơn hàng</Link>
+                <button type="button" onClick={logout}>Đăng xuất</button>
+              </> : <Link href="/tai-khoan" onClick={() => setAccountOpen(false)}>Đăng nhập / Đăng ký</Link>}
             </div>}
           </div>
-          <Link className="dk-account-link dk-cart-link" href="/gio-hang" aria-label={`Giỏ hàng${items.length > 0 ? `, ${items.length} dòng sản phẩm` : ""}`} title="Giỏ hàng">
+          <Link className="dt-icon-button dt-cart" href="/gio-hang" aria-label={`Giỏ hàng${items.length > 0 ? `, ${items.length} dòng sản phẩm` : ""}`} title="Giỏ hàng">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L20.5 8H7" /><circle cx="10" cy="19" r="1" /><circle cx="18" cy="19" r="1" /></svg>
-            {items.length > 0 && <span className="dk-cart-count" aria-hidden="true">{items.length}</span>}
+            {items.length > 0 && <span className="dt-cart-count" aria-hidden="true">{items.length}</span>}
           </Link>
-          <Link className="dk-button" href="/yeu-cau-bao-gia">
-            Yêu cầu báo giá <span>→</span>
+          <Link className="dt-quote" href="/yeu-cau-bao-gia">
+            <BieuTuong name="quote" /><span>Yêu cầu báo giá</span>
+          </Link>
+          <button className="dt-icon-button dt-menu-open" type="button" aria-label="Mở menu" aria-haspopup="dialog"
+            onClick={() => { setSearchOpen(false); drawerRef.current?.showModal(); }}>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <dialog className="dt-drawer" ref={drawerRef} aria-labelledby="dt-drawer-title"
+        onClick={(event) => { if (event.target === event.currentTarget) closeDrawer(); }}>
+        <div className="dt-drawer-panel">
+          <div className="dt-drawer-head">
+            <strong id="dt-drawer-title">Danh mục</strong>
+            <button className="dt-icon-button" type="button" aria-label="Đóng menu" onClick={closeDrawer}>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+            </button>
+          </div>
+          <nav aria-label="Điều hướng thu gọn" onClick={(event) => {
+            if ((event.target as Element).closest("a")) closeDrawer();
+          }}>
+            <p className="dt-drawer-group">Ngành hàng</p>
+            {nganhChinh.map(([slug, title]) => {
+              const category = categories.find((item) => item.slug === slug || item.name === title);
+              return <MenuDanhMuc key={slug} name={title} href={"/danh-muc/" + (category?.slug ?? slug)}
+                categories={category?.children ?? []} categoryPath="/danh-muc/" />;
+            })}
+            <p className="dt-drawer-group">Khám phá</p>
+            <MenuDanhMuc {...productMenu} />
+            <MenuDanhMuc {...postMenu} />
+            <Link href="/">Trang chủ</Link>
+            <Link href="/#ve-dan-khue">Về Đan Khuê</Link>
+            <Link href="/#giai-phap">Giải pháp</Link>
+            <Link href="/#cau-hoi">Hỗ trợ</Link>
+            <p className="dt-drawer-group">Tài khoản</p>
+            <Link href="/tai-khoan">{accountName ? `Tài khoản của ${accountName}` : "Đăng nhập / Đăng ký"}</Link>
+            {accountName && <Link href="/lich-su-don-hang">Lịch sử đơn hàng</Link>}
+            <Link href="/gio-hang">Giỏ hàng{items.length > 0 && ` (${items.length})`}</Link>
+          </nav>
+          <Link className="dt-quote dt-drawer-quote" href="/yeu-cau-bao-gia" onClick={closeDrawer}>
+            <BieuTuong name="quote" /><span>Yêu cầu báo giá</span>
           </Link>
         </div>
-        {home && <>
-          <Link className="home-header-quote" href="/yeu-cau-bao-gia" aria-label="Yêu cầu báo giá">
-            <BieuTuong name="quote" />
-          </Link>
-          <button className="home-menu-open" type="button" aria-label="Mở menu" aria-haspopup="dialog"
-            onClick={() => { setSearchOpen(false); drawerRef.current?.showModal(); }}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" /></svg>
-          </button>
-          <dialog className="home-menu-dialog" ref={drawerRef} aria-labelledby="home-menu-title">
-            <div className="home-menu-heading">
-              <strong id="home-menu-title">Danh mục</strong>
-              <button type="button" aria-label="Đóng menu" onClick={() => drawerRef.current?.close()}>×</button>
-            </div>
-            <nav aria-label="Điều hướng trang chủ" onClick={(event) => {
-              if ((event.target as Element).closest("a")) drawerRef.current?.close();
-            }}>
-              {[
-                ["bao-ho-lao-dong", "Bảo hộ lao động"],
-                ["trang-phuc-dong-phuc", "Đồng phục"],
-                ["van-phong-pham", "Văn phòng phẩm"],
-              ].map(([slug, title]) => {
-                const category = categories.find((item) => item.slug === slug || item.name === title);
-                return <MenuDanhMuc key={slug} name={title} href={"/danh-muc/" + (category?.slug ?? slug)}
-                  categories={category?.children ?? []} categoryPath="/danh-muc/" />;
-              })}
-              <MenuDanhMuc {...productMenu} />
-              <MenuDanhMuc {...postMenu} />
-              <Link href="/">Trang chủ</Link>
-              <Link href="/#ve-dan-khue">Về Đan Khuê</Link>
-              <Link href="/#giai-phap">Giải pháp</Link>
-              <Link href="/#cau-hoi">Hỗ trợ</Link>
-              <Link href="/tai-khoan">Tài khoản</Link>
-              {accountName && <Link href="/lich-su-don-hang">Lịch sử đơn hàng</Link>}
-              <Link href="/gio-hang">Giỏ hàng{items.length > 0 && ` (${items.length})`}</Link>
-              <Link className="home-menu-quote" href="/yeu-cau-bao-gia">Yêu cầu báo giá <BieuTuong name="arrow" /></Link>
-            </nav>
-          </dialog>
-        </>}
-        <details
-          className="dk-mobile-menu"
-          ref={mobileMenuRef}
-          onBlur={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget)) closeMobileMenu();
-          }}
-          onKeyDown={(event) => {
-            if (event.key !== "Escape" || !event.currentTarget.open) return;
-            event.preventDefault();
-            closeMobileMenu();
-            event.currentTarget.querySelector("summary")?.focus();
-          }}
-        >
-          <summary aria-label="Menu điều hướng">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path className="dk-menu-open-icon" d="M4 6h16M4 12h16M4 18h16" />
-              <path className="dk-menu-close-icon" d="m6 6 12 12M18 6 6 18" />
-            </svg>
-          </summary>
-          <nav aria-label="Điều hướng chính thu gọn">
-            <Link href="/" onClick={closeMobileMenu}>Trang chủ</Link>
-            <Link href="/#ve-dan-khue" onClick={closeMobileMenu}>Về Đan Khuê</Link>
-            <Link href="/#giai-phap" onClick={closeMobileMenu}>Giải pháp</Link>
-            <MenuDanhMuc {...productMenu} onNavigate={closeMobileMenu} />
-            <MenuDanhMuc {...postMenu} onNavigate={closeMobileMenu} />
-            <Link href="/#cau-hoi" onClick={closeMobileMenu}>Hỗ trợ</Link>
-            <Link className="dk-mobile-account" href="/tai-khoan" onClick={closeMobileMenu}>Tài khoản</Link>
-            {accountName && <Link className="dk-mobile-account" href="/lich-su-don-hang" onClick={closeMobileMenu}>Lịch sử đơn hàng</Link>}
-            <Link className="dk-mobile-quote" href="/yeu-cau-bao-gia" onClick={closeMobileMenu}>Yêu cầu báo giá</Link>
-          </nav>
-        </details>
-      </div>
+      </dialog>
     </header>
   );
 }

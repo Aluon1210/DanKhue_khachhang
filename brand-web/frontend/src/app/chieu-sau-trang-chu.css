@@ -1,0 +1,64 @@
+/*
+  Chiều sâu trang chủ: ba bậc đổ bóng pha sắc xanh thương hiệu để tách lớp nội dung,
+  thẻ nhấc lên khi rê chuột.
+  Nạp sau trang-chu-cung-ung.css và trang-chu-mobile.css để ghi đè các biến bóng đang tắt.
+*/
+.dk-site .dk-home.home-supply {
+  --dk-bong-mau: 2 34 74;
+  /* Bậc 1: thẻ nằm sát nền. */
+  --dk-bong-1:
+    0 1px 2px rgb(var(--dk-bong-mau) / .06),
+    0 4px 12px -2px rgb(var(--dk-bong-mau) / .08),
+    0 16px 32px -18px rgb(var(--dk-bong-mau) / .2);
+  /* Bậc 2: khối lớn nổi khỏi nền. */
+  --dk-bong-2:
+    0 2px 4px rgb(var(--dk-bong-mau) / .06),
+    0 12px 28px -8px rgb(var(--dk-bong-mau) / .14),
+    0 32px 64px -28px rgb(var(--dk-bong-mau) / .3);
+  /* Bậc 3: phần tử đang được rê chuột hoặc lớp nổi trên ảnh. */
+  --dk-bong-3:
+    0 4px 8px rgb(var(--dk-bong-mau) / .07),
+    0 20px 40px -12px rgb(var(--dk-bong-mau) / .22),
+    0 44px 80px -32px rgb(var(--dk-bong-mau) / .38);
+  --dk-nhac-len: cubic-bezier(.22, 1, .36, 1);
+
+  --home-shadow: var(--dk-bong-1);
+  --home-shadow-hover: var(--dk-bong-3);
+  --dk-card-shadow: var(--dk-bong-1);
+  --dk-card-shadow-active: var(--dk-bong-3);
+}
+
+/* Khối lớn đứng ở tầng cao hơn thẻ thường. */
+.dk-site .home-supply :is(.home-partner, .dk-consult-inner) { box-shadow: var(--dk-bong-2); }
+.dk-site .home-supply .dk-solution-strip { --solution-shadow: var(--dk-bong-2); }
+
+/* Ô danh mục trên điện thoại. */
+.dk-site .home-supply .home-category { box-shadow: var(--dk-bong-1); }
+
+/* Số thứ tự quy trình nổi trên dải xanh. */
+.dk-site .home-supply .home-process-number {
+  box-shadow: 0 2px 4px rgb(0 0 0 / .12), 0 10px 22px -8px rgb(0 0 0 / .4);
+}
+
+/* Nút chính có bóng màu nhẹ để dẫn mắt. */
+.dk-site .home-supply .home-action-primary { box-shadow: 0 8px 20px -10px rgb(var(--brand-primary-rgb) / .55); }
+
+/* Nhấc thẻ lên khi rê chuột: dùng thuộc tính translate để không đè transform sẵn có. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .dk-site .home-supply :is(.home-category, .u339-cd, .u039-row, .dk-faq-item, .home-action, .dk-needs-list > li) {
+    transition:
+      translate .45s var(--dk-nhac-len),
+      box-shadow .45s var(--dk-nhac-len),
+      background-color .2s ease,
+      border-color .2s ease,
+      color .2s ease;
+  }
+  .dk-site .home-supply :is(.home-category, .u339-cd, .u039-row, .dk-needs-list > li):hover {
+    translate: 0 -6px;
+    box-shadow: var(--dk-bong-3);
+  }
+  .dk-site .home-supply .dk-faq-item:hover { translate: 0 -3px; box-shadow: var(--dk-bong-2); }
+  .dk-site .home-supply .home-action:hover { translate: 0 -2px; }
+  .dk-site .home-supply .home-action-primary:hover { box-shadow: 0 14px 28px -12px rgb(var(--brand-primary-rgb) / .65); }
+  .dk-site .home-supply .home-action:active { translate: 0 0; }
+}

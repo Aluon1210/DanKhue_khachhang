@@ -7,8 +7,9 @@ import Link from "next/link";
 import { categoryTree } from "@/models/cay-danh-muc";
 import { listCategories } from "@/models/danh-muc-san-pham";
 import { laySanPhamTrangChu } from "@/models/san-pham-trang-chu";
-import AnhBanner from "../anh-banner";
+import BannerBaNganh from "../banner-ba-nganh";
 import AnhGiaiPhap from "../anh-giai-phap";
+import BaiVietTrangChu from "../bai-viet-trang-chu";
 import { listBanners } from "../banner-actions";
 import BieuTuong, { type BieuTuongTrangChu } from "../bieu-tuong-trang-chu";
 import CauHoiThuongGap from "../cau-hoi-thuong-gap";
@@ -22,6 +23,8 @@ import "../danh-muc.css";
 import "../gioi-thieu-dan-khue.css";
 import "../trang-chu-cung-ung.css";
 import "../trang-chu-mobile.css";
+import "../chieu-sau-trang-chu.css";
+import "../banner-ba-nganh.css";
 
 export const dynamic = "force-dynamic";
 
@@ -176,18 +179,10 @@ export default async function Home() {
   return (
     <div className="dk-home home-supply" id="dau-trang">
       <main id="noi-dung" tabIndex={-1}>
-        <section className="dk-hero home-hero" aria-label="Giới thiệu Đan Khuê">
-          <div className="home-hero-media"><AnhBanner banners={banners} /></div>
-          <div className="dk-container home-hero-copy">
-            <p className="home-hero-label">Đồng hành cùng doanh nghiệp</p>
-            <h1 id="home-title"><span className="home-wide-only">Bảo hộ lao động</span><span className="home-mobile-only">Cung ứng cho<br />doanh nghiệp</span></h1>
-            <p className="home-hero-description"><span className="home-wide-only">Cung cấp bảo hộ lao động, đồng phục, thiết bị vật tư và văn phòng phẩm. Tập hợp nhu cầu, đối chiếu quy cách và nhận báo giá qua một đầu mối.</span><span className="home-mobile-only">Bảo hộ, đồng phục, thiết bị và văn phòng phẩm qua một đầu mối báo giá.</span></p>
-            <div className="home-actions">
-              <Link href="/yeu-cau-bao-gia" className="home-action home-action-primary"><BieuTuong name="quote" /> Yêu cầu báo giá <BieuTuong name="arrow" /></Link>
-              <a href="#tu-van" className="home-action home-action-inverse"><BieuTuong name="headset" /> Tư vấn giải pháp</a>
-            </div>
-          </div>
-        </section>
+        <BannerBaNganh
+          nganh={solutions.slice(0, 3).map(({ slug, title, subtitle, description, image, href, icon }) => ({ slug, title, subtitle, description, image, href, icon }))}
+          anhNen={banners.length ? banners.map((item) => ({ src: item.src, alt: item.title })) : [{ src: "/trang-chu-kho-hang.webp", alt: "" }]}
+        />
 
         <nav className="dk-container home-categories" aria-label="Danh mục nổi bật">
           {solutions.slice(0, 3).map((item) => (
@@ -254,6 +249,7 @@ export default async function Home() {
 
         <GioiThieuDanKhue />
         <CauHoiThuongGap questions={questions} />
+        <BaiVietTrangChu />
         <FormTuVan />
       </main>
     </div>

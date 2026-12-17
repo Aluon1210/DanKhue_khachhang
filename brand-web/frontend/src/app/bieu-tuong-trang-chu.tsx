@@ -1,6 +1,7 @@
 const paths = {
   arrow: <path d="M4 12h15m-6-6 6 6-6 6" />,
   left: <path d="m14 6-6 6 6 6" />,
+  play: <path d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22ZM9 7.2v9.6L17.2 12 9 7.2Z" fill="currentColor" fillRule="evenodd" stroke="none" />,
   right: <path d="m10 6 6 6-6 6" />,
   chevronDown: <path d="m6 9 6 6 6-6" />,
   helmet: <><path d="M4 16v-2a8 8 0 0 1 16 0v2M2 16h20v3H2zM12 6v5M8 7l1 4m7-4-1 4" /></>,

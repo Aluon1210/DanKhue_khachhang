@@ -36,7 +36,7 @@ export default function KhungKhachHang({ children }: { children: ReactNode }) {
           </div>
           <FooterGroup title="Giải pháp">{giaiPhap.map(([slug, title]) => <Link key={slug} href={`/danh-muc/${slug}`}>{title}</Link>)}</FooterGroup>
           <FooterGroup title="Về Đan Khuê"><Link href="/#ve-dan-khue">Giới thiệu</Link><a href="/ho-so-dan-khue.pdf">Hồ sơ năng lực</a></FooterGroup>
-          <FooterGroup title="Hỗ trợ"><Link href="/#cau-hoi">Câu hỏi thường gặp</Link><Link href="/yeu-cau-bao-gia">Yêu cầu báo giá</Link></FooterGroup>
+          <FooterGroup title="Hỗ trợ"><Link href="/bai-viet">Bài viết</Link><Link href="/#cau-hoi">Câu hỏi thường gặp</Link><Link href="/yeu-cau-bao-gia">Yêu cầu báo giá</Link></FooterGroup>
           <div>
             <strong>Liên hệ</strong>
             <a href="tel:0989062212">Điện thoại: 0989 062 212</a>

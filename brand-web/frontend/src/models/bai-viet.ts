@@ -53,12 +53,13 @@ function hienThiBaiViet(bai: BaiVietCongKhai, content = cleanDescription(bai.con
 
 const cotBaiViet = "slug, title, excerpt, content, og_image_url, published_at, noindex";
 
-export async function layBaiVietDaXuatBan(categoryIds?: number[]) {
+// Lấy bài đã xuất bản, mới nhất đứng trước; có thể lọc theo danh mục và giới hạn số bài.
+export async function layBaiVietDaXuatBan(categoryIds?: number[], gioiHan?: number) {
   if (categoryIds?.length === 0) return [];
   const [rows] = await db.query<BaiVietCongKhai[]>(
     `SELECT ${cotBaiViet} FROM posts WHERE status = 'published'${categoryIds ? " AND category_id IN (?)" : ""}
-     ORDER BY published_at DESC, id DESC`,
-    categoryIds ? [categoryIds] : [],
+     ORDER BY published_at DESC, id DESC${gioiHan ? " LIMIT ?" : ""}`,
+    [...(categoryIds ? [categoryIds] : []), ...(gioiHan ? [gioiHan] : [])],
   );
   return rows.map((bai) => hienThiBaiViet(bai));
 }
