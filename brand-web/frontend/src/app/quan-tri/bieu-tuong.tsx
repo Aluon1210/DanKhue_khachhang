@@ -1,4 +1,7 @@
 const paths = {
+  overview: "M3 3h8v8H3z M15 3h6v5h-6z M15 12h6v9h-6z M3 15h8v6H3z",
+  panel: "M3 4h18v16H3z M9 4v16",
+  help: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M9 9a3 3 0 0 1 6 0c0 2-3 2-3 5 M12 17h.01",
   box: "M12 2 3 7v10l9 5 9-5V7Zm-9 5 9 5 9-5m-9 5v10M7.5 4.5l9 5",
   layers: "m12 3 10 5-10 5L2 8Zm-9 10 9 5 9-5M3 17l9 5 9-5",
   image: "M3 4h18v16H3z M4 17l5-5 4 4 3-4 5 5 M15 8h.01",

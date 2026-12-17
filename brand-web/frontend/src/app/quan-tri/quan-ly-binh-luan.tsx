@@ -5,9 +5,10 @@ import { deleteComment, listAdminComments, markCommentViewed, setCommentStatus, 
 import { ADMIN_UNREAD_EVENT } from "./dieu-huong";
 import { getAdminUnreadCounts } from "./thong-bao-actions";
 
-export default function QuanLyBinhLuan({ token }: { token: string }) {
+export default function QuanLyBinhLuan({ token, canDelete }: { token: string; canDelete: boolean }) {
   const [rows, setRows] = useState<Comment[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   const load = useCallback(async () => {
@@ -18,7 +19,7 @@ export default function QuanLyBinhLuan({ token }: { token: string }) {
       setUnreadCount(counts.comments);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Không tải được bình luận.");
-    }
+    } finally { setLoading(false); }
   }, [token]);
 
   useEffect(() => {
@@ -81,13 +82,13 @@ export default function QuanLyBinhLuan({ token }: { token: string }) {
             <p>{row.content}</p>
           </details>
         </td>
-        <td><span className={`admin-status ${row.status === "approved" ? "status-published" : ""}`}>{row.status === "approved" ? "Đã duyệt" : row.status === "rejected" ? "Đã ẩn" : "Chờ duyệt"}</span></td>
+        <td><span className={`admin-status ${row.status === "approved" ? "status-published" : row.status === "pending" ? "status-pending" : "status-neutral"}`}>{row.status === "approved" ? "Đã duyệt" : row.status === "rejected" ? "Đã ẩn" : "Chờ duyệt"}</span></td>
         <td className="admin-row-actions">
           <button type="button" onClick={() => void status(row.id, "approved")}>Duyệt</button>
           <button type="button" onClick={() => void status(row.id, "rejected")}>Ẩn</button>
-          <button className="danger" type="button" onClick={() => void remove(row.id)}>Xóa</button>
+          {canDelete && <button className="danger" type="button" onClick={() => void remove(row.id)}>Xóa</button>}
         </td>
       </tr>)}</tbody>
-    </table>{!rows.length && <p className="admin-empty">Chưa có bình luận nào.</p>}</div></section>
+    </table>{loading && <p className="desk-loading" role="status">Đang tải bình luận…</p>}{!loading && !error && !rows.length && <p className="admin-empty">Chưa có bình luận nào.</p>}</div></section>
   </>;
 }

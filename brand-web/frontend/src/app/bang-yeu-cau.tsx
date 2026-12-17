@@ -83,6 +83,9 @@ export default function BangYeuCau({ tuGioHang = false }: { tuGioHang?: boolean 
     try {
       const accountToken = sessionStorage.getItem("dan-khue-account-token") || undefined;
       const result = await submitConsultation({
+        kind: "quote",
+        company: doanhNghiep,
+        note: tuGioHang ? banNhap?.note : undefined,
         name: ten,
         phone: dienThoai,
         email,

@@ -89,8 +89,9 @@ export async function exportSeeder() {
     schema.push('SET FOREIGN_KEY_CHECKS = @seed_previous_foreign_keys;', '');
 
     const seed = [
+      '-- BEGIN CATALOGUE SEED',
       `-- Seeder website Đan Khuê từ database local, cập nhật ${date}.`,
-      '-- Chạy sau 001-schema-day-du.sql, trên database có các bảng nội dung trống.',
+      '-- Được thực thi sau phần schema trong cùng tệp; chỉ dùng để khởi tạo database trống.',
       '-- Không chứa tài khoản thật, mật khẩu, phiên đăng nhập, giỏ hàng hoặc giao dịch khách hàng.',
       'SET NAMES utf8mb4;', 'SET @seed_previous_time_zone = @@session.time_zone;',
       'SET @seed_previous_sql_mode = @@session.sql_mode;', "SET time_zone = '+00:00';",
@@ -125,8 +126,7 @@ export async function exportSeeder() {
     seed.push('COMMIT;', 'SET time_zone = @seed_previous_time_zone;', 'SET sql_mode = @seed_previous_sql_mode;', '');
     await connection.rollback();
     const files = [
-      ['001-schema-day-du.sql', schema.join('\n')],
-      ['du-lieu-san-pham.sql', seed.join('\n')],
+      ['001-khoi-tao-day-du.sql', `${schema.join('\n')}\n${seed.join('\n')}`],
       ['seeder-manifest.json', `${JSON.stringify(manifest, null, 2)}\n`],
     ];
     await mkdir(databaseDirectory, { recursive: true });

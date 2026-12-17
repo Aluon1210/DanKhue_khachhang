@@ -198,6 +198,9 @@ export default function GioHang() {
     try {
       const accountToken = sessionStorage.getItem(ACCOUNT_TOKEN_KEY) || undefined;
       const result = await submitConsultation({
+        kind: "quote",
+        company: companyName,
+        note,
         name: contactName,
         phone,
         email,
@@ -220,11 +223,19 @@ export default function GioHang() {
         // Yêu cầu đã được lưu; giỏ hàng cục bộ sẽ được đồng bộ ở lần thay đổi kế tiếp.
       }
       setSelectedIds(new Set());
-      const delivery = [
-        "emailSent" in result && result.emailSent ? "đã gửi email thông báo" : null,
-        "zaloSent" in result && result.zaloSent ? "đã gửi thông báo Zalo" : null,
-      ].filter(Boolean).join(" và ");
-      setSuccessDetails(delivery ? `Hệ thống ${delivery} cho bộ phận phụ trách.` : "Yêu cầu đã được lưu để bộ phận phụ trách liên hệ lại.");
+      const emailDelivery = "emailSent" in result && result.emailSent
+        ? "đã gửi"
+        : "emailConfigured" in result && result.emailConfigured
+          ? "chưa gửi được"
+          : "chưa cấu hình";
+      const zaloDelivery = "zaloDocumentSent" in result && result.zaloDocumentSent
+        ? "đã gửi tin nhắn kèm PDF"
+        : "zaloSent" in result && result.zaloSent
+          ? "đã gửi tin nhắn nhưng chưa đính kèm được PDF"
+          : "zaloConfigured" in result && result.zaloConfigured
+            ? "chưa gửi được"
+            : "chưa cấu hình";
+      setSuccessDetails(`Kênh thông báo: email ${emailDelivery}; Zalo ${zaloDelivery}.`);
       setReceipt({code:result.requestCode,quote:true,signedIn:!!accountToken});
       setNotice(`${result.requestCode} · ${result.message}`);
       queueMicrotask(() => {

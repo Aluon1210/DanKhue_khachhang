@@ -2,11 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FocusEvent } from "react";
 import type { CategoryMenuItem } from "@/models/cay-danh-muc";
 import { getAccount } from "./actions";
 import { useCart } from "./gio-hang";
+import BieuTuong from "./bieu-tuong-trang-chu";
 import MenuDanhMuc from "./menu-danh-muc";
 import TimKiemNhanh from "./tim-kiem-nhanh";
 import { ACCOUNT_TOKEN_CHANGE, ACCOUNT_TOKEN_KEY, setAccountToken } from "./phien-tai-khoan";
@@ -20,6 +21,16 @@ export default function DieuHuongChung() {
   const accountMenuRef = useRef<HTMLDivElement>(null);
   const mobileMenuRef = useRef<HTMLDetailsElement>(null);
   const router = useRouter();
+  const home = usePathname() === "/";
+  const drawerRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    if (!home) return;
+    const mobile = window.matchMedia("(max-width: 767px)");
+    const closeOnResize = () => { if (!mobile.matches) drawerRef.current?.close(); };
+    mobile.addEventListener("change", closeOnResize);
+    return () => mobile.removeEventListener("change", closeOnResize);
+  }, [home]);
   const { items } = useCart();
 
   useEffect(() => {
@@ -128,6 +139,44 @@ export default function DieuHuongChung() {
             Yêu cầu báo giá <span>→</span>
           </Link>
         </div>
+        {home && <>
+          <Link className="home-header-quote" href="/yeu-cau-bao-gia" aria-label="Yêu cầu báo giá">
+            <BieuTuong name="quote" />
+          </Link>
+          <button className="home-menu-open" type="button" aria-label="Mở menu" aria-haspopup="dialog"
+            onClick={() => { setSearchOpen(false); drawerRef.current?.showModal(); }}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" /></svg>
+          </button>
+          <dialog className="home-menu-dialog" ref={drawerRef} aria-labelledby="home-menu-title">
+            <div className="home-menu-heading">
+              <strong id="home-menu-title">Danh mục</strong>
+              <button type="button" aria-label="Đóng menu" onClick={() => drawerRef.current?.close()}>×</button>
+            </div>
+            <nav aria-label="Điều hướng trang chủ" onClick={(event) => {
+              if ((event.target as Element).closest("a")) drawerRef.current?.close();
+            }}>
+              {[
+                ["bao-ho-lao-dong", "Bảo hộ lao động"],
+                ["trang-phuc-dong-phuc", "Đồng phục"],
+                ["van-phong-pham", "Văn phòng phẩm"],
+              ].map(([slug, title]) => {
+                const category = categories.find((item) => item.slug === slug || item.name === title);
+                return <MenuDanhMuc key={slug} name={title} href={"/danh-muc/" + (category?.slug ?? slug)}
+                  categories={category?.children ?? []} categoryPath="/danh-muc/" />;
+              })}
+              <MenuDanhMuc {...productMenu} />
+              <MenuDanhMuc {...postMenu} />
+              <Link href="/">Trang chủ</Link>
+              <Link href="/#ve-dan-khue">Về Đan Khuê</Link>
+              <Link href="/#giai-phap">Giải pháp</Link>
+              <Link href="/#cau-hoi">Hỗ trợ</Link>
+              <Link href="/tai-khoan">Tài khoản</Link>
+              {accountName && <Link href="/lich-su-don-hang">Lịch sử đơn hàng</Link>}
+              <Link href="/gio-hang">Giỏ hàng{items.length > 0 && ` (${items.length})`}</Link>
+              <Link className="home-menu-quote" href="/yeu-cau-bao-gia">Yêu cầu báo giá <BieuTuong name="arrow" /></Link>
+            </nav>
+          </dialog>
+        </>}
         <details
           className="dk-mobile-menu"
           ref={mobileMenuRef}

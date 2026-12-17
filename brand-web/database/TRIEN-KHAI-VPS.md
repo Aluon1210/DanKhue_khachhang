@@ -13,6 +13,8 @@ Bộ khởi tạo cập nhật ngày 15/12/2026 chạy trên MariaDB 11.4, dùng
 
    Đặt hai mật khẩu riêng cho `MYSQL_ROOT_PASSWORD` và `MYSQL_PASSWORD`. `MYSQL_USER` là tài khoản ứng dụng. `MYSQL_DATABASE` xác định database được tạo. Đặt `HTTP_PORT` theo cổng website muốn dùng, ví dụ `8082`; cổng database `DB_EXTERNAL_PORT` chỉ lắng nghe tại localhost.
 
+   Để gửi thông báo email như Zalo, điền `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER` và `SMTP_PASSWORD`; Gmail dùng mật khẩu ứng dụng, không dùng mật khẩu đăng nhập. `SMTP_USER` là tài khoản dùng xác thực SMTP, thường trùng với địa chỉ gửi trong `SMTP_FROM`. `SMTP_FROM` có thể để trống để dùng tài khoản SMTP. Đặt `SMTP_TO` thành địa chỉ nhận riêng để lọc thư theo người nhận; để trống thì hệ thống dùng `CONSULTATION_TO`, sau đó mới dùng `SMTP_USER`. Thư trả lời khách hàng trong trang quản trị vẫn gửi trực tiếp đến địa chỉ khách hàng. Các trường email được chuyển vào container frontend nhưng chỉ dùng ở máy chủ; khi chưa cấu hình SMTP, yêu cầu vẫn được lưu và trạng thái gửi được ghi log.
+
 3. Khởi động:
 
    ```sh
@@ -22,10 +24,9 @@ Bộ khởi tạo cập nhật ngày 15/12/2026 chạy trên MariaDB 11.4, dùng
 
    Đợi `db` và `frontend` có trạng thái `healthy`, rồi truy cập `http://DIA_CHI_VPS:HTTP_PORT`.
 
-MariaDB nạp lần lượt:
+MariaDB nạp duy nhất tệp khởi tạo chuẩn:
 
-- `database/mariadb/001-schema-day-du.sql`: schema hiện tại, 26 bảng.
-- `database/mariadb/du-lieu-san-pham.sql`: 18 sản phẩm, 3 danh mục, 51 biến thể, 35 cấu hình thuộc tính, 3 bậc báo giá, 18 album, 20 ảnh sản phẩm và 3 banner hiện tại.
+- `database/mariadb/001-khoi-tao-day-du.sql`: schema 26 bảng cùng 18 sản phẩm, 3 danh mục, 51 biến thể, 35 cấu hình thuộc tính, 3 bậc báo giá, 18 album, 20 ảnh sản phẩm và 3 banner hiện tại.
 
 Ảnh sản phẩm và banner được lưu trực tiếp trong SQL; các ID được giữ để liên kết ảnh, biến thể và cấu hình vẫn hoạt động. Nội dung FAQ và tài nguyên tĩnh đi cùng mã nguồn. Seeder chỉ tạo một tài khoản kỹ thuật đã khóa, không chứa thông tin đăng nhập thật hoặc dữ liệu giao dịch/phiên đăng nhập từ máy local.
 
@@ -60,10 +61,9 @@ Cần Node.js 22 trở lên và dependency của `frontend`. Chạy từ `brand-
 node --env-file=frontend/.env.local scripts/xuat-seeder.mjs
 ```
 
-Script mở transaction chỉ đọc, xuất schema và các bảng nội dung được liệt kê rõ trong script. Nó cập nhật ba tệp:
+Script mở transaction chỉ đọc, xuất schema và các bảng nội dung được liệt kê rõ trong script. Nó cập nhật hai tệp:
 
-- `database/mariadb/001-schema-day-du.sql`.
-- `database/mariadb/du-lieu-san-pham.sql`.
+- `database/mariadb/001-khoi-tao-day-du.sql`, gồm cả schema và dữ liệu catalogue/banner.
 - `database/mariadb/seeder-manifest.json` chứa số bản ghi, checksum schema/dữ liệu và ảnh.
 
 Cũng có thể dùng `--env-file=.env` nếu tệp có `MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD` và `DB_EXTERNAL_PORT` đúng cho database local.
@@ -75,4 +75,4 @@ docker compose build frontend
 node scripts/kiem-tra-seeder.mjs
 ```
 
-Phép kiểm tra tạo mạng nội bộ và hai container riêng, không công bố cổng. Nó khởi tạo database trống bằng chính hai tệp SQL, so sánh đủ schema/checksum với nguồn, thử nạp lần hai, rồi chạy frontend để kiểm tra trang sản phẩm, danh mục, giỏ hàng, tài khoản, font và 23 ảnh. Các container và mạng kiểm tra được dọn khi kết thúc; database đang dùng không bị thay đổi.
+Phép kiểm tra tạo mạng nội bộ và hai container riêng, không công bố cổng. Nó khởi tạo database trống bằng tệp SQL chuẩn, so sánh đủ schema/checksum với nguồn, thử nạp lại phần seeder để xác nhận dữ liệu trùng bị từ chối, rồi chạy frontend để kiểm tra trang sản phẩm, danh mục, giỏ hàng, tài khoản, font và 23 ảnh. Các container và mạng kiểm tra được dọn khi kết thúc; database đang dùng không bị thay đổi.

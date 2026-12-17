@@ -14,6 +14,7 @@ const tien = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 0 });
 
 export default function SanPhamNoiBat({ tabs }: { tabs: DanhMuc[] }) {
   const id = useId();
+  const [expandedTabs, setExpandedTabs] = useState<string[]>([]);
   const controls = useRef<HTMLDivElement>(null);
   const quoteDialogRef = useRef<ProductQuoteHandle>(null);
   const [quoteProduct, setQuoteProduct] = useState<SanPhamTrangChu | null>(null);
@@ -25,6 +26,12 @@ export default function SanPhamNoiBat({ tabs }: { tabs: DanhMuc[] }) {
 
   function select(index: number) {
     if (index !== active) setTab({ active: index, direction: index > active ? 1 : -1, animate: true });
+  }
+
+  function openQuote(product: SanPhamTrangChu | undefined) {
+    if (!product) return;
+    if (quoteProduct?.id === product.id) quoteDialogRef.current?.open("1");
+    else setQuoteProduct(product);
   }
 
   return (
@@ -54,7 +61,7 @@ export default function SanPhamNoiBat({ tabs }: { tabs: DanhMuc[] }) {
             >{tab.title}</button>
           ))}
         </div>
-        <Link href="/#danh-muc" className="home-text-link">Xem tất cả sản phẩm <BieuTuong name="arrow" /></Link>
+        <Link href="/#danh-muc" className="home-text-link home-wide-only">Xem tất cả sản phẩm <BieuTuong name="arrow" /></Link>
       </div>
 
       {tabs.map((tab, index) => {
@@ -73,20 +80,31 @@ export default function SanPhamNoiBat({ tabs }: { tabs: DanhMuc[] }) {
             aria-labelledby={`${id}-tab-${tab.id}`} hidden={active !== index}
           >
             {active === index && (
-              <LuoiSanPham animate={animate} style={{ "--enter-from": `${direction * 12}px` } as CSSProperties}>
-                {cards.map((card, cardIndex) => (
-                  <TheSanPham
-                    key={card.id} name={card.name} image={card.image} href={card.href}
-                    description={card.price} action={hasProducts ? "Nhận báo giá" : "Xem nhóm hàng"}
-                    onAction={hasProducts ? () => setQuoteProduct(tab.products.find((product) => product.id === card.id) ?? null) : undefined}
-                    style={{ "--delay": `${cardIndex * 45}ms` } as CSSProperties}
-                  />
-                ))}
-              </LuoiSanPham>
+              <>
+                <LuoiSanPham collapsed={!expandedTabs.includes(tab.id)} animate={animate} style={{ "--enter-from": `${direction * 12}px` } as CSSProperties}>
+                  {cards.map((card, cardIndex) => (
+                    <TheSanPham
+                      key={card.id} name={card.name} image={card.image} href={card.href}
+                      description={card.price} action={hasProducts ? "Nhận báo giá" : "Xem nhóm hàng"}
+                      onAction={hasProducts ? () => openQuote(tab.products.find((product) => product.id === card.id)) : undefined}
+                      style={{ "--delay": `${cardIndex * 45}ms` } as CSSProperties}
+                    />
+                  ))}
+                </LuoiSanPham>
+                {cards.length > 4 && <button className="home-products-more" type="button"
+                  aria-expanded={expandedTabs.includes(tab.id)}
+                  onClick={() => setExpandedTabs((current) => current.includes(tab.id)
+                    ? current.filter((key) => key !== tab.id) : [...current, tab.id])}>
+                  {expandedTabs.includes(tab.id) ? "Thu gọn" : `Xem thêm ${cards.length - 4} ${hasProducts ? "sản phẩm" : "nhóm hàng"}`}
+                </button>}
+              </>
             )}
           </div>
         );
       })}
+      {tabs[active] && <Link className="home-mobile-category-link" href={tabs[active].href}>
+        Xem danh mục {tabs[active].title} <BieuTuong name="arrow" />
+      </Link>}
       {quoteProduct && <div className="product-detail-surface">
         <ProductQuoteDialog
           ref={quoteDialogRef}

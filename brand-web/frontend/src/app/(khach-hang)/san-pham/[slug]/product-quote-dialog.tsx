@@ -57,6 +57,7 @@ export default function ProductQuoteDialog({
   const [error, setError] = useState("");
   const [pdfMessage, setPdfMessage] = useState("");
   const [sentMessage, setSentMessage] = useState("");
+  const [deliveryNotice, setDeliveryNotice] = useState("");
 
   useEffect(() => {
     const token = sessionStorage.getItem("dan-khue-account-token");
@@ -103,6 +104,7 @@ export default function ProductQuoteDialog({
       setError("");
       setPdfMessage("");
       setSentMessage("");
+      setDeliveryNotice("");
       setAdviceExpanded(false);
       dialog.current?.showModal();
       setOpen(true);
@@ -127,11 +129,29 @@ export default function ProductQuoteDialog({
     ].filter(Boolean).join("\n");
     try {
       const accountToken = sessionStorage.getItem("dan-khue-account-token") || undefined;
-      const result = await submitConsultation({ name, phone, address, email, message, accountToken });
+      const result = await submitConsultation({
+        kind: "quote", company, note: notes,
+        name, phone, address, email, message, accountToken,
+        items: [{
+          name: productName,
+          sku,
+          unit,
+          quantity,
+          variantName,
+          unitPrice: estimate?.unitPrice,
+        }],
+      });
       if (result.error) setError(result.error);
       else if (result.ok) {
         lastQuantity.current = null;
         setSentMessage(result.message);
+        setDeliveryNotice(
+          !result.zaloSent
+            || !result.zaloDocumentSent
+            || (result.emailConfigured && !result.emailSent)
+            ? result.message
+            : "",
+        );
       } else setError("Chưa gửi được yêu cầu. Vui lòng thử lại.");
     } catch {
       setError("Chưa gửi được yêu cầu lúc này. Vui lòng thử lại sau.");
@@ -208,10 +228,10 @@ export default function ProductQuoteDialog({
         </svg>
       </span>
       <div className="product-quote-success-copy">
-        <h3 id="quote-success-title">Đã tiếp nhận yêu cầu</h3>
-        <p>{sentMessage}</p>
+        <h3 id="quote-success-title">Cảm ơn bạn đã gửi yêu cầu</h3>
+        <p>Đan Khuê sẽ liên hệ với bạn trong thời gian sớm nhất.</p>
+        {deliveryNotice && <p className="product-quote-delivery-note">{deliveryNotice}</p>}
       </div>
-      <button className="button button-orange" type="button" onClick={() => dialog.current?.close()}>Đóng</button>
     </section> : <form className="product-quote-form" ref={form} onSubmit={sendRequest}>
       <div className="product-quote-content">
         <section className="product-quote-estimate" aria-label="Giá và chiết khấu">

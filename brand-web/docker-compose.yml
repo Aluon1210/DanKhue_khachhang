@@ -12,8 +12,7 @@ services:
       - "127.0.0.1:${DB_EXTERNAL_PORT:-3307}:3306"
     volumes:
       - dankhue_mariadb_data:/var/lib/mysql
-      - ./database/mariadb/001-schema-day-du.sql:/docker-entrypoint-initdb.d/001-schema-day-du.sql:ro
-      - ./database/mariadb/du-lieu-san-pham.sql:/docker-entrypoint-initdb.d/016-du-lieu-san-pham.sql:ro
+      - ./database/mariadb/001-khoi-tao-day-du.sql:/docker-entrypoint-initdb.d/001-khoi-tao-day-du.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "mariadb-admin ping -h 127.0.0.1 -u root -p$${MYSQL_ROOT_PASSWORD} --silent"]
       interval: 5s
@@ -40,6 +39,7 @@ services:
       SMTP_USER: ${SMTP_USER:-}
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_TO: ${SMTP_TO:-}
       CONSULTATION_TO: ${CONSULTATION_TO:-baoholaodongdankhue@gmail.com}
       ZALO_BOT_TOKEN: ${ZALO_BOT_TOKEN:-}
       ZALO_CHAT_ID: ${ZALO_CHAT_ID:-}

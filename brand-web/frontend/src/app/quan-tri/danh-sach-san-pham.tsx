@@ -110,7 +110,7 @@ export default function Products({token,access,loading,variants=false,create=fal
           edit={()=>{edit(p);setNotice("")}} feature={()=>void action(()=>feature(token,p.id,!p.is_featured),"Đã cập nhật trạng thái nổi bật.")}
           remove={()=>{if(confirm("Xóa vĩnh viễn sản phẩm "+p.name+" cùng ảnh và biến thể?"))void action(()=>deleteAdminContent(token,"products",p.id),"Đã xóa sản phẩm.")}}/>)}</tbody>
       </table></div>
-      {!rows.length&&<div className="admin-empty" role="status">{pending?"Đang tải sản phẩm…":Object.values(filters).some(Boolean)?<>Không tìm thấy sản phẩm. <button onClick={clear}>Xóa bộ lọc</button></>:"Chưa có sản phẩm trong danh mục."}</div>}
+      {!error&&!rows.length&&<div className="admin-empty" role="status">{pending?"Đang tải sản phẩm…":Object.values(filters).some(Boolean)?<>Không tìm thấy sản phẩm. <button onClick={clear}>Xóa bộ lọc</button></>:"Chưa có sản phẩm trong danh mục."}</div>}
       <footer className="admin-pagination"><span>{filtered.length ? ((current-1)*20+1)+"–"+Math.min(current*20,filtered.length)+" trên " : ""}{filtered.length} sản phẩm</span><div><button disabled={current===1} onClick={()=>{setPage(current-1);select([])}}>Trước</button><strong>{current} / {pages}</strong><button disabled={current===pages} onClick={()=>{setPage(current+1);select([])}}>Sau</button></div></footer>
     </section></>}</div>
 }

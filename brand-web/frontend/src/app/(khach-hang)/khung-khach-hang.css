@@ -460,3 +460,6 @@
 @media (max-width: 350px) {
   .dk-header .dk-brand small { white-space: normal; line-height: 1.15; }
 }
+
+/* Các điều khiển dành riêng cho trang chủ trên điện thoại. */
+.home-header-quote, .home-menu-open, .dk-footer-fold { display: none; }

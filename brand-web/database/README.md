@@ -2,9 +2,9 @@
 
 ## Seeder website cho VPS
 
-[`mariadb/001-schema-day-du.sql`](./mariadb/001-schema-day-du.sql) và [`mariadb/du-lieu-san-pham.sql`](./mariadb/du-lieu-san-pham.sql) được cập nhật từ database local ngày 15/12/2026. Bộ khởi tạo dùng MariaDB 11.4, gồm 26 bảng, 18 sản phẩm, 3 danh mục hiện tại, 51 biến thể, 35 cấu hình thuộc tính, 20 ảnh sản phẩm, 3 banner và 3 bậc báo giá. Toàn bộ ảnh sản phẩm và banner hiện tại được nhúng trong SQL.
+[`mariadb/001-khoi-tao-day-du.sql`](./mariadb/001-khoi-tao-day-du.sql) là tệp SQL chuẩn duy nhất để khởi tạo một database mới. Tệp gồm schema và dữ liệu catalogue/banner hiện tại, được cập nhật từ database local ngày 15/12/2026. Bộ khởi tạo dùng MariaDB 11.4, gồm 26 bảng, 18 sản phẩm, 3 danh mục, 51 biến thể, 35 cấu hình thuộc tính, 20 ảnh sản phẩm, 3 banner và 3 bậc báo giá; ảnh được nhúng trực tiếp trong SQL.
 
-Với VPS và volume MariaDB mới, sao chép `brand-web/.env.example` thành `.env`, đặt mật khẩu riêng, rồi chạy `docker compose up -d --build` từ `brand-web`. Docker Compose nạp schema đầy đủ trước, sau đó nạp seeder vào database `MYSQL_DATABASE`. Schema đã bao gồm giỏ hàng tài khoản và lịch sử đơn hàng. Không chạy thêm dữ liệu mẫu hoặc chuỗi migration cũ khi khởi tạo theo cách này.
+Với VPS và volume MariaDB mới, sao chép `brand-web/.env.example` thành `.env`, đặt mật khẩu riêng, rồi chạy `docker compose up -d --build` từ `brand-web`. Docker Compose nạp tệp chuẩn vào database `MYSQL_DATABASE`. Schema đã bao gồm giỏ hàng tài khoản và lịch sử đơn hàng. Không chạy thêm dữ liệu mẫu hoặc chuỗi migration cũ khi khởi tạo theo cách này.
 
 Với volume đã có dữ liệu, Docker không tự chạy lại các tệp khởi tạo. Dùng migration tương ứng để nâng cấp schema; seeder dừng trước khi ghi nếu phát hiện nội dung đã có. Seeder không mang theo tài khoản thật, phiên đăng nhập, giỏ hàng, tư vấn hay giao dịch khách hàng. Một tài khoản kỹ thuật bị khóa giữ quan hệ người tạo nội dung.
 
@@ -21,7 +21,7 @@ Sau migration, yêu cầu tư vấn cũ và bình luận đang chờ duyệt đ�
 
 Hướng dẫn dựng VPS, tạo quản trị viên và cập nhật seeder: [TRIEN-KHAI-VPS.md](./TRIEN-KHAI-VPS.md).
 
-Xuất lại từ database local bằng Node.js 22 trở lên, sau khi đã cài dependency trong `frontend`:
+Xuất lại tệp chuẩn từ database local bằng Node.js 22 trở lên, sau khi đã cài dependency trong `frontend`:
 
 ```sh
 node --env-file=frontend/.env.local scripts/xuat-seeder.mjs
@@ -29,7 +29,7 @@ docker compose build frontend
 node scripts/kiem-tra-seeder.mjs
 ```
 
-Chạy từ `brand-web`. Phép kiểm tra tạo database và frontend Docker riêng, đối chiếu schema, số lượng, checksum dữ liệu/ảnh, thử chặn nạp trùng và kiểm tra các trang/API trên database mới; sau đó dọn tài nguyên kiểm tra. [`mariadb/seeder-manifest.json`](./mariadb/seeder-manifest.json) ghi số bản ghi và checksum của lần xuất.
+Chạy từ `brand-web`. Phép kiểm tra tạo database và frontend Docker riêng, khởi tạo từ một tệp SQL, đối chiếu schema, số lượng, checksum dữ liệu/ảnh, thử chặn nạp trùng và kiểm tra các trang/API trên database mới; sau đó dọn tài nguyên kiểm tra. [`mariadb/seeder-manifest.json`](./mariadb/seeder-manifest.json) ghi số bản ghi và checksum của lần xuất.
 
 ## Dữ liệu mẫu MariaDB và MySQL
 

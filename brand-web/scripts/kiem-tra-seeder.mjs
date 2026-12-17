@@ -45,7 +45,8 @@ async function compareSnapshot() {
   for (const [table, expected] of Object.entries(manifest.schema)) {
     const definition = await sql(`SHOW CREATE TABLE ${identifier(table)}`);
     const ddl = definition.slice(definition.indexOf('\t') + 1);
-    assert(sha256(normalizeSchema(ddl)) === expected, `Schema không khớp: ${table}`);
+    const actualSchema = sha256(normalizeSchema(ddl));
+    assert(actualSchema === expected, `Schema không khớp: ${table} (dự kiến ${expected}, thực tế ${actualSchema}).`);
   }
   for (const [table, expected] of Object.entries(manifest.data)) {
     assert(Number(await sql(`SELECT COUNT(*) FROM ${identifier(table)}`)) === expected.count, `Sai số bản ghi: ${table}`);
@@ -65,8 +66,7 @@ try {
     'run', '-d', '--name', database, '--network', network, '--network-alias', 'db',
     '--tmpfs', '/var/lib/mysql:rw,size=512m',
     '-e', 'MARIADB_ROOT_PASSWORD', '-e', 'MARIADB_DATABASE', '-e', 'MARIADB_USER', '-e', 'MARIADB_PASSWORD',
-    '--mount', `type=bind,source=${resolve(databaseDirectory, '001-schema-day-du.sql')},target=/docker-entrypoint-initdb.d/001-schema-day-du.sql,readonly`,
-    '--mount', `type=bind,source=${resolve(databaseDirectory, 'du-lieu-san-pham.sql')},target=/docker-entrypoint-initdb.d/016-du-lieu-san-pham.sql,readonly`,
+    '--mount', `type=bind,source=${resolve(databaseDirectory, '001-khoi-tao-day-du.sql')},target=/docker-entrypoint-initdb.d/001-khoi-tao-day-du.sql,readonly`,
     'mariadb:11.4', '--character-set-server=utf8mb4', '--collation-server=utf8mb4_unicode_ci',
   ]);
   created.database = true;
@@ -77,7 +77,10 @@ try {
 
   let rejected = false;
   try {
-    await docker(['exec', '-e', 'MYSQL_PWD', database, 'sh', '-c', 'exec mariadb --protocol=tcp -h127.0.0.1 -uroot --default-character-set=utf8mb4 "$MARIADB_DATABASE" < /docker-entrypoint-initdb.d/016-du-lieu-san-pham.sql']);
+    await docker([
+      'exec', '-e', 'MYSQL_PWD', database, 'sh', '-c',
+      'awk \'found || /^-- BEGIN CATALOGUE SEED$/ { found=1 } found { print }\' /docker-entrypoint-initdb.d/001-khoi-tao-day-du.sql | mariadb --protocol=tcp -h127.0.0.1 -uroot --default-character-set=utf8mb4 "$MARIADB_DATABASE"',
+    ]);
   } catch (error) {
     rejected = /seed_requires_empty_catalogue/.test(error.stderr ?? error.message);
   }
@@ -93,7 +96,7 @@ try {
   created.frontend = true;
   const fetchReady = "fetch('http://127.0.0.1:3000/').then(r => { if (!r.ok) process.exit(1); }).catch(() => process.exit(1));";
   await waitFor(() => docker(['exec', frontend, 'node', '-e', fetchReady]), frontend);
-  const routes = ['/', '/bao-gia-san-pham', '/gio-hang', '/tai-khoan', '/api/danh-muc-san-pham', '/phong-chu/be-vietnam-pro-500-vietnamese.woff2'];
+  const routes = ['/', '/yeu-cau-bao-gia', '/gio-hang', '/tai-khoan', '/api/danh-muc-san-pham', '/phong-chu/be-vietnam-pro-500-vietnamese.woff2'];
   if (manifest.sampleProductSlug) routes.push(`/san-pham/${encodeURIComponent(manifest.sampleProductSlug)}`);
   const webCheck = `
     (async () => {

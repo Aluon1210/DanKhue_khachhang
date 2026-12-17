@@ -21,6 +21,7 @@ import ThuGonTrangChu from "../thu-gon-trang-chu";
 import "../danh-muc.css";
 import "../gioi-thieu-dan-khue.css";
 import "../trang-chu-cung-ung.css";
+import "../trang-chu-mobile.css";
 
 export const dynamic = "force-dynamic";
 
@@ -99,14 +100,15 @@ const hoTro = [
 ] as const;
 
 const quyTrinh = [
-  ["fileList", "Tiếp nhận nhu cầu và đánh giá đơn hàng", "Ghi nhận danh sách, số lượng và yêu cầu kỹ thuật."],
-  ["headset", "Tư vấn sản phẩm phù hợp", "Đề xuất sản phẩm theo mục đích sử dụng và ngân sách."],
-  ["quote", "Gửi báo giá doanh nghiệp", "Gửi báo giá chi tiết kèm thời hạn và điều khoản áp dụng."],
-  ["handshake", "Xác nhận đơn hàng và hợp đồng", "Thống nhất sản phẩm, số lượng, tiến độ và điều khoản mua bán."],
-  ["truck", "Lập phiếu giao hàng và vận đơn", "Chuẩn bị, đóng gói và vận chuyển theo lịch hẹn."],
-  ["headset", "Giao hàng, nghiệm thu và hỗ trợ sau bán", "Bàn giao, kiểm tra hàng và hỗ trợ kỹ thuật, bảo hành khi cần."],
+  ["Tiếp nhận nhu cầu và đánh giá đơn hàng", "Ghi nhận danh sách, số lượng và yêu cầu kỹ thuật."],
+  ["Tư vấn sản phẩm phù hợp", "Đề xuất sản phẩm theo mục đích sử dụng và ngân sách."],
+  ["Gửi báo giá doanh nghiệp", "Gửi báo giá chi tiết kèm thời hạn và điều khoản áp dụng."],
+  ["Xác nhận đơn hàng và hợp đồng", "Thống nhất sản phẩm, số lượng, tiến độ và điều khoản mua bán."],
+  ["Lập phiếu giao hàng và vận đơn", "Chuẩn bị, đóng gói và vận chuyển theo lịch hẹn."],
+  ["Giao hàng, nghiệm thu và hỗ trợ sau bán", "Bàn giao, kiểm tra hàng và hỗ trợ kỹ thuật, bảo hành khi cần."],
 ] as const;
 
+const processIcons = ["fileList", "headset", "quote", "handshake", "truck", "check"] as const;
 const tieuDeQuyTrinh = "Quy trình báo giá và giao hàng cho doanh nghiệp";
 
 function DanhSachHoTro() {
@@ -123,11 +125,11 @@ function CacBuocBaoGia() {
   return (
     <>
       <ol className="home-process-steps" role="list">
-        {quyTrinh.map(([icon, title, description], index) => (
+        {quyTrinh.map(([title, description], index) => (
           <li className="home-process-step" key={title}>
-            <span className="home-process-icon"><BieuTuong name={icon} /></span>
+            <span className="home-process-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
             <div>
-              <h3>{index + 1}. {title}</h3>
+              <h3><span className="home-mobile-only"><BieuTuong name={processIcons[index]} /></span>{title}</h3>
               <p>{description}</p>
             </div>
           </li>
@@ -174,12 +176,12 @@ export default async function Home() {
   return (
     <div className="dk-home home-supply" id="dau-trang">
       <main id="noi-dung" tabIndex={-1}>
-        <section className="dk-hero home-hero" aria-labelledby="home-title">
-          <AnhBanner banners={banners} />
+        <section className="dk-hero home-hero" aria-label="Giới thiệu Đan Khuê">
+          <div className="home-hero-media"><AnhBanner banners={banners} /></div>
           <div className="dk-container home-hero-copy">
             <p className="home-hero-label">Đồng hành cùng doanh nghiệp</p>
-            <h1 id="home-title">Bảo hộ lao động</h1>
-            <p className="home-hero-description">Cung cấp bảo hộ lao động, đồng phục, thiết bị vật tư và văn phòng phẩm. Tập hợp nhu cầu, đối chiếu quy cách và nhận báo giá qua một đầu mối.</p>
+            <h1 id="home-title"><span className="home-wide-only">Bảo hộ lao động</span><span className="home-mobile-only">Cung ứng cho<br />doanh nghiệp</span></h1>
+            <p className="home-hero-description"><span className="home-wide-only">Cung cấp bảo hộ lao động, đồng phục, thiết bị vật tư và văn phòng phẩm. Tập hợp nhu cầu, đối chiếu quy cách và nhận báo giá qua một đầu mối.</span><span className="home-mobile-only">Bảo hộ, đồng phục, thiết bị và văn phòng phẩm qua một đầu mối báo giá.</span></p>
             <div className="home-actions">
               <Link href="/yeu-cau-bao-gia" className="home-action home-action-primary"><BieuTuong name="quote" /> Yêu cầu báo giá <BieuTuong name="arrow" /></Link>
               <a href="#tu-van" className="home-action home-action-inverse"><BieuTuong name="headset" /> Tư vấn giải pháp</a>
@@ -203,7 +205,7 @@ export default async function Home() {
           ))}
         </ul>
 
-        <section className="dk-container home-section" id="nhom-hang-chu-luc" aria-labelledby="home-solutions-title">
+        <section className="dk-container home-section" id="nhom-hang-chu-luc" aria-label="Ngành hàng chủ lực">
           <DaiGiaiPhap items={solutions.map(({ slug, title, description, image, href }) => ({ slug, title, description, image, href }))} />
         </section>
 

@@ -3,7 +3,9 @@ import { randomBytes } from "node:crypto";
 import { getAccount } from "@/app/actions";
 import type { RowDataPacket, ResultSetHeader } from "mysql2";
 import { db } from "@/lib/co-so-du-lieu";
+import { guiThongBaoEmail } from "@/lib/thong-bao-email";
 import { guiThongBaoZalo } from "@/lib/thong-bao-zalo";
+import { soanThongBao } from "@/lib/noi-dung-thong-bao";
 
 type CartInput = {
   id:string;
@@ -91,6 +93,8 @@ export async function POST(request:Request) {
         }
         const name = [product.name, product.variant_name].filter(Boolean).join(" · ").slice(0,220);
         item.name = name;
+        item.sku = product.sku;
+        item.unit = product.unit;
         const lineTotal=item.quantity*item.unitPrice;
         await connection.execute(
           `INSERT INTO order_items
@@ -113,22 +117,19 @@ export async function POST(request:Request) {
       connection.release();
     }
 
-    const danhSachSanPham=items.slice(0,4).map((item)=>
-      `${item.name.trim().slice(0,55)} × ${item.quantity}`,
-    ).join("\n");
-    const themSanPham=items.length>4 ? `\n+${items.length-4} sản phẩm` : "";
-    const soLuongLon=items.some((item)=>item.quantity>=10);
-    const thongBao=[
-      `ĐƠN HÀNG MỚI · ${orderCode} · CHỜ XÁC NHẬN${soLuongLon?" · SỐ LƯỢNG LỚN":""}`,
-      `${contactName} · ${phone}`,
-      `ĐC: ${address}`,
-      `${items.length} sản phẩm · ${new Intl.NumberFormat("vi-VN").format(subtotal)} ₫`,
-      danhSachSanPham+themSanPham,
-    ].join("\n");
-    const zalo=await guiThongBaoZalo(thongBao);
+    const thongBao = soanThongBao({
+      kind: "order", code: orderCode, items, subtotal, note,
+      contact: { name: contactName, phone, company: companyName, email: email || account?.email, address },
+    });
+    const [zalo,emailNotification]=await Promise.all([
+      guiThongBaoZalo(thongBao.text),
+      guiThongBaoEmail(thongBao),
+    ]);
     if (zalo.error) console.error("Thông báo đơn hàng qua Zalo thất bại:",zalo.error);
     if (!zalo.configured) console.warn("Chưa cấu hình ZALO_BOT_TOKEN và ZALO_CHAT_ID; đơn hàng đã được lưu nhưng chưa gửi Zalo.");
-    return NextResponse.json({ok:true,orderCode,zaloSent:zalo.sent,zaloConfigured:zalo.configured});
+    if (emailNotification.error) console.error(`Thông báo đơn hàng qua email thất bại (${orderCode}):`,emailNotification.error);
+    if (!emailNotification.configured) console.warn(`Đơn hàng ${orderCode} đã được lưu nhưng chưa gửi email:`,emailNotification.error);
+    return NextResponse.json({ok:true,orderCode,emailSent:emailNotification.sent,emailConfigured:emailNotification.configured,zaloSent:zalo.sent,zaloConfigured:zalo.configured});
   } catch (error) {
     console.error("Không thể tạo đơn hàng:",error);
     return NextResponse.json({error:"Không thể tạo đơn hàng lúc này. Vui lòng thử lại."},{status:500});

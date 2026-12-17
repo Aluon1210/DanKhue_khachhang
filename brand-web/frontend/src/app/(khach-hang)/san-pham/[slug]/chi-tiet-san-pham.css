@@ -364,7 +364,19 @@
   color: var(--quote-ink);
   box-shadow: 0 20px 56px rgb(0 0 0 / .24);
 }
-.product-detail-surface .product-quote-dialog--success { width: min(560px, calc(100vw - 32px)); }
+.product-detail-surface .product-quote-dialog--success {
+  width: min(560px, calc(100vw - 32px));
+  border-radius: 18px;
+  box-shadow: 0 28px 80px rgb(0 0 0 / .28), 0 8px 24px rgb(var(--brand-primary-rgb) / .16);
+}
+.product-detail-surface .product-quote-dialog--success .product-quote-header {
+  padding: 18px 24px;
+  background: var(--product-tint);
+}
+.product-detail-surface .product-quote-dialog--success .product-quote-header h2 {
+  font-size: 20px;
+  font-weight: 700;
+}
 .product-detail-surface .product-quote-dialog::backdrop { background: rgb(20 20 20 / .45); }
 .product-detail-surface .product-quote-dialog[open] { display: flex; flex-direction: column; }
 .product-detail-surface .product-quote-header {
@@ -593,13 +605,21 @@
   height: 52px;
   place-items: center;
   border-radius: 50%;
-  background: var(--quote-surface);
-  color: var(--quote-ink);
+  background: var(--product-accent-tint);
+  color: var(--product-accent);
 }
 .product-detail-surface .product-quote-success-icon svg { width: 28px; height: 28px; }
-.product-detail-surface .product-quote-success-copy h3 { margin: 0; font-size: 21px; line-height: 1.35; }
+.product-detail-surface .product-quote-success-copy h3 { margin: 0; color: var(--product-ink); font-size: 22px; font-weight: 700; line-height: 1.35; }
 .product-detail-surface .product-quote-success-copy p { margin: 6px 0 0; color: var(--quote-muted); line-height: 1.6; overflow-wrap: anywhere; }
-.product-detail-surface .product-quote-success > .button { grid-column: 2; justify-self: end; min-width: 104px; min-height: 44px; margin-top: 20px; border-radius: 8px; }
+.product-detail-surface .product-quote-success-copy .product-quote-delivery-note {
+  margin-top: 10px;
+  color: var(--product-muted);
+  font-size: 13px;
+}
+.product-detail-surface .product-quote-dialog--success .product-quote-close:focus-visible {
+  outline: 3px solid var(--product-accent);
+  outline-offset: 3px;
+}
 .product-detail-surface .product-detail-page :is(a, button, input, select, textarea, [role=tabpanel]):focus-visible { outline: 3px solid var(--brand-primary); outline-offset: 3px; }
 .product-detail-surface .product-detail-page :is(a, button, input, select, textarea, [role=tabpanel]) { scroll-margin-top: 140px; scroll-margin-bottom: 96px; }
 .product-detail-surface .product-detail-page :is(.product-detail-tabs button, .product-quantity-control button, .product-quantity-control input):focus-visible { outline-offset: -4px; }
@@ -634,6 +654,7 @@
 @media (max-width: 760px) {
   .product-detail-surface .product-quote-dialog { width: calc(100vw - 20px); max-height: calc(100dvh - 20px); }
   .product-detail-surface .product-quote-dialog--success { width: calc(100vw - 20px); }
+  .product-detail-surface .product-quote-dialog--success .product-quote-header { padding: 14px 18px; }
   .product-detail-surface :is(.product-quote-content, .product-quote-header, .product-quote-footer) { padding: 12px 14px; }
   .product-detail-surface .product-quote-dialog:not(.product-quote-dialog--success)[open] {
     grid-template: "header" auto "aside" auto "form" minmax(0, 1fr) / minmax(0, 1fr);
@@ -666,11 +687,10 @@
   .product-detail-surface .product-quote-footer-actions .button { flex: 1 1 auto; padding-inline: 8px; }
 }
 @media (max-width: 420px) {
-  .product-detail-surface .product-quote-success { grid-template-columns: 44px minmax(0, 1fr); gap: 0 12px; padding: 22px 16px; }
+  .product-detail-surface .product-quote-success { grid-template-columns: 44px minmax(0, 1fr); gap: 0 12px; padding: 22px 18px; }
   .product-detail-surface .product-quote-success-icon { width: 44px; height: 44px; }
   .product-detail-surface .product-quote-success-icon svg { width: 24px; height: 24px; }
   .product-detail-surface .product-quote-success-copy h3 { font-size: 19px; }
-  .product-detail-surface .product-quote-success > .button { grid-column: 1 / -1; width: 100%; margin-top: 18px; }
   .product-detail-surface .product-quote-form-grid { grid-template-columns: minmax(0, 1fr); }
   .product-detail-surface .product-specification dl > div { padding: 12px; gap: 12px; }
 }

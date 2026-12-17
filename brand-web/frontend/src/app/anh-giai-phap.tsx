@@ -107,8 +107,20 @@ export default function AnhGiaiPhap() {
     return () => panel.removeEventListener("transitionend", handleTransitionEnd);
   }, [dangChon]);
 
-  return (
-    <div className="dk-solution-frame">
+  return (<>
+    <div className="home-solution-mobile">
+      {giaiPhap.map((item, index) => (
+        <details key={item.href} name="home-solution" open={index === 0}>
+          <summary>{item.name}<span aria-hidden="true">+</span></summary>
+          <div>
+            <Image src={item.image} alt="" width={640} height={360} sizes="(max-width: 767px) 90vw, 1px" />
+            <p>{item.description}</p>
+            <Link className="home-text-link" href={item.href}>Xem giải pháp <span aria-hidden="true">→</span></Link>
+          </div>
+        </details>
+      ))}
+    </div>
+    <div className="dk-solution-frame home-wide-only">
       <div ref={stripRef} className="dk-solution-strip" role="group" aria-label="Ảnh các giải pháp cung ứng">
         {giaiPhap.map((muc, index) => {
           const active = dangChon === index;
@@ -156,5 +168,5 @@ export default function AnhGiaiPhap() {
         })}
       </div>
     </div>
-  );
+  </>);
 }

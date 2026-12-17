@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState, type TransitionEvent } from "react";
+import { useEffect, useRef, useState, type TransitionEvent } from "react";
 import type { Banner } from "./banner-actions";
 
 const anhMacDinh = [
@@ -18,6 +18,8 @@ export default function AnhBanner({ banners }: { banners: Banner[] }) {
   const [huongChuyen, datHuongChuyen] = useState<number | null>(null);
   const [anhDichDen, datAnhDichDen] = useState<number | null>(null);
   const [batDauTruot, datBatDauTruot] = useState(false);
+
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     if (huongChuyen === null) return;
@@ -63,6 +65,20 @@ export default function AnhBanner({ banners }: { banners: Banner[] }) {
         transform: `translate3d(-${viTriHienTai}%, 0, 0)`,
       }}
       onTransitionEnd={hoanTatChuyenAnh}
+      onTouchStart={(event) => {
+        const touch = event.touches[0];
+        touchStart.current = event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null;
+      }}
+      onTouchCancel={() => { touchStart.current = null; }}
+      onTouchEnd={(event) => {
+        const start = touchStart.current;
+        touchStart.current = null;
+        if (!start) return;
+        const touch = event.changedTouches[0];
+        const dx = touch.clientX - start.x;
+        if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(touch.clientY - start.y)) return;
+        chuyenDenAnh((anhHienTai + (dx < 0 ? 1 : -1) + anhBanner.length) % anhBanner.length);
+      }}
     >
       {chiSoAnh.map((index, slide) => {
         const anh = anhBanner[index];
@@ -80,6 +96,11 @@ export default function AnhBanner({ banners }: { banners: Banner[] }) {
       })}
     </div>
     {anhBanner.length > 1 && <div className="dk-hero-controls" aria-label="Điều khiển ảnh banner">
+      <div className="home-banner-pager">
+        <button type="button" aria-label="Xem ảnh trước" disabled={huongChuyen !== null}
+          onClick={() => chuyenDenAnh((anhHienTai - 1 + anhBanner.length) % anhBanner.length)}>←</button>
+        <span aria-live="polite">{anhHienTai + 1} / {anhBanner.length}</span>
+      </div>
       <div className="dk-hero-indicators" role="group" aria-label="Chọn ảnh banner">
         {anhBanner.map((anh, index) => (
           <button

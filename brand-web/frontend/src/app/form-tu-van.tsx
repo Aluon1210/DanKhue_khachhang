@@ -12,13 +12,27 @@ export default function FormTuVan() {
   const [email, datEmail] = useState("");
   const [nhuCau, datNhuCau] = useState("");
   const [dangGui, datDangGui] = useState(false);
+  const [loi, datLoi] = useState("");
   return <section className="home-section dk-consult" id="tu-van" aria-labelledby="tieu-de-tu-van">
     <div className="dk-consult-inner">
       <h2 id="tieu-de-tu-van">Nhận tư vấn</h2>
       <p>Để lại thông tin để chuẩn bị yêu cầu tư vấn cùng Đan Khuê.</p>
       <form onSubmit={async (event) => {
         event.preventDefault();
-        datDangGui(true); const accountToken = sessionStorage.getItem("dan-khue-account-token") || undefined; const result = await submitConsultation({ name: ten, phone: dienThoai, email, message: nhuCau, accountToken }); datDangGui(false); if (result.ok) datDaMo(true); else alert(result.error);
+        if (dangGui) return;
+        datDaMo(false);
+        datLoi("");
+        datDangGui(true);
+        try {
+          const accountToken = sessionStorage.getItem("dan-khue-account-token") || undefined;
+          const result = await submitConsultation({ kind: "consultation", name: ten, phone: dienThoai, email, message: nhuCau, accountToken });
+          if (result.ok) datDaMo(true);
+          else datLoi(result.error || "Chưa gửi được yêu cầu. Vui lòng thử lại.");
+        } catch {
+          datLoi("Chưa gửi được yêu cầu. Vui lòng kiểm tra kết nối và thử lại.");
+        } finally {
+          datDangGui(false);
+        }
       }}>
         <div className="dk-consult-fields">
           <div>
@@ -27,11 +41,11 @@ export default function FormTuVan() {
           </div>
           <div>
             <label htmlFor="tu-van-dien-thoai">Số điện thoại <span aria-hidden="true">*</span></label>
-            <input id="tu-van-dien-thoai" name="dien-thoai" type="tel" autoComplete="tel" required minLength={8} maxLength={20} value={dienThoai} onChange={(event) => datDienThoai(event.target.value)} placeholder="Ví dụ: 0912 345 678" />
+            <input id="tu-van-dien-thoai" name="dien-thoai" type="tel" inputMode="tel" autoComplete="tel" required minLength={8} maxLength={20} value={dienThoai} onChange={(event) => datDienThoai(event.target.value)} placeholder="Ví dụ: 0912 345 678" />
           </div>
           <div>
             <label htmlFor="tu-van-email">Email</label>
-            <input id="tu-van-email" name="email" type="email" autoComplete="email" maxLength={190} value={email} onChange={(event) => datEmail(event.target.value)} placeholder="Bạn có thể để trống" />
+            <input id="tu-van-email" name="email" type="email" inputMode="email" autoComplete="email" maxLength={190} value={email} onChange={(event) => datEmail(event.target.value)} placeholder="Bạn có thể để trống" />
           </div>
           <div>
             <label htmlFor="tu-van-noi-dung">Nhu cầu cần tư vấn</label>
@@ -41,7 +55,8 @@ export default function FormTuVan() {
         <button type="submit" className="home-action home-action-primary" disabled={dangGui}>
           {dangGui ? "Đang gửi…" : "Gửi yêu cầu tư vấn"} <BieuTuong name="arrow" />
         </button>
-        <p className="dk-consult-note" role="status">{daMo ? "Đã tiếp nhận yêu cầu. Đan Khuê sẽ liên hệ lại sớm." : "Thông tin được bảo mật và dùng để trao đổi về yêu cầu tư vấn."}</p>
+        {loi && <p className="dk-consult-error" role="alert">{loi}</p>}
+        <p className="dk-consult-note" data-success={daMo} role="status">{daMo ? "Đã tiếp nhận yêu cầu. Đan Khuê sẽ liên hệ lại sớm." : "Thông tin được bảo mật và dùng để trao đổi về yêu cầu tư vấn."}</p>
       </form>
     </div>
   </section>;

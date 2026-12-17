@@ -9,7 +9,7 @@ docker compose up -d --build
 docker compose ps
 ```
 
-Với volume mới, Docker nạp `001-schema-day-du.sql` và `du-lieu-san-pham.sql` theo thứ tự. Bản xuất ngày 15/12/2026 có 26 bảng, toàn bộ catalogue và banner hiện tại. Xem [hướng dẫn VPS](../TRIEN-KHAI-VPS.md) và [manifest kiểm tra](./seeder-manifest.json).
+Với volume mới, Docker nạp duy nhất `001-khoi-tao-day-du.sql`, gồm schema và catalogue/banner hiện tại. Bản xuất ngày 15/12/2026 có 26 bảng. Xem [hướng dẫn VPS](../TRIEN-KHAI-VPS.md) và [manifest kiểm tra](./seeder-manifest.json).
 
 Các tệp SQL 002–019 và `nang-cap-co-so-cu.sql` được giữ làm migration/tư liệu cho cơ sở dữ liệu cũ. Không nạp chúng chồng lên bộ khởi tạo đầy đủ trên database mới. Với volume hiện hữu, chỉ áp dụng migration còn thiếu sau khi sao lưu; không xóa volume để chạy lại seeder.
 
@@ -66,6 +66,7 @@ Website gửi tin nhắn từ phía máy chủ sau khi lưu đơn chờ xác nh�
 1. Tạo bot trên Zalo Bot Manager, nhắn tin cho bot từ tài khoản nhận thông báo rồi gọi `getUpdates` theo tài liệu Zalo để lấy `chat.id`.
 2. Điền `ZALO_BOT_TOKEN` và `ZALO_CHAT_ID` trong `brand-web/.env` (Docker Compose), hoặc trong `frontend/.env.local` khi chạy Next.js trực tiếp. Không dùng tiền tố `NEXT_PUBLIC_` và không đưa token vào mã nguồn.
 3. Khởi động lại ứng dụng để nạp biến môi trường. Với Docker Compose, chạy `docker compose up -d --build frontend`.
-4. Gửi thử một yêu cầu báo giá hoặc đơn chờ xác nhận; kiểm tra tin nhắn ở đúng cuộc trò chuyện đã lấy `chat_id`.
+4. Gửi thử một yêu cầu báo giá; danh sách có sản phẩm sẽ tạo phiếu PDF và gửi kèm tin Zalo. Nếu Bot API không nhận được tệp, ứng dụng vẫn gửi nội dung tin nhắn và ghi rõ lỗi PDF trong log.
+5. Gửi thử một đơn chờ xác nhận; kiểm tra tin nhắn ở đúng cuộc trò chuyện đã lấy `chat_id`.
 
-Nếu thiếu cấu hình hoặc Bot API lỗi, dữ liệu đơn/yêu cầu vẫn được lưu và website ghi log tình trạng gửi Zalo; đơn vẫn ở trạng thái chờ nhân viên xác nhận, không tự động chốt hoặc thanh toán.
+Nếu thiếu cấu hình hoặc Bot API lỗi, dữ liệu đơn/yêu cầu vẫn được lưu và website ghi log tình trạng gửi Zalo; đơn vẫn ở trạng thái chờ nhân viên xác nhận, không tự động chốt hoặc thanh toán. Trạng thái thành công trên website phân biệt email, tin nhắn Zalo và tệp PDF để không báo đã gửi tệp khi chỉ có tin nhắn.

@@ -21,8 +21,8 @@ export function ProductRow({item:p,token,selected,categories,seo,read,toggle,edi
       <td className="catalog-taxonomy">{categories.join(", ") || "—"}</td>
       <td className="catalog-taxonomy">{p.tag_names?.trim() || "—"}</td>
       <td className="catalog-publication"><span className={"badge catalog-status "+p.status}>{states[p.status]}</span></td>
-      <td className="catalog-feature"><button className="catalog-icon catalog-star" aria-label={"Nổi bật: "+p.name} aria-pressed={!!p.is_featured} onClick={feature}><Icon name="star"/></button></td>
-      <td className="catalog-disclosure"><button className="catalog-icon catalog-expand" aria-label={"Chi tiết "+p.name} aria-expanded={expanded} aria-controls={detailId} onClick={()=>setExpanded(!expanded)}><Icon name="chevron"/></button></td>
+      <td className="catalog-feature"><button className="catalog-icon catalog-star" title={p.is_featured ? "Bỏ đánh dấu nổi bật" : "Đánh dấu nổi bật"} aria-label={"Nổi bật: "+p.name} aria-pressed={!!p.is_featured} onClick={feature}><Icon name="star"/></button></td>
+      <td className="catalog-disclosure"><button className="catalog-icon catalog-expand" title={expanded ? "Thu gọn chi tiết" : "Mở chi tiết"} aria-label={"Chi tiết "+p.name} aria-expanded={expanded} aria-controls={detailId} onClick={()=>setExpanded(!expanded)}><Icon name="chevron"/></button></td>
     </tr>
     <tr id={detailId} hidden={!expanded}><td colSpan={9}><div className="catalog-details">
       <dl>{[["Danh mục",categories.join(", ")],["Thương hiệu",p.brand_name],["Thẻ",p.tag_names],["Tiêu đề SEO",p.seo_title],["SEO",seo],["Độ dễ đọc",read]].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value||"—"}</dd></div>)}</dl>

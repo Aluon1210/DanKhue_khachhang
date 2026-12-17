@@ -1,6 +1,6 @@
 /* Lucian UX/UI Prompt theme tokens · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/
    Every element reads its colors from these --ux-* tokens and uses the .ux base rules below. */
-:root{
+.admin-page.desk {
   color-scheme:light;
   --ux-page:var(--brand-white);
   --ux-surface:var(--brand-white);
@@ -29,7 +29,7 @@
 
 .ux,.ux *,.ux *::before,.ux *::after{box-sizing:border-box}
 .ux{
-  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+  font-family: inherit;
   color:var(--ux-ink);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;
   -webkit-tap-highlight-color:transparent;
   word-break:keep-all;overflow-wrap:break-word;

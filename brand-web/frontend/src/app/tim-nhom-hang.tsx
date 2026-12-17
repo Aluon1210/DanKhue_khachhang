@@ -16,10 +16,9 @@ export default function TimNhomHang() {
   const [tuKhoa, datTuKhoa] = useState("");
   const { items, add } = useCart();
   const [tuKhoaDaNhap, datTuKhoaDaNhap] = useState("");
-  const [dangTim, datDangTim] = useState(false);
+  const dangTim = tuKhoa !== tuKhoaDaNhap;
   useEffect(() => {
-    datDangTim(true);
-    const timer = window.setTimeout(() => { datTuKhoaDaNhap(tuKhoa); datDangTim(false); }, 180);
+    const timer = window.setTimeout(() => datTuKhoaDaNhap(tuKhoa), 180);
     return () => window.clearTimeout(timer);
   }, [tuKhoa]);
   const tuCanTim = chuanHoa(tuKhoaDaNhap).split(/\s+/).filter(Boolean);

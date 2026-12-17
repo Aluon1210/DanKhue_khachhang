@@ -18,13 +18,14 @@ type TheSanPhamProps = {
   | { selected: boolean; onToggle: () => void }
 );
 
-export function LuoiSanPham({ children, animate, style }: {
+export function LuoiSanPham({ children, animate, collapsed, style }: {
   children: ReactNode;
   animate?: boolean;
+  collapsed?: boolean;
   style?: CSSProperties;
 }) {
   return (
-    <ul className={`dk-product-grid u039-list${animate ? " is-changing" : ""}`} style={style}>
+    <ul data-collapsed={collapsed} className={`dk-product-grid u039-list${animate ? " is-changing" : ""}`} style={style}>
       {children}
     </ul>
   );

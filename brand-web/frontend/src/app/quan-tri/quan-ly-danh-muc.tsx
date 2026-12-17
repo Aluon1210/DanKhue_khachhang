@@ -68,7 +68,7 @@ export default function CategoryManager({token, posts = false}:{token:string; po
   }
 
   async function remove(ids:number[]) {
-    if (!ids.length || !window.confirm(`Xóa ${ids.length} danh mục? Các ${contentName} được giữ lại. Danh mục con sẽ chuyển lên cấp trên.`)) return;
+    if (!ids.length || !window.confirm(`Xóa ${ids.length === 1 ? "danh mục “" + rows.find(row => row.id === ids[0])?.name + "”" : ids.length + " danh mục đã chọn"}? Các ${contentName} được giữ lại. Danh mục con sẽ chuyển lên cấp trên.`)) return;
     setBusy(true); setMessage(""); setError("");
     try {
       await deleteCategories(token,ids,posts);
@@ -119,12 +119,12 @@ export default function CategoryManager({token, posts = false}:{token:string; po
             <td><input type="checkbox" aria-label={"Chọn "+c.name} checked={selected.includes(c.id)} onChange={e=>setSelected(e.target.checked?[...selected,c.id]:selected.filter(id=>id!==c.id))}/></td>
             {!posts && <td>{c.image_id?<img src={"/api/anh-mo-ta/"+c.image_id} alt="" loading="lazy"/>:<span className="taxonomy-placeholder"><Icon name="image"/></span>}</td>}
             <td className="taxonomy-name-cell"><button className="taxonomy-name" disabled={busy} onClick={()=>openForm(c)}>{"— ".repeat(c.ancestors.length)}{c.name}</button>
-              <div className="taxonomy-row-actions"><Link href={(posts ? "/bai-viet?danh-muc=" : "/danh-muc/")+encodeURIComponent(c.slug)}>Xem</Link><button disabled={busy} onClick={()=>openForm(c)}>Sửa</button><button disabled={busy} onClick={()=>void remove([c.id])}>Xóa</button></div></td>
+              <div className="taxonomy-row-actions"><Link href={(posts ? "/bai-viet?danh-muc=" : "/danh-muc/")+encodeURIComponent(c.slug)}>Xem</Link><button disabled={busy} onClick={()=>openForm(c)}>Sửa</button><button className="taxonomy-danger" disabled={busy} onClick={()=>void remove([c.id])}>Xóa</button></div></td>
             <td className="taxonomy-description">{c.description || "—"}</td><td>{c.slug}</td>
             <td>{posts ? c.total : <Link aria-label={`Xem ${c.total} sản phẩm gán vào ${c.name}`} href={`/quan-tri?muc=san-pham&danh-muc=${c.id}`}>{c.total}</Link>}</td>
           </tr>)}</tbody>
         </table></div>
-        {!visible.length && <p className="taxonomy-empty" role="status">{loading?"Đang tải danh mục…":query?"Không tìm thấy danh mục phù hợp.":`Chưa có danh mục ${contentName}.`}</p>}
+        {!error && !visible.length && <p className="taxonomy-empty" role="status">{loading?"Đang tải danh mục…":query?"Không tìm thấy danh mục phù hợp.":`Chưa có danh mục ${contentName}.`}</p>}
       </div>
     </div>
   </section>;

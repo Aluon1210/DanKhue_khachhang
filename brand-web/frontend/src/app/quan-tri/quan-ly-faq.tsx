@@ -27,9 +27,10 @@ async function optimizeFAQImage(file:File):Promise<File>{
 
 export default function QuanLyFAQ({token}:{token:string}){
  const [rows,setRows]=useState<FAQ[]>([]),[edit,setEdit]=useState<FAQ|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false),[busyLabel,setBusyLabel]=useState('Đang lưu…'),[uploadFeedback,setUploadFeedback]=useState('');
+ const [loading,setLoading]=useState(true);
  const load=useCallback(async()=>{
   if(!token){setRows([]);return}
-  try{setRows(await listFAQs(token));setError('')}catch(x){setError(x instanceof Error?x.message:'Không tải được FAQ.')}
+  try{setRows(await listFAQs(token));setError('')}catch(x){setError(x instanceof Error?x.message:'Không tải được FAQ.')}finally{setLoading(false)}
  },[token]);
  useEffect(()=>{let active=true;Promise.resolve().then(()=>{if(active)void load()});return ()=>{active=false}},[load]);
  async function submit(e:React.FormEvent<HTMLFormElement>){
@@ -54,17 +55,17 @@ export default function QuanLyFAQ({token}:{token:string}){
   }catch(x){setError(x instanceof Error?x.message:'Không thể lưu FAQ.')}
   finally{setBusy(false)}
  }
- async function removeFAQ(id:string){
-  if(!confirm('Xóa câu hỏi này?'))return;
+ async function removeFAQ(item:FAQ){
+  if(!confirm(`Xóa câu hỏi “${item.question}” khỏi trang chủ?`))return;
   setBusy(true);setError('');
-  try{await deleteFAQ(token,id);await load()}catch(x){setError(x instanceof Error?x.message:'Không thể xóa FAQ.')}
+  try{await deleteFAQ(token,item.id);await load()}catch(x){setError(x instanceof Error?x.message:'Không thể xóa FAQ.')}
   finally{setBusy(false)}
  }
  return <section className="faq-admin">
   <header className="admin-top"><div><h1>Câu hỏi thường gặp</h1><p>Quản lý nội dung giải đáp hiển thị trên trang chủ.</p></div><button className="admin-primary" type="button" onClick={()=>setEdit({id:'faq-'+Date.now(),question:'',answer:'',image:''})}>+ Thêm câu hỏi</button></header>
   {error&&<p className="admin-error" role="alert">{error}</p>}
   {edit&&<section className="admin-editor faq-editor">
-   <div className="faq-editor-heading"><div><span className="faq-kicker">{rows.some(x=>x.id===edit.id)?'Cập nhật nội dung':'Nội dung mới'}</span><h2>{rows.some(x=>x.id===edit.id)?'Chỉnh sửa câu hỏi':'Thêm câu hỏi thường gặp'}</h2><p>Viết ngắn gọn, rõ ràng để khách hàng dễ tìm thấy câu trả lời.</p></div><button className="admin-text-button" type="button" onClick={()=>setEdit(null)}>Đóng</button></div>
+   <div className="faq-editor-heading"><div><h2>{rows.some(x=>x.id===edit.id)?'Chỉnh sửa câu hỏi':'Thêm câu hỏi thường gặp'}</h2><p>Viết ngắn gọn, rõ ràng để khách hàng dễ tìm thấy câu trả lời.</p></div><button className="admin-text-button" type="button" onClick={()=>setEdit(null)}>Đóng</button></div>
    <form onSubmit={submit} key={edit.id}>
     <input type="hidden" name="id" value={edit.id}/>
     <div className="faq-form-grid">
@@ -77,7 +78,7 @@ export default function QuanLyFAQ({token}:{token:string}){
   </section>}
   <section className="admin-list faq-list">
    <div className="faq-list-heading"><div><h2>Danh sách câu hỏi</h2><p>Các câu hỏi đang được sử dụng trên website.</p></div><span>{rows.length} câu hỏi</span></div>
-   <div className="admin-table-wrap"><table><thead><tr><th>Câu hỏi & câu trả lời</th><th>Ảnh minh họa</th><th>Thao tác</th></tr></thead><tbody>{rows.map(x=><tr key={x.id}><td><strong>{x.question}</strong><small>{x.answer}</small></td><td className="faq-image-path">{x.image||'Chưa có ảnh'}</td><td className="faq-actions"><button type="button" disabled={busy} onClick={()=>setEdit(x)}>Sửa</button><button type="button" className="danger" disabled={busy} onClick={()=>void removeFAQ(x.id)}>Xóa</button></td></tr>)}</tbody></table>{!rows.length&&<div className="admin-empty"><strong>Chưa có câu hỏi nào</strong><span>Thêm câu hỏi đầu tiên để nội dung hiển thị trên trang chủ.</span></div>}</div>
+   <div className="admin-table-wrap"><table><thead><tr><th>Câu hỏi & câu trả lời</th><th>Ảnh minh họa</th><th>Thao tác</th></tr></thead><tbody>{rows.map(x=><tr key={x.id}><td><strong>{x.question}</strong><small>{x.answer}</small></td><td className="faq-image-path">{x.image||'Chưa có ảnh'}</td><td className="faq-actions"><button type="button" disabled={busy} onClick={()=>setEdit(x)}>Sửa</button><button type="button" className="danger" disabled={busy} onClick={()=>void removeFAQ(x)}>Xóa</button></td></tr>)}</tbody></table>{loading && <p className="desk-loading" role="status">Đang tải câu hỏi…</p>}{!loading&&!error&&!rows.length&&<div className="admin-empty"><strong>Chưa có câu hỏi nào</strong><span>Thêm câu hỏi đầu tiên để nội dung hiển thị trên trang chủ.</span></div>}</div>
   </section>
  </section>
 }
