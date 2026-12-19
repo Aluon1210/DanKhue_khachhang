@@ -17,6 +17,8 @@ export type LinhVuc = {
   name: string;
   shortName: string;
   description: string;
+  seoTitle: string;
+  seoDescription: string;
   image: string;
   imageAlt: string;
   guidance: string;
@@ -30,6 +32,8 @@ export const linhVuc: LinhVuc[] = [
   {
     slug: "bao-ho-lao-dong", name: "Bảo hộ lao động", shortName: "Bảo hộ lao động",
     description: "Tìm trang bị theo công việc, đối chiếu theo yêu cầu. Tập hợp nhu cầu bảo hộ cho từng vị trí trong cùng một danh sách.",
+    seoTitle: "Đồ bảo hộ lao động tại Đà Nẵng | Đan Khuê",
+    seoDescription: "Mũ, giày, găng tay, áo phản quang, thiết bị hô hấp và dây an toàn cho công trường, nhà xưởng. Gửi số lượng, kích cỡ để nhận báo giá.",
     image: "/khong-gian-bao-ho.jpg", imageAlt: "Không gian trưng bày hàng bảo hộ tại Đan Khuê",
     guidance: "Bắt đầu từ công việc cần bảo vệ.", article: "doi-chieu-thong-so-bao-ho",
     checklist: [
@@ -49,6 +53,8 @@ export const linhVuc: LinhVuc[] = [
   {
     slug: "thiet-bi-vat-tu", name: "Thiết bị vật tư", shortName: "Thiết bị vật tư",
     description: "Từ thiết bị PCCC đến trang bị văn phòng. Tìm theo nhóm hàng hoặc gửi mã, ảnh và thông số của vật tư bạn đang cần.",
+    seoTitle: "Thiết bị PCCC, bàn ghế và tủ kệ văn phòng | Đan Khuê",
+    seoDescription: "Bình chữa cháy, áo phao cứu hộ, bàn ghế, tủ hồ sơ và kệ lưu trữ. Gửi mã, ảnh hoặc thông số để được đối chiếu và báo giá.",
     image: "/nhom-ban-ghe.png", imageAlt: "Bàn ghế và kệ trong hồ sơ cung ứng Đan Khuê",
     guidance: "Đúng thông tin, dễ đối chiếu hơn.", article: "chuan-bi-thong-tin-thiet-bi-vat-tu",
     checklist: [
@@ -66,6 +72,8 @@ export const linhVuc: LinhVuc[] = [
     slug: "van-phong-pham", name: "Văn phòng phẩm trọn gói", shortName: "Văn phòng phẩm",
     description: "Gom nhu cầu của từng bộ phận vào một danh sách. Chọn nhóm hàng, ghi rõ quy cách và chuẩn bị cho kỳ mua sắm tiếp theo.",
     image: "/khong-gian-van-phong-pham.jpg", imageAlt: "Kệ giấy và văn phòng phẩm tại cửa hàng Đan Khuê",
+    seoTitle: "Văn phòng phẩm trọn gói cho doanh nghiệp | Đan Khuê",
+    seoDescription: "Giấy in, bút viết, bìa hồ sơ và dụng cụ văn phòng cho doanh nghiệp. Gom nhu cầu nhiều bộ phận trong một danh sách báo giá.",
     guidance: "Một danh sách cho kỳ mua sắm tới.", article: "lap-danh-sach-van-phong-pham",
     checklist: [
       { title: "Nhu cầu từng bộ phận", text: "Tổng hợp các nhóm cần bổ sung, kiểm tra lượng còn dùng được trước khi chốt số lượng." },
@@ -85,6 +93,8 @@ export const linhVuc: LinhVuc[] = [
 linhVuc.push({
   slug: "trang-phuc-dong-phuc", name: "Trang phục & Đồng phục", shortName: "Trang phục/Đồng phục",
   description: "Từ đồng phục làm việc đến trang phục thể thao, hội nhóm. Cùng làm rõ kiểu dáng, màu sắc, kích cỡ và yêu cầu in/thêu trước khi báo giá.",
+  seoTitle: "May đồng phục, in thêu logo tại Đà Nẵng | Đan Khuê",
+  seoDescription: "Đồng phục lao động, áo polo, trang phục hội nhóm và thể thao, có in hoặc thêu logo theo yêu cầu. Gửi mẫu và số lượng để nhận báo giá.",
   image: "/xuong-dong-phuc.png", imageAlt: "Khu may và thêu đồng phục trong hồ sơ Đan Khuê",
   guidance: "Từ ý tưởng đến một yêu cầu rõ ràng.", article: "",
   checklist: [
@@ -99,6 +109,13 @@ linhVuc.push({
     { id: "hoi-nhom", name: "Trang phục hội nhóm", productSlug: "trang-phuc-hoi-nhom", filter: "Thể thao & hội nhóm", image: "/nhom-trang-phuc-hoi-nhom.png", description: "Gửi mẫu tham khảo, màu, logo và số lượng dự kiến cho cả nhóm.", examples: "Áo nhóm · In/thêu theo yêu cầu", page: 13 },
   ],
 });
+
+// Tìm đường dẫn đang dùng của lĩnh vực, kể cả khi quản trị viên đã đổi slug danh mục.
+export function duongDanLinhVuc(field: LinhVuc, categories: { slug: string; sector_slug: string | null }[]) {
+  const sector = field.slug === "van-phong-pham" ? "van-phong-pham-tron-goi" : field.slug;
+  const category = categories.find((item) => item.slug === field.slug) ?? categories.find((item) => item.sector_slug === sector);
+  return `/danh-muc/${category?.slug ?? field.slug}`;
+}
 
 // Tra nhóm bằng khóa kết hợp duy nhất để giữ danh sách báo giá khi chuyển lĩnh vực.
 export const tatCaNhom = linhVuc.flatMap((field) => field.groups.map((group) => ({ ...group, key: `${field.slug}/${group.id}`, field: field.name, slug: field.slug })));

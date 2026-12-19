@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { NhomHangTieuBieu, BatDauBaoGia, TuVanMuaSam } from "@/app/noi-dung-trang-chu";
@@ -5,6 +6,9 @@ import ChuyenDongTrangChu from "@/app/chuyen-dong-trang-chu";
 import KhongGianMoDau from "@/app/khong-gian-mo-dau";
 import "@/app/trang-chu.css";
 import "./trang-mau.css";
+
+// Bản giao diện cũ chỉ để đối chiếu, không đưa vào kết quả tìm kiếm.
+export const metadata: Metadata = { title: "Giao diện gốc | Đan Khuê", robots: { index: false, follow: false } };
 
 const fields = [
   { id: "bao-ho", href: "/danh-muc/bao-ho-lao-dong", name: "Bảo hộ lao động", image: "/khong-gian-bao-ho.jpg", alt: "Khu trưng bày quần áo bảo hộ tại Đan Khuê", description: "Trang bị cho con người trong từng môi trường làm việc.", examples: ["Quần áo bảo hộ", "Giày bảo hộ", "Găng tay", "Mũ bảo hộ"], guidance: "Khi tìm hàng, hãy chuẩn bị môi trường làm việc, kích cỡ, số lượng và yêu cầu kỹ thuật cần đối chiếu." },

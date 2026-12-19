@@ -14,7 +14,7 @@
 }
 .order-history-main { padding: 24px 0 80px; }
 .order-history-main :is(h1,h2,p) { margin: 0; }
-.order-history-main :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.order-history-main :focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 3px; }
 .order-history-main :is(button,select,summary) { cursor: pointer; font: inherit; color: inherit; }
 .order-history-main :is(button,select) { min-height: 44px; padding: 0 16px; border-radius: 8px; background: white; border: 1px solid var(--brand-border); }
 .order-history-breadcrumb { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--quiet); }

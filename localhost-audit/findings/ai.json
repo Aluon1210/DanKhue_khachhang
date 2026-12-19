@@ -1,0 +1,30 @@
+{
+ "name": "AI Search Readiness",
+ "score": 50,
+ "weight": 10,
+ "what_works": [
+  "robots.txt không chặn bot AI",
+  "Nội dung đọc được không cần JavaScript",
+  "Bài chọn giày có cấu trúc rõ và dẫn nguồn"
+ ],
+ "findings": [
+  {
+   "title": "Thông tin nhận diện doanh nghiệp yếu",
+   "severity": "Medium",
+   "description": "Không có schema doanh nghiệp, trang Giới thiệu hay liên kết hồ sơ ngoài (Google Business Profile, Facebook).",
+   "recommendation": "Thêm schema, trang Giới thiệu; nối sameAs khi có hồ sơ thật.",
+   "effort": "Medium",
+   "surface": "Codebase/CMS",
+   "verify_check": "Tên, địa chỉ, điện thoại giống nhau ở site và hồ sơ ngoài."
+  },
+  {
+   "title": "Không có llms.txt",
+   "severity": "Info",
+   "description": "/llms.txt trả 404. Google Search không dùng tệp này nên không cần ưu tiên.",
+   "recommendation": "Có thể bỏ qua.",
+   "effort": "Low",
+   "surface": "Codebase/CMS",
+   "verify_check": "Không áp dụng."
+  }
+ ]
+}

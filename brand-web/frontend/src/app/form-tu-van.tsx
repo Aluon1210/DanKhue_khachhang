@@ -3,6 +3,9 @@
 import { useState } from "react";
 import BieuTuong from "./bieu-tuong-trang-chu";
 import { submitConsultation } from "./tu-van-actions";
+import { diaChiCuaHang } from "./dia-chi-cua-hang";
+
+const diaChiBanDo = encodeURIComponent(diaChiCuaHang);
 
 // Tiếp nhận thông tin để Đan Khuê liên hệ tư vấn.
 export default function FormTuVan() {
@@ -14,9 +17,11 @@ export default function FormTuVan() {
   const [dangGui, datDangGui] = useState(false);
   const [loi, datLoi] = useState("");
   return <section className="home-section dk-consult" id="tu-van" aria-labelledby="tieu-de-tu-van">
-    <div className="dk-consult-inner">
-      <h2 id="tieu-de-tu-van">Nhận tư vấn</h2>
-      <p>Để lại thông tin để chuẩn bị yêu cầu tư vấn cùng Đan Khuê.</p>
+    <div className="dk-container dk-consult-inner">
+      <header className="dk-consult-intro">
+        <h2 id="tieu-de-tu-van">Nhận tư vấn</h2>
+        <p>Để lại thông tin để Đan Khuê liên hệ và tư vấn theo nhu cầu của bạn.</p>
+      </header>
       <form onSubmit={async (event) => {
         event.preventDefault();
         if (dangGui) return;
@@ -58,6 +63,21 @@ export default function FormTuVan() {
         {loi && <p className="dk-consult-error" role="alert">{loi}</p>}
         <p className="dk-consult-note" data-success={daMo} role="status">{daMo ? "Đã tiếp nhận yêu cầu. Đan Khuê sẽ liên hệ lại sớm." : "Thông tin được bảo mật và dùng để trao đổi về yêu cầu tư vấn."}</p>
       </form>
+      <figure className="dk-consult-map">
+        <iframe
+          title="Bản đồ đường đến cửa hàng Đan Khuê"
+          src={`https://maps.google.com/maps?q=${diaChiBanDo}&hl=vi&z=16&output=embed`}
+          loading="lazy"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+        />
+        <figcaption>
+          <span>{diaChiCuaHang}</span>
+          <a href={`https://www.google.com/maps/dir/?api=1&destination=${diaChiBanDo}`} target="_blank" rel="noreferrer">
+            Chỉ đường <BieuTuong name="arrow" />
+          </a>
+        </figcaption>
+      </figure>
     </div>
   </section>;
 }

@@ -66,13 +66,19 @@ export default function SanPhamNoiBat({ tabs }: { tabs: DanhMuc[] }) {
 
       {tabs.map((tab, index) => {
         const hasProducts = tab.products.length > 0;
-        const cards = hasProducts ? tab.products.map((product) => ({
-          id: product.id, name: product.name, href: "/san-pham/" + product.slug,
-          image: product.image_id ? "/api/anh-san-pham/" + product.image_id : null,
-          price: product.pricing_mode === "fixed"
-            ? product.price_vnd ? `${tien.format(product.price_vnd)} ₫${product.unit ? ` / ${product.unit}` : ""}` : "Giá cần xác nhận"
-            : "Liên hệ báo giá",
-        })) : tab.groups.map((group) => ({ ...group, price: null }));
+        const cards = hasProducts ? tab.products.map((product) => {
+          const coGia = product.pricing_mode === "fixed" && product.price_vnd !== null;
+          return {
+            id: product.id, name: product.name, href: "/san-pham/" + product.slug,
+            image: product.image_id ? "/api/anh-san-pham/" + product.image_id : null,
+            description: product.pricing_mode === "quote" ? "Liên hệ báo giá" : coGia ? null : "Giá cần xác nhận",
+            priceDetails: product.pricing_mode === "fixed" && product.price_vnd !== null ? {
+              listPrice: `${tien.format(product.list_price_vnd ?? product.price_vnd)} ₫`,
+              salePrice: product.sale_price_vnd === null ? null : `${tien.format(product.sale_price_vnd)} ₫`,
+              unit: product.unit || null,
+            } : null,
+          };
+        }) : tab.groups.map((group) => ({ ...group, description: null, priceDetails: null }));
 
         return (
           <div
@@ -85,7 +91,8 @@ export default function SanPhamNoiBat({ tabs }: { tabs: DanhMuc[] }) {
                   {cards.map((card, cardIndex) => (
                     <TheSanPham
                       key={card.id} name={card.name} image={card.image} href={card.href}
-                      description={card.price} action={hasProducts ? "Nhận báo giá" : "Xem nhóm hàng"}
+                      description={card.description} priceDetails={card.priceDetails}
+                      action={hasProducts ? "Nhận báo giá" : "Xem nhóm hàng"}
                       onAction={hasProducts ? () => openQuote(tab.products.find((product) => product.id === card.id)) : undefined}
                       style={{ "--delay": `${cardIndex * 45}ms` } as CSSProperties}
                     />

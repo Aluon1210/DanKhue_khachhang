@@ -1,0 +1,48 @@
+{
+ "name": "Content Quality",
+ "score": 42,
+ "weight": 23,
+ "what_works": [
+  "Bài chọn giày bảo hộ khoảng 1.580 từ, có dẫn nguồn thông tư và tài liệu tiêu chuẩn",
+  "4 bài tư vấn có nguồn tham khảo",
+  "Trang chủ công bố tên công ty, mã số thuế, địa chỉ, điện thoại"
+ ],
+ "findings": [
+  {
+   "title": "20 trong 38 trang sản phẩm là dữ liệu mẫu đang công khai",
+   "severity": "Critical",
+   "description": "Các trang SKU DK-MAU-001 đến DK-MAU-020 ghi 'Sản phẩm mẫu đang chờ cập nhật thông tin chính thức' và không có ảnh. 16 sản phẩm trong số đó hiện giá niêm yết và giá khuyến mãi. Chúng nằm trong sitemap, 12 sản phẩm hiện ngay trên trang chủ.",
+   "recommendation": "Chuyển 20 sản phẩm mẫu sang trạng thái không công khai cho tới khi có ảnh, thông số và giá thật.",
+   "effort": "Low",
+   "surface": "Codebase/CMS",
+   "verify_check": "Tìm 'Sản phẩm mẫu' trên toàn site phải ra 0 trang; sitemap giảm 20 URL."
+  },
+  {
+   "title": "Trang sản phẩm gần như giống nhau",
+   "severity": "High",
+   "description": "145 trong 703 cặp trang sản phẩm giống nhau từ 60% trở lên (cao nhất 81%). Phần lớn chữ là biểu mẫu và khối hỗ trợ dùng chung; phần riêng thường chỉ 1-2 câu.",
+   "recommendation": "Viết riêng cho mỗi sản phẩm: công dụng, tiêu chuẩn, chất liệu, cỡ, môi trường dùng, ảnh thật, tài liệu hãng.",
+   "effort": "High",
+   "surface": "Codebase/CMS",
+   "verify_check": "Đo lại độ giống nhau: dưới 60% với sản phẩm đã cập nhật."
+  },
+  {
+   "title": "Trang danh mục quá mỏng",
+   "severity": "High",
+   "description": "Phần nội dung chính chỉ 95-176 từ, chủ yếu là tên nhóm hàng. Phần hướng dẫn và checklist đã có trong du-lieu-danh-muc.ts nhưng không hiện trên trang.",
+   "recommendation": "Hiện lại phần giới thiệu, checklist và liên kết bài tư vấn đã có sẵn trong mã.",
+   "effort": "Medium",
+   "surface": "Codebase/CMS",
+   "verify_check": "Mỗi danh mục có đoạn mở đầu, hướng dẫn chọn và liên kết bài viết."
+  },
+  {
+   "title": "Thiếu trang Giới thiệu, Liên hệ và chính sách",
+   "severity": "Medium",
+   "description": "/gioi-thieu và /lien-he trả 404; chân trang không có chính sách giao hàng, đổi trả, bảo mật dù site thu thập thông tin cá nhân.",
+   "recommendation": "Tạo trang Giới thiệu, Liên hệ và các chính sách đã được doanh nghiệp duyệt.",
+   "effort": "Medium",
+   "surface": "Codebase/CMS",
+   "verify_check": "Các trang trả 200 và có liên kết ở chân trang."
+  }
+ ]
+}

@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import { taoSieuDuLieu } from "@/lib/sieu-du-lieu";
 import Link from "next/link";
 import BangYeuCau from "@/app/bang-yeu-cau";
 import "@/app/danh-muc.css";
 
-export const metadata: Metadata = { title: "Danh sách yêu cầu báo giá | Đan Khuê", description: "Tập hợp các nhóm hàng, quy cách và số lượng để gửi yêu cầu báo giá cho Đan Khuê." };
+export function generateMetadata(): Promise<Metadata> {
+  return taoSieuDuLieu({ title: "Yêu cầu báo giá cho doanh nghiệp | Đan Khuê", description: "Tập hợp các nhóm hàng, quy cách và số lượng để gửi yêu cầu báo giá cho Đan Khuê.", duongDan: "/yeu-cau-bao-gia" });
+}
 
 // Trang tập hợp nhu cầu từ các danh mục, giữ dữ liệu khi chỉnh sửa và chuẩn bị gửi qua email/Zalo.
 export default async function TrangYeuCauBaoGia({ searchParams }: {

@@ -1,9 +1,10 @@
 ﻿import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 import Image from "next/image";
 import Link from "next/link";
+import { diaChiGoc } from "@/lib/dia-chi-goc";
+import { taoSieuDuLieu } from "@/lib/sieu-du-lieu";
 import { categoryTree } from "@/models/cay-danh-muc";
 import { listCategories } from "@/models/danh-muc-san-pham";
 import { laySanPhamTrangChu } from "@/models/san-pham-trang-chu";
@@ -14,52 +15,29 @@ import { listBanners } from "../banner-actions";
 import BieuTuong, { type BieuTuongTrangChu } from "../bieu-tuong-trang-chu";
 import CauHoiThuongGap from "../cau-hoi-thuong-gap";
 import DaiGiaiPhap from "../dai-giai-phap";
+import DuLieuCauTruc from "../du-lieu-cau-truc";
 import { linhVuc } from "../du-lieu-danh-muc";
 import FormTuVan from "../form-tu-van";
 import GioiThieuDanKhue from "../gioi-thieu-dan-khue";
 import SanPhamNoiBat from "../san-pham-noi-bat";
 import ThuGonTrangChu from "../thu-gon-trang-chu";
+import TienDoCuonTrangChu from "../tien-do-cuon-trang-chu";
 import "../danh-muc.css";
 import "../gioi-thieu-dan-khue.css";
 import "../trang-chu-cung-ung.css";
 import "../trang-chu-mobile.css";
 import "../chieu-sau-trang-chu.css";
 import "../banner-ba-nganh.css";
+import "../bai-viet-trang-chu.css";
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const requestHeaders = await headers();
-  const host = requestHeaders.get("host");
-  const protocol = requestHeaders.get("x-forwarded-proto") === "https" ? "https" : "http";
-  const metadataBase = host ? URL.parse(`${protocol}://${host}`) : null;
-  const title = "Đan Khuê | Cung ứng cho doanh nghiệp";
-  const description = "Bảo hộ lao động, thiết bị vật tư và văn phòng phẩm trọn gói cho doanh nghiệp.";
-  const image = {
-    url: "/anh-bia-chia-se-dan-khue.png",
-    width: 1200,
-    height: 630,
-    type: "image/png",
-    alt: "Logo Đan Khuê trên nền trắng",
-  };
-
-  return {
-    metadataBase,
-    openGraph: {
-      type: "website",
-      locale: "vi_VN",
-      siteName: "Đan Khuê",
-      title,
-      description,
-      images: [image],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [image],
-    },
-  };
+export function generateMetadata(): Promise<Metadata> {
+  return taoSieuDuLieu({
+    title: "Bảo hộ lao động, đồng phục, văn phòng phẩm Đà Nẵng | Đan Khuê",
+    description: "Đan Khuê cung ứng bảo hộ lao động, đồng phục in thêu và văn phòng phẩm cho doanh nghiệp tại Đà Nẵng. Gửi danh sách hàng để nhận báo giá.",
+    duongDan: "/",
+  });
 }
 
 type FAQItem = { id: string; question: string; answer: string; image: string };
@@ -146,6 +124,7 @@ function CacBuocBaoGia() {
 }
 
 export default async function Home() {
+  const goc = await diaChiGoc();
   const [categoryRows, faqFile, banners] = await Promise.all([
     listCategories(),
     readFile(path.join(process.cwd(), "src/data/faq.json"), "utf8"),
@@ -178,6 +157,21 @@ export default async function Home() {
 
   return (
     <div className="dk-home home-supply" id="dau-trang">
+      <DuLieuCauTruc duLieu={{
+        "@context": "https://schema.org",
+        "@type": "Store",
+        "@id": `${goc}/#cua-hang`,
+        name: "Đan Khuê",
+        legalName: "Công ty Cổ phần Bảo hộ và Thiết bị Đan Khuê",
+        url: `${goc}/`,
+        logo: `${goc}/logo-dan-khue-khien.png`,
+        image: `${goc}/cua-hang-dan-khue.jpg`,
+        taxID: "4001342275",
+        telephone: "+84989062212",
+        email: "baoholaodongdankhue@gmail.com",
+        address: { "@type": "PostalAddress", streetAddress: "69 Trần Thủ Độ, Phường Điện Bàn Đông", addressLocality: "Đà Nẵng", addressCountry: "VN" },
+      }} />
+      <TienDoCuonTrangChu />
       <main id="noi-dung" tabIndex={-1}>
         <BannerBaNganh
           nganh={solutions.slice(0, 3).map(({ slug, title, subtitle, description, image, href, icon }) => ({ slug, title, subtitle, description, image, href, icon }))}

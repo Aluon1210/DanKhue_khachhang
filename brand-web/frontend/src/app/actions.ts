@@ -3,18 +3,17 @@
 import { createHash, randomBytes } from "node:crypto";
 import bcrypt from "bcryptjs";
 import { headers } from "next/headers";
-import { normalize } from "@/models/chuan-hoa-noi-dung";
 import { normalizeVariant } from "@/models/chuan-hoa-bien-the";
 import type { ResultSetHeader, RowDataPacket } from "mysql2";
 import { db } from "@/lib/co-so-du-lieu";
-import { createContent, deleteContent, getContent, listCategories, listContent, updateContent, listVariants, getVariant, saveVariant, deleteVariant, type ContentInput, type Resource } from "@/models/admin-content";
+import { deleteContent, getContent, listCategories, listContent, listVariants, getVariant, saveVariant, deleteVariant, type Resource } from "@/models/admin-content";
 import { categoryTree } from "@/models/cay-danh-muc";
 import { listPostCategories } from "@/models/danh-muc-bai-viet";
 
 type Account = { id: number; name: string; email: string; phone: string | null; address: string | null; role: string; created_at: string };
 type AdminUser = { id: number; role: string };
 type CartItem = { id: string; name: string; href: string; image: string; quantity: number; variantName?: string; sku?: string; unit?: string; unitPrice?: number };
-type AdminListItem = { id: number; title: string; slug: string; status: string; excerpt?: string | null; sku?: string; pricing_mode?: string; price_vnd?: number | null; sale_price_vnd?: number | null; updated_at: string };
+type AdminListItem = { id: number; title: string; slug: string; status: string; excerpt?: string | null; view_count?: number | string; published_at: string | null; sku?: string; pricing_mode?: string; price_vnd?: number | null; sale_price_vnd?: number | null; updated_at: string };
 const digest = (value: string) => createHash("sha256").update(value).digest("hex");
 const plain = <T,>(value: unknown): T => JSON.parse(JSON.stringify(value)) as T;
 
@@ -144,26 +143,6 @@ export async function getAdminContent(token: string, resource: Resource, id: num
   const item = await getContent(resource, id);
   if (!item || (user.role === "author" && Number(item.author_id) !== user.id)) throw new Error("Không tìm thấy nội dung.");
   return plain<Record<string, unknown>>(item);
-}
-
-export async function saveAdminContent(token: string, resource: Resource, id: number | null, data: Record<string, string>) {
-  const user = await adminUser(token, resource);
-  const values = normalize(resource, data);
-  if (user.role === "author" && values.status === "published") throw new Error("Chỉ biên tập viên hoặc quản trị viên được xuất bản.");
-  try {
-    if (id === null) return await createContent(resource, values, user.id);
-    if (!Number.isSafeInteger(id) || id <= 0) throw new Error("Mã nội dung không hợp lệ.");
-    const item = await getContent(resource, id);
-    if (!item || (user.role === "author" && Number(item.author_id) !== user.id)) throw new Error("Không tìm thấy nội dung.");
-    await updateContent(resource, id, values, user.id);
-    return id;
-  } catch (error) {
-    if ((error as { code?: string }).code === "ER_DUP_ENTRY") throw new Error("Đường dẫn hoặc mã SKU đã tồn tại.");
-    if (resource === "posts" && (error as { code?: string }).code === "ER_NO_REFERENCED_ROW_2") {
-      throw new Error("Danh mục bài viết đã thay đổi. Hãy tải lại trang và chọn lại danh mục.");
-    }
-    throw error;
-  }
 }
 
 export async function deleteAdminContent(token: string, resource: Resource, id: number) {

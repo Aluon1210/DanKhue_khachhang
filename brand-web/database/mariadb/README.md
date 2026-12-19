@@ -9,7 +9,7 @@ docker compose up -d --build
 docker compose ps
 ```
 
-Với volume mới, Docker nạp duy nhất `001-khoi-tao-day-du.sql`, gồm schema và catalogue/banner hiện tại. Bản xuất ngày 15/12/2026 có 26 bảng. Xem [hướng dẫn VPS](../TRIEN-KHAI-VPS.md) và [manifest kiểm tra](./seeder-manifest.json).
+Với volume mới, Docker nạp duy nhất `001-khoi-tao-day-du.sql`, gồm schema và catalogue/banner hiện tại. Bản xuất ngày 15/12/2026 có 27 bảng. Xem [hướng dẫn VPS](../TRIEN-KHAI-VPS.md) và [manifest kiểm tra](./seeder-manifest.json).
 
 Các tệp SQL 002–019 và `nang-cap-co-so-cu.sql` được giữ làm migration/tư liệu cho cơ sở dữ liệu cũ. Không nạp chúng chồng lên bộ khởi tạo đầy đủ trên database mới. Với volume hiện hữu, chỉ áp dụng migration còn thiếu sau khi sao lưu; không xóa volume để chạy lại seeder.
 
@@ -70,3 +70,12 @@ Website gửi tin nhắn từ phía máy chủ sau khi lưu đơn chờ xác nh�
 5. Gửi thử một đơn chờ xác nhận; kiểm tra tin nhắn ở đúng cuộc trò chuyện đã lấy `chat_id`.
 
 Nếu thiếu cấu hình hoặc Bot API lỗi, dữ liệu đơn/yêu cầu vẫn được lưu và website ghi log tình trạng gửi Zalo; đơn vẫn ở trạng thái chờ nhân viên xác nhận, không tự động chốt hoặc thanh toán. Trạng thái thành công trên website phân biệt email, tin nhắn Zalo và tệp PDF để không báo đã gửi tệp khi chỉ có tin nhắn.
+
+## Lịch sử phiên bản bài viết
+
+Migration `023-lich-su-phien-ban-bai-viet.sql` thêm bảng `post_revisions`, có thể chạy lặp lại an toàn. Schema đầy đủ đã chứa bảng này. Với database cũ, sao lưu rồi chạy trước khi cập nhật frontend; thiếu bảng này thì không lưu được bài viết.
+
+```powershell
+docker compose cp database/mariadb/023-lich-su-phien-ban-bai-viet.sql db:/tmp/023-lich-su-phien-ban-bai-viet.sql
+docker compose exec db mariadb -u TEN_NGUOI_DUNG -p TEN_DATABASE --execute 'source /tmp/023-lich-su-phien-ban-bai-viet.sql'
+```

@@ -181,7 +181,7 @@ export default function LichSuDonHang() {
       </nav>
       <div className="order-history-heading">
         <h1>Lịch sử đơn hàng</h1>
-        {result !== null && !empty && <Link href="/tim-kiem">Tiếp tục mua sắm <span aria-hidden="true">→</span></Link>}
+        {result !== null && !empty && <Link href="/danh-muc/bao-ho-lao-dong">Tiếp tục mua sắm <span aria-hidden="true">→</span></Link>}
       </div>
       {error ? (
         <section className="order-history-message" role="alert">
@@ -201,7 +201,7 @@ export default function LichSuDonHang() {
           </> : <>
             <h2>Bạn chưa có đơn hàng hoặc yêu cầu nào</h2>
             <p>Đơn hàng và yêu cầu báo giá bạn gửi khi đăng nhập sẽ xuất hiện tại đây.</p>
-            <Link href="/tim-kiem">Khám phá sản phẩm</Link>
+            <Link href="/danh-muc/bao-ho-lao-dong">Khám phá sản phẩm</Link>
           </>}
         </section>
       ) : (

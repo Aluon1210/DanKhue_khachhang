@@ -16,7 +16,7 @@ import "./dau-trang.css";
 const nganhChinh = [
   ["bao-ho-lao-dong", "Bảo hộ lao động"],
   ["trang-phuc-dong-phuc", "Đồng phục"],
-  ["van-phong-pham", "Văn phòng phẩm"],
+  ["van-phong-pham-tron-goi", "Văn phòng phẩm"],
 ] as const;
 
 /* Mục menu có gạch chân xanh; mục đang xem giữ gạch chân. */
@@ -191,11 +191,11 @@ export default function DieuHuongChung() {
                 categories={category?.children ?? []} categoryPath="/danh-muc/" />;
             })}
             <p className="dt-drawer-group">Khám phá</p>
-            <MenuDanhMuc {...productMenu} />
-            <MenuDanhMuc {...postMenu} />
             <Link href="/">Trang chủ</Link>
             <Link href="/#ve-dan-khue">Về Đan Khuê</Link>
             <Link href="/#giai-phap">Giải pháp</Link>
+            <MenuDanhMuc {...productMenu} />
+            <MenuDanhMuc {...postMenu} />
             <Link href="/#cau-hoi">Hỗ trợ</Link>
             <p className="dt-drawer-group">Tài khoản</p>
             <Link href="/tai-khoan">{accountName ? `Tài khoản của ${accountName}` : "Đăng nhập / Đăng ký"}</Link>

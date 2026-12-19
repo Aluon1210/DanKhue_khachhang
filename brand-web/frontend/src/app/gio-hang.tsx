@@ -375,7 +375,7 @@ export default function GioHang() {
       <div className="cart-shell dk-container">
         <header className="cart-heading">
           <div className="cart-heading-copy">
-            {!!items.length && <Link className="checkout-back" href="/tim-kiem"><CartIcon name="back"/>Tiếp tục xem danh mục</Link>}
+            {!!items.length && <Link className="checkout-back" href="/danh-muc/bao-ho-lao-dong"><CartIcon name="back"/>Tiếp tục xem danh mục</Link>}
             <div className="cart-heading-title">
               <h1>Giỏ hàng</h1>
               <span>{items.length} sản phẩm</span>
@@ -389,7 +389,7 @@ export default function GioHang() {
             <CartIcon name="cart"/>
             <h2 id="cart-empty-heading">Giỏ hàng đang trống</h2>
             <p>Thêm sản phẩm để đặt hàng hoặc yêu cầu báo giá.</p>
-            <Link className="cart-primary-action" href="/tim-kiem">Tìm sản phẩm <CartIcon name="arrow"/></Link>
+            <Link className="cart-primary-action" href="/danh-muc/bao-ho-lao-dong">Tìm sản phẩm <CartIcon name="arrow"/></Link>
             {notice && <p className="checkout-notice" role="status">{notice}</p>}
           </section>
         ) : (
@@ -503,7 +503,7 @@ export default function GioHang() {
                 </button>
               </div>
               <details className="checkout-coupon">
-                <summary>Mã khuyến mãi</summary>
+                <summary>Mã khuyến mãi <CartIcon name="chevron"/></summary>
                 <div>
                   <input id="coupon" aria-label="Mã khuyến mãi" value={coupon} onChange={event => setCoupon(event.target.value)} placeholder="Nhập mã khuyến mãi"/>
                   <button type="button" onClick={()=>setNotice(coupon.trim()?`Đang chờ kiểm tra mã ${coupon.trim()}.`:"Nhập mã khuyến mãi trước.")}>Áp dụng</button>
@@ -559,6 +559,7 @@ export default function GioHang() {
 const paths = {
   check: "m5 12 4 4L19 6",
   down: "M12 4v16m-6-6 6 6 6-6",
+  chevron: "m6 9 6 6 6-6",
   back: "M20 12H4m7-7-7 7 7 7",
   arrow: "M4 12h16m-7-7 7 7-7 7",
   cart: "M2 3h3l3 13h11l3-10H6M10 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0m10 0a1 1 0 1 1-2 0 1 1 0 1 1 2 0",

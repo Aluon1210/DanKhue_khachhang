@@ -36,17 +36,18 @@ function specRows(product: SanPhamChiTiet) {
   return rows;
 }
 
-// Khi mô tả chỉ chứa liên kết đến hồ sơ, hiển thị liên kết cùng thông số của sản phẩm.
+// Khi mô tả chỉ chứa liên kết đến hồ sơ, hiển thị mô tả ngắn kèm liên kết đó.
 const catalogLinkOnly = /^(?:<p\b[^>]*>\s*)?<a\b[^>]*\bhref="\/ho-so-dan-khue\.pdf(?:#[^"]*)?"[^>]*>[^<]+<\/a>\s*(?:<\/p>)?$/i;
 
 export default function ChiTietSanPham({ product, children }: { product: SanPhamChiTiet; children: ReactNode }) {
   const quoteDialogRef = useRef<ProductQuoteHandle>(null);
   const imageDialogRef = useRef<HTMLDialogElement>(null);
+  const detailRef = useRef<HTMLDivElement>(null);
   const addCartButtonRef = useRef<HTMLButtonElement>(null);
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const catalogDocument = catalogLinkOnly.test(product.description?.trim() ?? "") ? product.description : null;
   const description = catalogDocument ? null : product.description?.trim();
-  const [activeTab, setActiveTab] = useState(description ? "description" : "specs");
+  const [activeTab, setActiveTab] = useState("description");
   const { add: addCart } = useCart();
   const [cartFeedback, setCartFeedback] = useState<{ target: HTMLElement; message: string; version: number } | null>(null);
   const [cartError, setCartError] = useState("");
@@ -92,7 +93,7 @@ export default function ChiTietSanPham({ product, children }: { product: SanPham
     { label: "Tình trạng", value: stockLabels[stock] ?? "Tình trạng cần xác nhận" },
   ];
   const tabs = [
-    ...(description ? [{ id: "description", label: "Mô tả sản phẩm" }] : []),
+    { id: "description", label: "Mô tả sản phẩm" },
     { id: "specs", label: "Thông số kỹ thuật" },
     ...(pricingMode === "quote" && quoteBase ? [{ id: "pricing", label: "Bảng giá theo số lượng" }] : []),
     { id: "reviews", label: "Đánh giá & bình luận" },
@@ -135,6 +136,12 @@ export default function ChiTietSanPham({ product, children }: { product: SanPham
     }
   }
 
+  function showTab(id: string) {
+    setActiveTab(id);
+    detailRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
+    tabRefs.current[id]?.focus({ preventScroll: true });
+  }
+
   function moveTab(event: KeyboardEvent<HTMLButtonElement>, current: string) {
     const index = tabs.findIndex((tab) => tab.id === current);
     const next = event.key === "ArrowRight" ? (index + 1) % tabs.length
@@ -159,12 +166,11 @@ export default function ChiTietSanPham({ product, children }: { product: SanPham
           <span>Mã SKU <strong>{sku}</strong></span>
           <span className={`product-stock${stock === "in_stock" ? " is-stock" : stock === "out_of_stock" ? " is-out" : ""}`}>{stockLabels[stock] ?? "Tình trạng cần xác nhận"}</span>
         </div>
-        {product.short_description && <p className="product-summary-copy">{product.short_description}</p>}
       </header>
 
       <figure className="product-gallery" aria-label="Ảnh sản phẩm">
         <div className="product-main-image">
-          {activePhoto ? <Image src={`/api/anh-san-pham/${activePhoto.id}`} alt={activePhoto.alt_text || product.name} fill loading="eager" sizes="(max-width: 800px) calc(100vw - 32px), (max-width: 1400px) 52vw, 690px"/> : <p><BieuTuong name="image"/>Chưa có ảnh sản phẩm</p>}
+          {activePhoto ? <Image src={`/api/anh-san-pham/${activePhoto.id}`} alt={activePhoto.alt_text || product.name} width={1380} height={1160} loading="eager" sizes="(max-width: 800px) calc(100vw - 32px), 50vw"/> : <p><BieuTuong name="image"/>Chưa có ảnh sản phẩm</p>}
           {activePhoto && <button type="button" className="product-image-zoom" aria-label="Phóng lớn ảnh sản phẩm" onClick={() => {
             imageDialogRef.current?.showModal();
             setImageExpanded(true);
@@ -184,6 +190,8 @@ export default function ChiTietSanPham({ product, children }: { product: SanPham
       </figure>
 
       <div className="product-purchase">
+        {product.short_description && <p className="product-summary-copy">{product.short_description}</p>}
+
         {variant && <div className="product-configuration">
           <label htmlFor="product-variant">Quy cách sản phẩm</label>
           <select id="product-variant" value={variant.id} onChange={(event) => {
@@ -198,41 +206,45 @@ export default function ChiTietSanPham({ product, children }: { product: SanPham
           </select>
         </div>}
 
-        <div className="product-order-card">
-          <div className="product-order-line">
-            <div className="product-price-panel">
-              <div className="product-price-readout" aria-live="polite" aria-atomic="true">
-                <div className="product-price-value">{displayedPrice}{hasDisplayedPrice && <span> / {unit}</span>}</div>
-                <span>{hasDisplayedPrice ? pricingMode === "quote" ? "Đơn giá tham khảo" : "Đơn giá sản phẩm" : "Xác nhận giá theo quy cách và số lượng"}</span>
-              </div>
-              {!hasDisplayedPrice && <a className="product-price-phone" href={quotePhone.href}><BieuTuong name="phone"/>Gọi {quotePhone.display}</a>}
+        <div className="product-order-line">
+          <div className={`product-price-panel${hasDisplayedPrice ? " has-price" : ""}`}>
+            <div className="product-price-readout" aria-live="polite" aria-atomic="true">
+              <div className="product-price-value">{displayedPrice}{hasDisplayedPrice && <span> / {unit}</span>}</div>
+              <span>{hasDisplayedPrice ? pricingMode === "quote" ? "Đơn giá tham khảo" : "Đơn giá sản phẩm" : "Xác nhận giá theo quy cách và số lượng"}</span>
             </div>
-            <div className="product-quantity-control">
-              <label htmlFor="product-quote-quantity">Số lượng{unit !== "đơn vị" && <span> ({unit})</span>}</label>
-              <div>
-                <button type="button" aria-label="Giảm số lượng" disabled={quantity <= 1} onClick={() => setQuantityInput(String(validQuantity ? quantity - 1 : 1))}><BieuTuong name="minus"/></button>
-                <input id="product-quote-quantity" type="number" inputMode="numeric" min="1" max="999999" step="1" value={quantityInput} aria-invalid={!validQuantity} aria-describedby={!validQuantity ? "product-quantity-error" : undefined} onChange={(event) => setQuantityInput(event.target.value)}/>
-                <button type="button" aria-label="Tăng số lượng" disabled={quantity >= 999999 && validQuantity} onClick={() => setQuantityInput(String(validQuantity ? quantity + 1 : 1))}><BieuTuong name="plus"/></button>
-              </div>
+            {!hasDisplayedPrice && <a className="product-price-phone" href={quotePhone.href}><BieuTuong name="phone"/>Gọi {quotePhone.display}</a>}
+          </div>
+          <div className="product-quantity-control">
+            <label htmlFor="product-quote-quantity">Số lượng{unit !== "đơn vị" && <span> ({unit})</span>}</label>
+            <div>
+              <button type="button" aria-label="Giảm số lượng" disabled={quantity <= 1} onClick={() => setQuantityInput(String(validQuantity ? quantity - 1 : 1))}><BieuTuong name="minus"/></button>
+              <input id="product-quote-quantity" type="number" inputMode="numeric" min="1" max="999999" step="1" value={quantityInput} aria-invalid={!validQuantity} aria-describedby={!validQuantity ? "product-quantity-error" : undefined} onChange={(event) => setQuantityInput(event.target.value)}/>
+              <button type="button" aria-label="Tăng số lượng" disabled={quantity >= 999999 && validQuantity} onClick={() => setQuantityInput(String(validQuantity ? quantity + 1 : 1))}><BieuTuong name="plus"/></button>
             </div>
           </div>
-          {!validQuantity && <p id="product-quantity-error" className="product-quote-error" role="alert">Nhập số lượng nguyên từ 1 đến 999.999.</p>}
-          {total !== null && Number.isSafeInteger(total) && <p className="product-subtotal"><span>Tạm tính · {money.format(quantity)} {unit}</span><strong>{displayMoney(total)}</strong></p>}
+        </div>
+        {!validQuantity && <p id="product-quantity-error" className="product-quote-error" role="alert">Nhập số lượng nguyên từ 1 đến 999.999.</p>}
+        {total !== null && Number.isSafeInteger(total) && <p className="product-subtotal"><span>Tạm tính · {money.format(quantity)} {unit}</span><strong>{displayMoney(total)}</strong></p>}
 
-          <div className="product-detail-actions">
-            <button type="button" className="button product-primary-action" onClick={openQuote}><BieuTuong name="quote"/>Yêu cầu báo giá sỉ</button>
-            <button ref={addCartButtonRef} type="button" className="button button-outline-dark product-add-cart" disabled={!validQuantity} onClick={addToCart}><BieuTuong name="cart"/>Thêm vào giỏ hàng</button>
-          </div>
-          {cartError && <p className="product-quote-error" role="alert">{cartError}</p>}
-          {notice && <p className="product-detail-status" role="status">{notice}</p>}
+        <div className="product-detail-actions">
+          <button type="button" className="button product-primary-action" onClick={openQuote}><BieuTuong name="quote"/>Yêu cầu báo giá sỉ</button>
+          <button ref={addCartButtonRef} type="button" className="button button-outline-dark product-add-cart" disabled={!validQuantity} onClick={addToCart}><BieuTuong name="cart"/>Thêm vào giỏ hàng</button>
         </div>
-        <div className="product-order-footer">
-          <p className="product-detail-disclaimer">Điều kiện cung ứng, thuế và giao nhận cần được xác nhận trước khi chốt đơn.</p>
-          <Link className="product-return-link" href="/yeu-cau-bao-gia">
-            <BieuTuong name="file"/>Gửi yêu cầu báo giá
-          </Link>
-        </div>
+        {cartError && <p className="product-quote-error" role="alert">{cartError}</p>}
+        {notice && <p className="product-detail-status" role="status">{notice}</p>}
+        <Link className="product-return-link" href="/yeu-cau-bao-gia">
+          <BieuTuong name="file"/>Báo giá sỉ
+        </Link>
+        <p className="product-detail-disclaimer">Điều kiện cung ứng, thuế và giao nhận cần được xác nhận trước khi chốt đơn.</p>
       </div>
+
+      {quickSpecs.length > 0 && <section className="product-quick-specs" aria-labelledby="product-quick-spec-heading">
+        <div className="product-quick-spec-header">
+          <h2 id="product-quick-spec-heading">Thuộc tính sản phẩm</h2>
+          <button type="button" onClick={() => showTab("specs")}>Xem đầy đủ<BieuTuong name="right"/></button>
+        </div>
+        <dl>{quickSpecs.slice(0, 4).map((row) => <div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>)}</dl>
+      </section>}
     </section>
 
     {cartFeedback && createPortal(
@@ -250,19 +262,21 @@ export default function ChiTietSanPham({ product, children }: { product: SanPham
     )}
 
     <div className="product-detail-secondary">
-      <div className="product-information">
+      <div className="product-information" ref={detailRef}>
         <div className="product-detail-tabs" role="tablist" aria-label="Thông tin sản phẩm">{tabs.map((tab) => <button key={tab.id} type="button" role="tab" id={`product-tab-${tab.id}`} aria-controls={`product-panel-${tab.id}`} aria-selected={visibleTab === tab.id} tabIndex={visibleTab === tab.id ? 0 : -1} ref={(node) => { tabRefs.current[tab.id] = node; }} onClick={() => setActiveTab(tab.id)} onKeyDown={(event) => moveTab(event, tab.id)}>{tab.label}</button>)}</div>
-        {description && <section className="product-info-panel product-detail-description" id="product-panel-description" role="tabpanel" aria-labelledby="product-tab-description" tabIndex={0} hidden={visibleTab !== "description"}>
+        <section className="product-info-panel product-detail-description" id="product-panel-description" role="tabpanel" aria-labelledby="product-tab-description" tabIndex={0} hidden={visibleTab !== "description"}>
           <h2>Mô tả sản phẩm</h2>
-          <div className="product-description" dangerouslySetInnerHTML={{ __html: description }}/>
-        </section>}
-        <section className="product-info-panel" id="product-panel-specs" role="tabpanel" aria-labelledby="product-tab-specs" tabIndex={0} hidden={visibleTab !== "specs"}>
-          <h2>Thông số kỹ thuật</h2>
-          <div className="product-specification"><dl>{fullSpecs.map((row) => <div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>)}</dl></div>
+          {description
+            ? <div className="product-description" dangerouslySetInnerHTML={{ __html: description }}/>
+            : <div className="product-description"><p>{product.short_description?.trim() || "Mô tả sản phẩm đang được cập nhật."}</p></div>}
           {catalogDocument && <div className="product-catalog-document">
             <BieuTuong name="file"/>
             <div className="product-description" dangerouslySetInnerHTML={{ __html: catalogDocument }}/>
           </div>}
+        </section>
+        <section className="product-info-panel" id="product-panel-specs" role="tabpanel" aria-labelledby="product-tab-specs" tabIndex={0} hidden={visibleTab !== "specs"}>
+          <h2>Thông số kỹ thuật</h2>
+          <div className="product-specification"><dl>{fullSpecs.map((row) => <div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>)}</dl></div>
         </section>
         {pricingMode === "quote" && quoteBase !== null && <section className="product-info-panel product-discount-tiers" id="product-panel-pricing" role="tabpanel" aria-labelledby="product-tab-pricing" tabIndex={0} hidden={visibleTab !== "pricing"}>
             <h2 id="product-quote-tiers-heading">Bảng giá theo số lượng</h2>

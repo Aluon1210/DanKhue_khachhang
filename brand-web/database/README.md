@@ -2,7 +2,7 @@
 
 ## Seeder website cho VPS
 
-[`mariadb/001-khoi-tao-day-du.sql`](./mariadb/001-khoi-tao-day-du.sql) là tệp SQL chuẩn duy nhất để khởi tạo một database mới. Tệp gồm schema và dữ liệu catalogue/banner hiện tại, được cập nhật từ database local ngày 15/12/2026. Bộ khởi tạo dùng MariaDB 11.4, gồm 26 bảng, 18 sản phẩm, 3 danh mục, 51 biến thể, 35 cấu hình thuộc tính, 20 ảnh sản phẩm, 3 banner và 3 bậc báo giá; ảnh được nhúng trực tiếp trong SQL.
+[`mariadb/001-khoi-tao-day-du.sql`](./mariadb/001-khoi-tao-day-du.sql) là tệp SQL chuẩn duy nhất để khởi tạo một database mới. Tệp gồm schema và dữ liệu catalogue/banner hiện tại, được cập nhật từ database local ngày 15/12/2026. Bộ khởi tạo dùng MariaDB 11.4, gồm 27 bảng, 18 sản phẩm, 3 danh mục, 51 biến thể, 35 cấu hình thuộc tính, 20 ảnh sản phẩm, 3 banner và 3 bậc báo giá; ảnh được nhúng trực tiếp trong SQL.
 
 Với VPS và volume MariaDB mới, sao chép `brand-web/.env.example` thành `.env`, đặt mật khẩu riêng, rồi chạy `docker compose up -d --build` từ `brand-web`. Docker Compose nạp tệp chuẩn vào database `MYSQL_DATABASE`. Schema đã bao gồm giỏ hàng tài khoản và lịch sử đơn hàng. Không chạy thêm dữ liệu mẫu hoặc chuỗi migration cũ khi khởi tạo theo cách này.
 
@@ -18,6 +18,17 @@ docker compose exec db mariadb -u TEN_NGUOI_DUNG -p TEN_DATABASE --execute 'sour
 ```
 
 Sau migration, yêu cầu tư vấn cũ và bình luận đang chờ duyệt được tính là chưa xem. Mở nội dung từng mục sẽ đánh dấu đã xem; duyệt hoặc ẩn bình luận cũng đồng thời đánh dấu đã xem. Bộ đếm bình luận chỉ tính bình luận đang chờ duyệt.
+
+## Lượt xem bài viết
+
+Schema đầy đủ có bảng `article_views` để đếm lượt mở trang chi tiết theo bài viết hoặc bài hướng dẫn. Với volume MariaDB hiện hữu, sao lưu trước rồi chạy migration `022-luot-xem-bai-viet.sql` từ thư mục `brand-web`:
+
+```powershell
+docker compose cp database/mariadb/022-luot-xem-bai-viet.sql db:/tmp/022-luot-xem-bai-viet.sql
+docker compose exec db mariadb -u TEN_NGUOI_DUNG -p TEN_DATABASE --execute 'source /tmp/022-luot-xem-bai-viet.sql'
+```
+
+Mỗi lần người đọc mở trang chi tiết được tính là một lượt xem; tải lại trang được tính thêm. Bộ đếm gửi yêu cầu sau khi trang mở để tránh tính các lượt tải trước nội dung như lượt xem. Thời gian đăng hiển thị theo mốc `published_at` đã lưu; bài hướng dẫn tĩnh không có ngày đăng được xác nhận nên chỉ hiện lượt xem.
 
 Hướng dẫn dựng VPS, tạo quản trị viên và cập nhật seeder: [TRIEN-KHAI-VPS.md](./TRIEN-KHAI-VPS.md).
 

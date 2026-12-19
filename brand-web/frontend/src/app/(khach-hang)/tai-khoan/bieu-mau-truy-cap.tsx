@@ -52,6 +52,30 @@ function TruongNhap({ nhan, laMatKhau, type = "text", ...props }: TruongNhapProp
   );
 }
 
+// Đường mạch trang trí ở hai mép trang; mỗi vết có một xung sáng chạy dọc theo.
+const VET_MACH = [
+  "M0 140H70l50 50v140h140",
+  "M0 300h40l40 40h100l30 30h120",
+  "M0 470h150l40 40v50h110",
+  "M0 640h90l40-40h110",
+  "M0 780h60l50-50v-30h90",
+  "M30 0v60l40 40h90l40-40V0",
+  "M0 880h120l30-30h110l30 30v20",
+];
+const NUT_MACH = [[260, 330], [330, 370], [300, 560], [240, 600], [200, 700], [70, 100], [160, 100], [40, 300], [110, 730]];
+
+function NenMach({ ben }: { ben: "trai" | "phai" }) {
+  return (
+    <svg className={`truy-cap-mach truy-cap-mach-${ben}`} viewBox="0 0 360 900" preserveAspectRatio="xMinYMid meet" aria-hidden="true">
+      {VET_MACH.map((d) => <path key={d} className="vet" d={d} />)}
+      {VET_MACH.map((d, i) => (
+        <path key={`x${d}`} className="xung" d={d} pathLength={1000} style={{ animationDelay: `${-i * 1.3}s` }} />
+      ))}
+      {NUT_MACH.map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r={4} />)}
+    </svg>
+  );
+}
+
 type BieuMauTruyCapProps = {
   cheDo: CheDoTruyCap;
   dangTai: boolean;
@@ -71,8 +95,10 @@ export default function BieuMauTruyCap({
   const cheDoTruoc = useRef(cheDo);
   const khungRef = useRef<HTMLDivElement>(null);
   const canhRef = useRef<HTMLElement>(null);
-  const hinhRef = useRef<HTMLDivElement>(null);
+  const sanRef = useRef<HTMLDivElement>(null);
+  const tamRef = useRef<HTMLDivElement>(null);
   const chuThichRef = useRef<HTMLDivElement>(null);
+  const anhRef = useRef<HTMLDivElement>(null);
   const hoatAnhRef = useRef<Animation[]>([]);
   const [email, setEmail] = useState("");
   const [loiXacNhan, setLoiXacNhan] = useState(false);
@@ -101,45 +127,82 @@ export default function BieuMauTruyCap({
       return;
     }
 
-    const canh = canhRef.current;
-    const hinh = hinhRef.current;
+    const san = sanRef.current;
+    const tam = tamRef.current;
     const chuThich = chuThichRef.current;
-    const canhTruot = canh && hinh && chuThich && window.matchMedia("(min-width: 901px)").matches;
-    const huong = dangKy ? -1 : 1;
-    const roiDi = canhTruot ? `translateX(${huong * -18}px)` : "translateY(-8px)";
-    const diVao = canhTruot ? `translateX(${huong * -24}px)` : "translateY(10px)";
-    const nhipRa = canhTruot ? 175 : 100;
-    const nhipVao = canhTruot ? 285 : 180;
-    const anKhung = khung.animate([
-      { opacity: 1, transform: "none" },
-      { opacity: 0, transform: roiDi },
-    ], { duration: nhipRa, easing: "ease-in", fill: "both" });
-    hoatAnh.push(anKhung);
+    const anh = anhRef.current;
+    const xoayTam = san && tam && chuThich && window.matchMedia("(min-width: 901px)").matches;
+    const chay = (phanTu: Element, khungHinh: Keyframe[], tuyChon: KeyframeAnimationOptions) => {
+      const animation = phanTu.animate(khungHinh, { fill: "both", ...tuyChon });
+      hoatAnh.push(animation);
+      return animation;
+    };
+    const diRa = [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-8px)" }];
+    const diVao = [{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }];
+    const giamToc = "cubic-bezier(.2,.7,.2,1)";
 
-    // Mảng chéo là một mặt phẳng liên tục, còn nội dung đổi khi biểu mẫu cũ đã mờ.
-    if (canhTruot) {
-      const kieuHinh = getComputedStyle(hinh);
-      const matPhai = kieuHinh.getPropertyValue("--truy-cap-mat-phai").trim();
-      const matTrai = kieuHinh.getPropertyValue("--truy-cap-mat-trai").trim();
-      const nhipTruot: KeyframeAnimationOptions = {
-        duration: 500, easing: "cubic-bezier(.55,.05,.25,1)", fill: "both",
+    flushSync(() => setDangChuyen(true));
+
+    // Tấm nền là một nửa mặt phẳng có cạnh chéo quay quanh chân cạnh ở đáy khung.
+    // Nửa đầu: cạnh chéo của mảng cũ gập xuống, quét qua biểu mẫu tới khi phủ kín khung.
+    // Nửa sau: tấm dựng lên quanh chân cạnh chéo của mảng mới, nhường chỗ cho biểu mẫu.
+    // Hai nửa nối nhau với cùng vận tốc góc nên cú quét không bị khựng ở giữa.
+    let vaoCanh: () => void;
+    if (xoayTam) {
+      const { width: rong, height: cao } = san.getBoundingClientRect();
+      const nghieng = (Math.atan2(rong * 0.08, cao) * 180) / Math.PI;
+      const canhTam = Math.ceil(Math.hypot(rong, cao) * 2);
+      const chanPhai = rong * 0.58;
+      const chanTrai = rong * 0.5;
+      // Góc 0 là cạnh dựng đứng với tấm nằm bên phải; -90 là tấm phủ kín phía trên đáy.
+      const gocPhai = -nghieng;
+      const gocTrai = -180 - nghieng;
+      const datChan = (x: number) => {
+        Object.assign(tam.style, {
+          width: `${canhTam}px`, height: `${canhTam}px`,
+          left: `${x}px`, top: `${cao - canhTam / 2}px`,
+        });
       };
-      hoatAnh.push(
-        canh.animate([
-          { transform: dangKy ? "translateX(0%)" : "translateX(100%)" },
-          { transform: dangKy ? "translateX(100%)" : "translateX(0%)" },
-        ], nhipTruot),
-        hinh.animate([
-          { clipPath: dangKy ? matTrai : matPhai },
-          { clipPath: dangKy ? matPhai : matTrai },
-        ], nhipTruot),
-        chuThich.animate([{ opacity: 1 }, { opacity: 0 }], {
-          duration: nhipRa, easing: "ease-in", fill: "both",
-        }),
-      );
-    }
+      const xoay = (tu: number, den: number) => [
+        { transform: `rotate(${tu}deg)` },
+        { transform: `rotate(${den}deg)` },
+      ];
+      const nhipGap = 440;
+      const nhipDung = 600;
 
-    setDangChuyen(true);
+      datChan(dangKy ? chanTrai : chanPhai);
+      const gapXuong = chay(tam, xoay(dangKy ? gocTrai : gocPhai, -90), {
+        duration: nhipGap, easing: "cubic-bezier(.5,0,.75,.3)",
+      });
+      chay(tam, [{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: "ease-out", fill: "backwards" });
+      // Biểu mẫu chỉ lùi nhẹ để cạnh tấm quét qua nó, thay vì biến mất trước khi bị che.
+      chay(khung, [{ opacity: 1, transform: "none" }, { opacity: 0.35, transform: "scale(.98)" }], {
+        duration: nhipGap, easing: "ease-in",
+      });
+      for (const dong of chuThich.children) chay(dong, diRa, { duration: 200, easing: "ease-in" });
+      if (anh) chay(anh, [{ transform: "none" }, { transform: "scale(1.06)" }], { duration: nhipGap, easing: "ease-in" });
+
+      vaoCanh = () => {
+        hoatAnh.splice(hoatAnh.indexOf(gapXuong), 1);
+        gapXuong.cancel();
+        datChan(dangKy ? chanPhai : chanTrai);
+        // Độ dốc đầu đường cong bù cho thời lượng dài hơn để giữ nguyên vận tốc góc lúc nối.
+        chay(tam, xoay(-90, dangKy ? gocPhai : gocTrai), {
+          duration: nhipDung, easing: "cubic-bezier(.16,.61,.25,1)",
+        });
+        chay(tam, [{ opacity: 1 }, { opacity: 0 }], { duration: 320, delay: nhipDung - 200, easing: "ease-out" });
+        chay(khung, [{ opacity: 0, transform: "scale(.98)" }, { opacity: 1, transform: "none" }], {
+          duration: 460, delay: 140, easing: giamToc,
+        });
+        if (anh) chay(anh, [{ transform: "scale(1.06)" }, { transform: "none" }], { duration: 820, easing: giamToc });
+        [...chuThich.children].forEach((dong, thuTu) => chay(dong, diVao, {
+          duration: 440, delay: 300 + thuTu * 70, easing: giamToc,
+        }));
+      };
+    } else {
+      chay(khung, diRa, { duration: 140, easing: "ease-in" });
+      vaoCanh = () => chay(khung, diVao, { duration: 300, easing: giamToc });
+    }
 
     function khiDoiChuyenDong() {
       if (!choPhepChuyenDong.matches) {
@@ -148,24 +211,14 @@ export default function BieuMauTruyCap({
     }
     choPhepChuyenDong.addEventListener("change", khiDoiChuyenDong);
     try {
-      await anKhung.finished;
+      await Promise.all(hoatAnh.map((animation) => animation.finished));
       flushSync(() => doiCheDo(tiepTheo));
-      if (choPhepChuyenDong.matches && khungRef.current) {
-        const hien: KeyframeAnimationOptions = {
-          duration: nhipVao, easing: "cubic-bezier(.18,.7,.25,1)", fill: "both",
-        };
-        hoatAnh.push(khungRef.current.animate([
-          { opacity: 0, transform: diVao },
-          { opacity: 1, transform: "none" },
-        ], hien));
-        if (canhTruot) {
-          hoatAnh.push(chuThich.animate([{ opacity: 0 }, { opacity: 1 }], hien));
-        }
-      }
+      if (choPhepChuyenDong.matches && khung.isConnected) vaoCanh();
       await Promise.all(hoatAnh.map((animation) => animation.finished));
     } catch {
       // Việc rời khỏi trang hủy hoạt ảnh đang chạy.
     } finally {
+      if (tam) tam.hidden = true;
       choPhepChuyenDong.removeEventListener("change", khiDoiChuyenDong);
       hoatAnh.forEach((animation) => animation.cancel());
       hoatAnh.length = 0;
@@ -187,6 +240,8 @@ export default function BieuMauTruyCap({
 
   return (
     <div className="tai-khoan-truy-cap" data-mode={cheDo}>
+      <NenMach ben="trai" />
+      <NenMach ben="phai" />
       <header className="truy-cap-dau">
         <Link className="truy-cap-thuong-hieu" href="/" aria-label="Đan Khuê, trang chủ">
           <Image src="/logo-dan-khue-khien.png" alt="" width={38} height={38} loading="eager" />
@@ -198,7 +253,7 @@ export default function BieuMauTruyCap({
         </Link>
       </header>
 
-      <div className="truy-cap-san" data-dang-chuyen={dangChuyen || undefined}>
+      <div className="truy-cap-san" ref={sanRef} data-dang-chuyen={dangChuyen || undefined}>
         <main className="truy-cap-noi-dung" id="noi-dung" tabIndex={-1} inert={dangChuyen}>
           <div className="truy-cap-khung" ref={khungRef}>
             <h1 ref={tieuDeRef} tabIndex={-1}>{tieuDe}</h1>
@@ -281,9 +336,12 @@ export default function BieuMauTruyCap({
         </main>
 
         <aside className="truy-cap-canh" ref={canhRef} aria-labelledby="truy-cap-tieu-de-ben">
-          <div className="truy-cap-hinh" ref={hinhRef}>
-            <div className="truy-cap-vet-sang" aria-hidden="true" />
+          <div className="truy-cap-hinh">
+            <div className="truy-cap-anh" ref={anhRef} aria-hidden="true">
+              <Image src="/mu-bao-ho-tai-khoan.webp" alt="" fill sizes="(min-width: 901px) 46vw, 1px" />
+            </div>
             <div className="truy-cap-chu-thich" ref={chuThichRef}>
+              <p className="truy-cap-nhan-phu">Tài khoản khách hàng</p>
               <h2 className="truy-cap-tieu-de-anh" id="truy-cap-tieu-de-ben">
                 {dangKy ? <>Đặt hàng cùng<br /><strong>Đan Khuê.</strong></> : <>Chào mừng<br /><strong>trở lại.</strong></>}
               </h2>
@@ -295,6 +353,8 @@ export default function BieuMauTruyCap({
             </div>
           </div>
         </aside>
+
+        <div className="truy-cap-tam" ref={tamRef} aria-hidden="true" hidden={!dangChuyen} />
       </div>
 
       <footer className="truy-cap-chan">

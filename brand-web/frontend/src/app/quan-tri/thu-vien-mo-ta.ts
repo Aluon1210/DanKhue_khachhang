@@ -5,7 +5,7 @@ import type { ResultSetHeader, RowDataPacket } from "mysql2";
 
 async function authorize(token:string) {
   const user=await getAccount(token);
-  if(!user || !["admin","editor"].includes(user.role)) throw new Error("Bạn cần quyền chỉnh sửa sản phẩm.");
+  if(!user || !["admin","editor","author"].includes(user.role)) throw new Error("Bạn cần quyền biên tập nội dung.");
 }
 export async function getMedia(token:string,offset=0):Promise<{id:number;title:string}[]> {
   await authorize(token);

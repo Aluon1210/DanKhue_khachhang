@@ -41,7 +41,7 @@
 }
 
 .product-detail-surface {
-  --product-font-body: 450;
+  --product-font-body: 500;
   --product-font-label: 600;
   --product-font-action: 600;
   --product-font-heading: 600;
@@ -64,7 +64,7 @@
 }
 
 .product-detail-surface :is(.product-configuration, .product-quantity-control) label,
-.product-detail-surface .product-specification dt,
+.product-detail-surface :is(.product-quick-specs, .product-specification) dt,
 .product-detail-surface .product-comments :is(label, legend) {
   color: var(--product-muted);
   font-weight: var(--product-font-label);

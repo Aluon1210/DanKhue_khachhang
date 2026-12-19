@@ -79,16 +79,7 @@ section[id]{scroll-margin-top:24px}
 @media(max-width:991.98px){.hero-product{right:1%;width:44%;height:74%;min-height:220px}}
 @media(max-width:600px){.hero-product{right:0;top:48%;width:49%;height:70%;min-height:195px}.hero-product-label{right:0;font-size:8px;letter-spacing:.09em}}
 
-/* Lối tìm hàng và danh sách báo giá dùng chung trên các trang. */
-.loi-tat-mua-sam{display:flex;align-items:center;gap:8px;flex:none}
-.loi-tat-mua-sam a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 12px;font-size:13px;font-weight:700;text-decoration:none;border:1px solid currentColor;white-space:nowrap}
-.loi-tat-mua-sam a:hover{background:var(--brand-white);color:var(--brand-ink)}
-.loi-tat-mua-sam span{display:grid;place-items:center;min-width:24px;height:24px;padding:0 5px;background:var(--brand-primary);color:var(--brand-white);border-radius:50%;font-size:12px;font-variant-numeric:tabular-nums}
-.trang-chu .loi-tat-mua-sam span{background:var(--brand-primary);color:var(--brand-white)}
-@media(max-width:1150px){.loi-tat-mua-sam{gap:5px}.loi-tat-mua-sam a{padding:8px;font-size:12px}}
-@media(max-width:370px){.loi-tat-mua-sam a{padding:7px;font-size:11px}}
-@media(max-width:1199px){.catalog-header-inner>.loi-tat-mua-sam{margin-left:auto}}
-@media(max-width:370px){.article-header .container{gap:8px}.article-header .loi-tat-mua-sam a{padding:6px}}
+@media(max-width:370px){.article-header .container{gap:8px}}
 
 html{font-size:87.5%}
 /* Bảng màu Đan Khuê dùng chung cho trang chủ và dữ liệu sản phẩm. */
@@ -112,4 +103,6 @@ html{font-size:87.5%}
 }
 body{font-weight:450;font-family:"Be Vietnam Pro",sans-serif;font-size:14px}
 body,body :not(:where(.desk,.desk *)){font-family:var(--font-be-vietnam-pro),sans-serif!important}
+/* Vùng chỉ nhận focus bằng mã (bỏ qua menu, báo lỗi) không cần viền bao cả khối. */
+:is(main,h1,h2)[tabindex="-1"]:focus{outline:none}
 .brand small,.dk-brand small{font-size:12px}

@@ -167,7 +167,8 @@ export async function laySanPhamChiTiet(slug: string): Promise<SanPhamChiTiet | 
     slug: row.slug,
     sku: row.sku,
     short_description: row.short_description,
-    description: typeof row.description === "string" ? cleanDescription(row.description) : null,
+    // Tên sản phẩm đã là H1 nên tiêu đề lớn trong mô tả được hạ xuống H2.
+    description: typeof row.description === "string" ? cleanDescription(row.description).replace(/<(\/?)h1\b/g, "<$1h2") : null,
     brand_name: row.brand_name,
     catalog_attributes: config ? thongSoTuCauHinh(config) || null : row.catalog_attributes,
     pricing_mode: row.pricing_mode,

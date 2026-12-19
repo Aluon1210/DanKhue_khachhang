@@ -13,7 +13,7 @@ export async function listContent(resource: Resource, search: string, status: st
   const where = `WHERE (? = '' OR ${title} LIKE ? OR slug LIKE ?${resource === "products" ? " OR sku LIKE ?" : ""}) AND (? = '' OR status = ?)${authorId ? " AND author_id = ?" : ""}`;
   const params = [search, `%${search}%`, `%${search}%`, ...(resource === "products" ? [`%${search}%`] : []), status, status, ...(authorId ? [authorId] : [])];
   const [count] = await db.query<RowDataPacket[]>(`SELECT COUNT(*) total FROM ${table} ${where}`, params);
-  const [items] = await db.query<RowDataPacket[]>(`SELECT id, ${title} AS title, slug, status, ${resource === "products" ? "sku, stock_status, pricing_mode, price_vnd, sale_price_vnd," : "excerpt,"} updated_at, published_at FROM ${table} ${where} ORDER BY updated_at DESC, id DESC LIMIT 20 OFFSET ?`, [...params, (page - 1) * 20]);
+  const [items] = await db.query<RowDataPacket[]>(`SELECT id, ${title} AS title, slug, status, ${resource === "products" ? "sku, stock_status, pricing_mode, price_vnd, sale_price_vnd," : "excerpt, COALESCE((SELECT view_count FROM article_views WHERE article_type='post' AND article_slug=posts.slug),0) AS view_count,"} updated_at, published_at FROM ${table} ${where} ORDER BY updated_at DESC, id DESC LIMIT 20 OFFSET ?`, [...params, (page - 1) * 20]);
   return { items, total: Number(count[0].total), page, perPage: 20 };
 }
 
@@ -25,31 +25,6 @@ export async function getContent(resource: Resource, id: number) {
 export async function listCategories() {
   const [rows] = await db.query<RowDataPacket[]>("SELECT id, name FROM product_categories ORDER BY name");
   return rows;
-}
-
-export async function createContent(resource: Resource, values: ContentInput, userId: number) {
-  if (resource === "products") {
-    const [result] = await db.execute<ResultSetHeader>("INSERT INTO products (category_id,sku,name,slug,short_description,description,unit,pricing_mode,price_vnd,sale_price_vnd,stock_status,status,published_at,created_by,updated_by) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,IF(?='published',NOW(),NULL),?,?)", [values.category_id, values.sku, values.name, values.slug, values.short_description, values.description, values.unit, values.pricing_mode, values.price_vnd, values.sale_price_vnd, values.stock_status, values.status, values.status, userId, userId]);
-    return result.insertId;
-  }
-  const category = Object.hasOwn(values, "category_id") ? { category_id: values.category_id } : {};
-  const [result] = await db.query<ResultSetHeader>(
-    "INSERT INTO posts SET ?, published_at=IF(?='published',NOW(),NULL), created_at=NOW(), updated_at=NOW()",
-    [{ author_id: userId, title: values.title, slug: values.slug, excerpt: values.excerpt, content: values.content, status: values.status, ...category }, values.status],
-  );
-  return result.insertId;
-}
-
-export async function updateContent(resource: Resource, id: number, values: ContentInput, userId: number) {
-  if (resource === "products") {
-    await db.execute("UPDATE products SET category_id=?,sku=?,name=?,slug=?,short_description=?,description=?,unit=?,pricing_mode=?,price_vnd=?,sale_price_vnd=?,stock_status=?,status=?,published_at=CASE WHEN ?='published' THEN COALESCE(published_at,NOW()) ELSE NULL END,updated_by=? WHERE id=?", [values.category_id, values.sku, values.name, values.slug, values.short_description, values.description, values.unit, values.pricing_mode, values.price_vnd, values.sale_price_vnd, values.stock_status, values.status, values.status, userId, id]);
-  } else {
-    const category = Object.hasOwn(values, "category_id") ? { category_id: values.category_id } : {};
-    await db.query(
-      "UPDATE posts SET ?, published_at=CASE WHEN ?='published' THEN COALESCE(published_at,NOW()) ELSE NULL END WHERE id=?",
-      [{ title: values.title, slug: values.slug, excerpt: values.excerpt, content: values.content, status: values.status, ...category }, values.status, id],
-    );
-  }
 }
 
 export async function deleteContent(resource: Resource, id: number) {

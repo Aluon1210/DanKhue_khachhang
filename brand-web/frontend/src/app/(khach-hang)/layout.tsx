@@ -8,7 +8,7 @@ import "./khung-khach-hang.css";
 const giaiPhap = [
   ["bao-ho-lao-dong", "Bảo hộ lao động"],
   ["trang-phuc-dong-phuc", "Đồng phục"],
-  ["van-phong-pham", "Văn phòng phẩm"],
+  ["van-phong-pham-tron-goi", "Văn phòng phẩm"],
   ["thiet-bi-vat-tu", "Thiết bị vật tư"],
 ] as const;
 

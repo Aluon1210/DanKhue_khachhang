@@ -1,0 +1,28 @@
+const t=await useTaskSpace("Dan Khue article pages");
+const p=t.page("p1");
+const base="C:/xampp/htdocs/DanKhue_khachhang/tmp/";
+const layout=async(width,label)=>{
+ await p.cdp("Emulation.setDeviceMetricsOverride",{width,height:880,deviceScaleFactor:1,mobile:false});
+ await p.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
+ await p.waitForFunction(()=>[...document.querySelectorAll(".bv-spotlight img, .bv-detail-hero img")].every(img=>img.complete && img.naturalWidth>0));
+ console.log(label,width,await p.evaluate(()=>({available:document.documentElement.clientWidth,used:document.documentElement.scrollWidth,columns:getComputedStyle(document.querySelector(".bv-spotlight, .bv-detail-hero")).gridTemplateColumns,rail:document.querySelector(".bv-article-rail") && getComputedStyle(document.querySelector(".bv-article-rail")).position})));
+ await p.screenshot({path:base+label+width+".png"});
+};
+await layout(1440,"bv-list");
+await layout(390,"bv-list");
+const topic=p.evaluate(()=>document.querySelectorAll(".bv-tabs a")[1].pathname+document.querySelectorAll(".bv-tabs a")[1].search);
+await p.click(".bv-tabs a:nth-child(2)");
+await p.waitForFunction(path=>location.pathname+location.search===path,await topic);
+console.log("filter",await p.evaluate(()=>document.querySelector(".bv-result-count").innerText));
+await p.fill("#bv-search-input","thiet bi");
+await p.press("#bv-search-input","Enter");
+await p.waitForFunction(()=>new URL(location.href).searchParams.has("q"));
+console.log("search", await p.evaluate(()=>({count:document.querySelector(".bv-result-count").innerText,category:new URL(location.href).searchParams.get("chu-de")})));
+await p.click(".bv-grid .bv-card a");
+await p.waitForSelector(".bv-detail-hero");
+await layout(390,"bv-detail");
+await layout(1440,"bv-detail");
+console.log("toc",await p.evaluate(()=>[...document.querySelectorAll(".bv-toc a")].every(a=>document.getElementById(a.hash.slice(1)))));
+await p.click(".bv-toc li:nth-child(2) a");
+console.log("anchor",await p.url());
+console.log("related",await p.evaluate(()=>[...document.querySelectorAll(".bv-related a")].map(a=>a.pathname)));

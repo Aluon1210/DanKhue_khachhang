@@ -176,24 +176,12 @@
   .dk-hero-benefits{animation-delay:.6s}
 }
 
-/* Biểu mẫu tư vấn trên ảnh nền trước chân trang. */
+/* Biểu mẫu tư vấn trước chân trang. */
 .dk-consult {
   padding-block: var(--home-section-gap);
   color: var(--brand-ink);
-  background: url('/khong-gian-trung-bay.jpg') center 54% / cover var(--home-navy);
+  background: var(--home-navy);
 }
-.dk-consult-inner {
-  width: min(720px, calc(100% - 2 * var(--dk-content-gutter)));
-  margin: 0 auto;
-  padding: clamp(18px, 3vw, 36px);
-  border-radius: var(--home-card-radius);
-  background: rgb(var(--brand-white-rgb) / .60);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  box-shadow: var(--home-shadow);
-}
-.home-section.dk-consult h2 { color: inherit; }
-.dk-consult-inner > p { margin: 8px 0 var(--home-heading-gap); }
 .dk-consult-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
 .dk-consult label { display: block; margin-bottom: 6px; font-weight: 700; }
 .dk-consult label span { color: var(--brand-ink); }
@@ -212,8 +200,6 @@
 .dk-consult button:disabled { cursor: wait; }
 .dk-consult-note { display: none; }
 @media (max-width: 575px) {
-  .dk-consult-inner { padding: 20px 16px; background: rgb(var(--brand-white-rgb) / .60); }
-  .dk-consult-inner > :is(h2, p), .dk-consult-note { text-align: center; text-wrap: balance; }
   .dk-consult-fields { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .dk-consult label { margin-bottom: 4px; }
   .dk-consult input { min-height: 44px; }

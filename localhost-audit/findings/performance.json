@@ -1,0 +1,30 @@
+{
+ "name": "Performance (CWV)",
+ "score": 45,
+ "weight": 10,
+ "what_works": [
+  "CLS gần 0 trên cả 4 trang đo",
+  "LCP di động 1,5-2,2 giây ở trang danh mục, sản phẩm, bài viết",
+  "TTFB cục bộ dưới 60 ms"
+ ],
+ "findings": [
+  {
+   "title": "LCP trang chủ trên di động khoảng 19,2 giây",
+   "severity": "Critical",
+   "description": "Trung vị 3 lần đo phòng lab (mạng 1,6 Mbps, CPU chậm 4 lần). Ba ảnh /api/banner/1-3 là JPEG gốc 1920x2560, tổng 2,8 MB, tải cùng lúc. Nguồn: banner-ba-nganh.tsx đặt unoptimized; API trả Cache-Control: no-store nên lần xem sau vẫn tải lại.",
+   "recommendation": "Bỏ unoptimized cho ảnh banner, chỉ tải slide đầu rồi mới tải slide sau, và cho phép cache ảnh kèm phiên bản trong URL.",
+   "effort": "Medium",
+   "surface": "Codebase/CMS",
+   "verify_check": "Đo lại cùng cấu hình: LCP dưới 2,5 giây, ảnh trang chủ dưới 500 KB."
+  },
+  {
+   "title": "JavaScript khoảng 300 KB mỗi trang",
+   "severity": "Low",
+   "description": "Mọi trang đo được tải 298-310 KB JavaScript đã nén; thời gian chặn luồng chính trên di động 649 ms ở trang chủ, 541 ms ở trang sản phẩm.",
+   "recommendation": "Tải chậm hộp báo giá, PDF và phần bình luận.",
+   "effort": "Medium",
+   "surface": "Codebase/CMS",
+   "verify_check": "Thời gian chặn dưới 200 ms trên cùng cấu hình."
+  }
+ ]
+}

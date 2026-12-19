@@ -26,7 +26,7 @@ Bộ khởi tạo cập nhật ngày 15/12/2026 chạy trên MariaDB 11.4, dùng
 
 MariaDB nạp duy nhất tệp khởi tạo chuẩn:
 
-- `database/mariadb/001-khoi-tao-day-du.sql`: schema 26 bảng cùng 18 sản phẩm, 3 danh mục, 51 biến thể, 35 cấu hình thuộc tính, 3 bậc báo giá, 18 album, 20 ảnh sản phẩm và 3 banner hiện tại.
+- `database/mariadb/001-khoi-tao-day-du.sql`: schema 27 bảng cùng 18 sản phẩm, 3 danh mục, 51 biến thể, 35 cấu hình thuộc tính, 3 bậc báo giá, 18 album, 20 ảnh sản phẩm và 3 banner hiện tại.
 
 Ảnh sản phẩm và banner được lưu trực tiếp trong SQL; các ID được giữ để liên kết ảnh, biến thể và cấu hình vẫn hoạt động. Nội dung FAQ và tài nguyên tĩnh đi cùng mã nguồn. Seeder chỉ tạo một tài khoản kỹ thuật đã khóa, không chứa thông tin đăng nhập thật hoặc dữ liệu giao dịch/phiên đăng nhập từ máy local.
 

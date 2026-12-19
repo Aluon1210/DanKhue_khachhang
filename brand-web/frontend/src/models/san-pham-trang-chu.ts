@@ -9,15 +9,38 @@ export type SanPhamTrangChu = {
   short_description: string | null;
   pricing_mode: "fixed" | "quote";
   price_vnd: number | null;
+  list_price_vnd: number | null;
+  sale_price_vnd: number | null;
   unit: string | null;
   image_id: number | null;
 };
+
+// Liệt kê mọi sản phẩm đang bán thuộc các danh mục, kèm nhóm con trực tiếp nếu sản phẩm được gán vào nhóm con.
+export async function laySanPhamTheoDanhMuc(rootId: number, categoryIds: number[]) {
+  const [rows] = await db.query<(RowDataPacket & { slug: string; nhom_con: string | null })[]>(`
+    SELECT p.slug,(
+      SELECT c.name FROM product_categories c
+      WHERE c.id IN (?) AND c.id<>? AND (c.id=p.category_id OR EXISTS (
+        SELECT 1 FROM product_category_links l WHERE l.product_id=p.id AND l.category_id=c.id
+      ))
+      ORDER BY c.id=p.category_id DESC,c.sort_order,c.id LIMIT 1
+    ) nhom_con
+    FROM products p
+    WHERE p.status='published' AND (p.category_id IN (?) OR EXISTS (
+      SELECT 1 FROM product_category_links l WHERE l.product_id=p.id AND l.category_id IN (?)
+    ))
+    ORDER BY COALESCE(p.published_at,p.created_at) DESC,p.id DESC
+  `, [categoryIds, rootId, categoryIds, categoryIds]);
+  return rows.map(({ slug, nhom_con }) => ({ slug, nhomCon: nhom_con }));
+}
 
 export async function laySanPhamTrangChu(categoryIds: number[]): Promise<SanPhamTrangChu[]> {
   if (categoryIds.length === 0) return [];
 
   const [rows] = await db.query<RowDataPacket[]>(`
     SELECT p.id,p.name,p.slug,p.sku,p.short_description,p.pricing_mode,p.unit,
+      CAST(CASE WHEN p.pricing_mode='fixed' THEN p.price_vnd ELSE NULL END AS CHAR) list_price_vnd,
+      CAST(CASE WHEN p.pricing_mode='fixed' THEN p.sale_price_vnd ELSE NULL END AS CHAR) sale_price_vnd,
       CAST(CASE WHEN p.pricing_mode='fixed'
         THEN COALESCE(p.sale_price_vnd,p.price_vnd) ELSE NULL END AS CHAR) price_vnd,
       i.id image_id
@@ -40,7 +63,9 @@ export async function laySanPhamTrangChu(categoryIds: number[]): Promise<SanPham
 
   return rows.map((row) => {
     const price = row.price_vnd === null ? null : Number(row.price_vnd);
-    if (price !== null && (!Number.isSafeInteger(price) || price <= 0)) {
+    const listPrice = row.list_price_vnd === null ? null : Number(row.list_price_vnd);
+    const salePrice = row.sale_price_vnd === null ? null : Number(row.sale_price_vnd);
+    if ([price, listPrice, salePrice].some(value => value !== null && (!Number.isSafeInteger(value) || value <= 0))) {
       throw new Error(`Giá của sản phẩm ${row.sku} vượt giới hạn tính toán.`);
     }
 
@@ -52,6 +77,8 @@ export async function laySanPhamTrangChu(categoryIds: number[]): Promise<SanPham
       short_description: row.short_description,
       pricing_mode: row.pricing_mode,
       price_vnd: price,
+      list_price_vnd: listPrice,
+      sale_price_vnd: salePrice,
       unit: row.unit,
       image_id: row.image_id === null ? null : Number(row.image_id),
     };

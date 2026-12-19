@@ -29,7 +29,7 @@
 }
 
 /* Khối lớn đứng ở tầng cao hơn thẻ thường. */
-.dk-site .home-supply :is(.home-partner, .dk-consult-inner) { box-shadow: var(--dk-bong-2); }
+.dk-site .home-supply :is(.home-partner, .dk-consult form) { box-shadow: var(--dk-bong-2); }
 .dk-site .home-supply .dk-solution-strip { --solution-shadow: var(--dk-bong-2); }
 
 /* Ô danh mục trên điện thoại. */

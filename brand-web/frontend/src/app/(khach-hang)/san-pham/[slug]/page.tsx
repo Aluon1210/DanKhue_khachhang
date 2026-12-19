@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import BinhLuanSanPham from "@/app/binh-luan-san-pham";
 import { laySanPhamChiTiet, laySanPhamCungDanhMuc } from "@/models/san-pham-chi-tiet";
+import { DuongDanCauTruc } from "@/app/du-lieu-cau-truc";
+import { taoSieuDuLieu } from "@/lib/sieu-du-lieu";
 import ChiTietSanPham from "./product-detail";
 import SanPhamCungDanhMuc from "./san-pham-cung-danh-muc";
 import "@/app/danh-muc.css";
@@ -13,9 +15,13 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const product = await laySanPhamChiTiet((await params).slug);
-  return product
-    ? { title: `${product.name} | Đan Khuê`, description: product.short_description || `Thông tin và yêu cầu báo giá cho ${product.name}.` }
-    : { title: "Không tìm thấy sản phẩm | Đan Khuê" };
+  if (!product) return { title: "Không tìm thấy sản phẩm | Đan Khuê" };
+  return taoSieuDuLieu({
+    title: `${product.name} | Đan Khuê`,
+    description: product.short_description || `Thông tin và yêu cầu báo giá cho ${product.name}.`,
+    duongDan: `/san-pham/${encodeURIComponent(product.slug)}`,
+    anh: product.images[0] && `/api/anh-san-pham/${product.images[0].id}`,
+  });
 }
 
 export default async function TrangChiTietSanPham({ params }: { params: Promise<{ slug: string }> }) {
@@ -25,6 +31,7 @@ export default async function TrangChiTietSanPham({ params }: { params: Promise<
 
   return <div className="catalog-page product-detail-surface">
     <main id="noi-dung" tabIndex={-1} className="container product-detail-page">
+      <DuongDanCauTruc muc={[[product.name, `/san-pham/${encodeURIComponent(product.slug)}`]]} />
       <nav className="catalog-breadcrumb" aria-label="Đường dẫn">
         <Link href="/">Trang chủ</Link><span aria-hidden="true">/</span>
           <Link href="/#danh-muc">Sản phẩm</Link><span aria-hidden="true">/</span>

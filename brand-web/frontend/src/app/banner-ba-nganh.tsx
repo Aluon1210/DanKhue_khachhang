@@ -25,6 +25,7 @@ export type AnhNen = { src: string; alt: string };
 export default function BannerBaNganh({ nganh, anhNen }: { nganh: NganhBanner[]; anhNen: AnhNen[] }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [anhDauDaTai, setAnhDauDaTai] = useState(false);
   const tabsRef = useRef<HTMLDivElement>(null);
   const current = nganh[active];
 
@@ -47,20 +48,21 @@ export default function BannerBaNganh({ nganh, anhNen }: { nganh: NganhBanner[];
   return (
     <section className="bn" aria-labelledby="home-title" aria-roledescription="băng chuyền" data-paused={paused ? "" : undefined}>
       <div className="bn-backdrop" aria-hidden="true">
-        {anhNen.map((anh, index) => (
-          <Image key={anh.src} src={anh.src} alt="" fill sizes="100vw" unoptimized={anh.src.startsWith("/api/banner/")}
-            preload={index === 0} className={index === active % anhNen.length ? "is-active" : undefined} />
+        {/* Ảnh đầu tải trước; các ảnh sau chỉ tải khi ảnh đầu đã xong để trang hiện nhanh. */}
+        {anhNen.map((anh, index) => (index === 0 || anhDauDaTai) && (
+          <Image key={anh.src} src={anh.src} alt="" fill sizes="100vw"
+            preload={index === 0} onLoad={() => setAnhDauDaTai(true)} onError={() => setAnhDauDaTai(true)} className={index === active % anhNen.length ? "is-active" : undefined} />
         ))}
       </div>
 
       <div className="dk-container bn-grid">
         <div className="bn-copy" role="tabpanel" id="bn-panel" aria-labelledby={`bn-tab-${current.slug}`}>
-          <p className="bn-eyebrow">
-            <span>Đan Khuê · Cung ứng B2B</span>
+          <div className="bn-eyebrow">
+            <h1 id="home-title">Đan Khuê · Cung ứng cho doanh nghiệp tại Đà Nẵng</h1>
             <span className="bn-count" aria-hidden="true">{String(active + 1).padStart(2, "0")} / {String(nganh.length).padStart(2, "0")}</span>
-          </p>
+          </div>
           <div className="bn-copy-body" key={current.slug}>
-            <h1 id="home-title" className="bn-title">{current.title}</h1>
+            <h2 className="bn-title">{current.title}</h2>
             <p className="bn-lead"><strong>{current.subtitle}.</strong> {current.description}</p>
           </div>
           <div className="bn-actions">

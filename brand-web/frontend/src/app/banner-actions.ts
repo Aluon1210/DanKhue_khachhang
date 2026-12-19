@@ -6,8 +6,8 @@ import { revalidatePath } from "next/cache";
 export type Banner = { id: number; title: string; src: string; position: number };
 async function authorize(token: string) { const account = await getAccount(token); if (!account || !["admin", "editor"].includes(account.role)) throw new Error("Bạn không có quyền quản lý banner."); }
 export async function listBanners(): Promise<Banner[]> {
- const [rows] = await db.query<RowDataPacket[]>("SELECT id, title, image_path, sort_order FROM homepage_banners ORDER BY sort_order, id");
- return rows.map(row => ({ id: row.id, title: row.title, src: row.image_path || '/api/banner/' + row.id, position: row.sort_order }));
+ const [rows] = await db.query<RowDataPacket[]>("SELECT id, title, image_path, sort_order, LEFT(MD5(image_data), 12) AS phien_ban FROM homepage_banners ORDER BY sort_order, id");
+ return rows.map(row => ({ id: row.id, title: row.title, src: row.image_path || `/api/banner/${row.id}/${row.phien_ban}`, position: row.sort_order }));
 }
 export async function listAdminBanners(token: string) { await authorize(token); return listBanners(); }
 export async function saveBanner(token: string, form: FormData) {

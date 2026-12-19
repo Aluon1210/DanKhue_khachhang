@@ -200,7 +200,7 @@
 .trang-chu .quote-list-callout .button{flex-shrink:0}
 @media(max-width:950px){.trang-chu .diem-noi-bat-luoi{grid-template-columns:repeat(2,minmax(0,1fr))}.trang-chu .diem-noi-bat-luoi a{border-bottom:1px solid rgb(var(--brand-white-rgb) / 0.2)}.trang-chu .diem-noi-bat-luoi a:nth-child(3){border-left:1px solid rgb(var(--brand-white-rgb) / 0.2)}}
 @media(max-width:700px){.trang-chu .diem-noi-bat-luoi a{padding:20px 15px}.trang-chu .diem-noi-bat-luoi strong{font-size:14px}.trang-chu .quote-list-callout{align-items:flex-start;flex-direction:column;padding:24px}.trang-chu .quote-list-callout h3{font-size:20px}}
-@media(max-width:700px){.thanh-dieu-huong{flex-wrap:wrap;gap:0 12px;padding:12px 0}.thanh-dieu-huong .brand{margin-right:auto}.thanh-dieu-huong .nut-menu{order:2}.thanh-dieu-huong .loi-tat-mua-sam{order:3;width:100%;justify-content:flex-end;padding-top:8px}.noi-dung-mo-dau{padding-top:205px!important}.menu-di-dong{max-height:calc(100svh - 140px)}}
+@media(max-width:700px){.thanh-dieu-huong{flex-wrap:wrap;gap:0 12px;padding:12px 0}.thanh-dieu-huong .brand{margin-right:auto}.thanh-dieu-huong .nut-menu{order:2}.noi-dung-mo-dau{padding-top:205px!important}.menu-di-dong{max-height:calc(100svh - 140px)}}
 
 /* Trang chủ B2B: ảnh thật đi cùng thông điệp rõ, danh mục và hành động nổi bật. */
 .trang-chu{--dong:var(--brand-primary);--xanh-suong:var(--brand-white)}

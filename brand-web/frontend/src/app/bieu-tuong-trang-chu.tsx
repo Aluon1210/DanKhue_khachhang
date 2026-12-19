@@ -10,6 +10,7 @@ const paths = {
   shield: <><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3Z" /><path d="m8.5 11.5 2.3 2.3 4.8-4.8" /></>,
   box: <path d="m12 2 9 5v10l-9 5-9-5V7l9-5ZM3 7l9 5 9-5M12 12v10M7 4.8l9 5" />,
   quote: <path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6" />,
+  cartPlus: <><path d="M2 3h3l3 12h11l2-9H5.8M13.4 8.3v4.4m-2.2-2.2h4.4" /><circle cx="9.5" cy="19.5" r="1.3" /><circle cx="17.5" cy="19.5" r="1.3" /></>,
   fileList: <path d="M6 3h8l4 4v14H6zM14 3v5h4M9 11h6m-6 3h6m-6 3h4" />,
   handshake: <path d="M2 10l3-5 4 2m13 3-3-5-4 2m-6 0 2-1a2 2 0 0 1 2 0l3 2 4 5-4 5a2 2 0 0 1-3 0l-6-5m2-6-3 4a2 2 0 0 0 3 2l3-2 5 4M2 10l4 4 2-2m14-2-2 3" />,
   tag: <><path d="M3 12 12 3h8v8l-9 9z" /><circle cx="16.5" cy="6.5" r="1" /></>,

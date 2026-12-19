@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { diaChiCuaHang } from "./dia-chi-cua-hang";
 import BieuTuong from "./bieu-tuong-trang-chu";
 import ThuGonTrangChu from "./thu-gon-trang-chu";
 
@@ -53,7 +54,7 @@ export default function GioiThieuDanKhue() {
           <h2 id="dk-visit-title">Xem hàng và trao đổi tại Đan Khuê</h2>
           <p className="dk-visit-company">Công ty Cổ phần Bảo hộ và Thiết bị Đan Khuê</p>
           <dl className="dk-visit-details">
-            <div><dt>Địa chỉ</dt><dd>69 Trần Thủ Độ, Phường Điện Bàn Đông, TP. Đà Nẵng</dd></div>
+            <div><dt>Địa chỉ</dt><dd>{diaChiCuaHang}</dd></div>
             <div><dt>Điện thoại / Zalo</dt><dd><a href="tel:0989062212">0989 062 212</a><span aria-hidden="true"> · </span><a href="https://zalo.me/0989062212" target="_blank" rel="noreferrer">Mở Zalo</a></dd></div>
             <div><dt>Mã số thuế</dt><dd>4001342275</dd></div>
           </dl>

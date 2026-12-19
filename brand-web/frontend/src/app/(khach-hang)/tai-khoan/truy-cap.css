@@ -3,7 +3,10 @@
 }
 
 .tai-khoan-truy-cap {
-  --truy-cap-nen: var(--brand-white);
+  --truy-cap-nen: #03031a;
+  --truy-cap-sang: #6f86ff;
+  --truy-cap-sang-rgb: 111 134 255;
+  --truy-cap-nhan: #f5b301;
   --truy-cap-hien: var(--brand-white);
   --truy-cap-chu: var(--brand-ink);
   --truy-cap-chu-phu: var(--brand-muted);
@@ -20,7 +23,7 @@
   --ux-ink-3: var(--brand-muted);
   --ux-line-2: var(--brand-border);
   --ux-accent: var(--brand-primary);
-  --ux-accent-soft: var(--brand-white);
+  --ux-accent-soft: rgb(var(--brand-primary-rgb) / 0.12);
   --ux-danger: var(--brand-primary);
   --ux-ease: cubic-bezier(.2, .8, .2, 1);
   --ux-spring: cubic-bezier(.34, 1.45, .64, 1);
@@ -29,9 +32,17 @@
   align-content: start;
   justify-items: center;
   gap: 24px;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   min-height: 100svh;
   padding: 20px clamp(24px, 4vw, 72px);
-  background: var(--truy-cap-nen);
+  background:
+    radial-gradient(55% 45% at 50% 46%, rgb(var(--brand-primary-rgb) / 0.75), transparent 72%),
+    radial-gradient(40% 35% at 0% 100%, rgb(var(--truy-cap-sang-rgb) / 0.12), transparent 70%),
+    radial-gradient(40% 35% at 100% 0%, rgb(var(--truy-cap-sang-rgb) / 0.12), transparent 70%),
+    repeating-linear-gradient(90deg, rgb(var(--brand-white-rgb) / 0.03) 0 1px, transparent 1px 96px),
+    linear-gradient(180deg, #05052a, var(--truy-cap-nen));
   color: var(--truy-cap-chu);
   color-scheme: light;
 }
@@ -61,12 +72,62 @@
   overflow: hidden;
   border-radius: 20px;
   background: var(--truy-cap-hien);
-  box-shadow: 0 22px 50px -30px rgb(var(--brand-primary-rgb) / 0.3), 0 6px 24px rgb(var(--brand-primary-rgb) / 0.1);
+  box-shadow:
+    0 0 0 1px rgb(var(--truy-cap-sang-rgb) / 0.28),
+    0 40px 100px -30px rgb(var(--truy-cap-sang-rgb) / 0.45),
+    0 0 90px -20px rgb(var(--truy-cap-sang-rgb) / 0.35);
 }
 
 .tai-khoan-truy-cap[data-mode="register"] .truy-cap-san {
   grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
   grid-template-areas: "hinh mau";
+}
+
+/* Đầu và chân trang nằm trên nền tối nên dùng bộ màu sáng riêng. */
+.truy-cap-dau,
+.truy-cap-chan {
+  --truy-cap-chu: var(--brand-white);
+  --truy-cap-link: var(--brand-white);
+  --truy-cap-chu-phu: rgb(var(--brand-white-rgb) / 0.66);
+  --truy-cap-duong: rgb(var(--brand-white-rgb) / 0.08);
+}
+
+/* Đường mạch phát sáng ở hai mép trang, nằm dưới khung chính. */
+.truy-cap-mach {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  height: 100%;
+  width: auto;
+  aspect-ratio: 360 / 900;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.truy-cap-mach-trai { left: 0; }
+.truy-cap-mach-phai { right: 0; transform: scale(-1, -1); }
+
+.truy-cap-mach path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.truy-cap-mach .vet { stroke: rgb(var(--truy-cap-sang-rgb) / 0.4); stroke-width: 1.5; }
+
+.truy-cap-mach .xung {
+  stroke: var(--truy-cap-sang);
+  stroke-width: 2;
+  stroke-dasharray: 80 920;
+  filter: drop-shadow(0 0 5px var(--truy-cap-sang));
+  animation: truy-cap-xung 7s linear infinite;
+}
+
+.truy-cap-mach circle {
+  fill: var(--truy-cap-nen);
+  stroke: var(--truy-cap-sang);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 6px var(--truy-cap-sang));
+}
+
+@keyframes truy-cap-xung {
+  from { stroke-dashoffset: 1000; }
+  to { stroke-dashoffset: 0; }
 }
 
 .truy-cap-dau {
@@ -387,32 +448,50 @@
   position: absolute;
   inset: 0;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   min-width: 0;
   overflow: hidden;
+  --truy-cap-dem: color-mix(in srgb, var(--brand-primary) 40%, #000);
   clip-path: var(--truy-cap-mat-phai);
-  background-color: var(--brand-white);
-  background-image:
-    linear-gradient(137deg, transparent 55%, rgb(var(--brand-white-rgb) / 0.722) 55.1%, transparent 55.4%),
-    linear-gradient(137deg, transparent 68%, rgb(var(--brand-white-rgb) / 0.549) 68.1%, rgb(var(--brand-primary-rgb) / 0.169) 68.3%, transparent 90%),
-    linear-gradient(145deg, var(--brand-white) 0%, var(--brand-white) 48%, var(--brand-white) 100%);
-  color: var(--truy-cap-chu);
+  background: var(--truy-cap-dem);
+  color: var(--brand-white);
+}
+
+.truy-cap-anh {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  transform-origin: 50% 40%;
+}
+
+.truy-cap-anh img {
+  object-fit: cover;
+  object-position: 50% 24%;
+  filter: contrast(1.12) saturate(1.18) brightness(.94);
+}
+
+/* Hai lớp phủ: lớp nhân màu nhuộm xanh thương hiệu vào vùng tối mà không làm ảnh bị bạc,
+   lớp chuyển sắc đóng khung phía trên và chuyển dứt khoát sang xanh đêm ở đáy cho chữ. */
+.truy-cap-hinh::before,
+.truy-cap-hinh::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  content: "";
 }
 
 .truy-cap-hinh::before {
-  position: absolute;
-  inset: 0;
-  background: url("/van-thep-truy-cap.webp") center / 512px 256px repeat;
-  opacity: .05;
-  content: "";
+  background: linear-gradient(180deg, transparent 30%, var(--brand-primary) 72%);
+  mix-blend-mode: multiply;
+  opacity: .85;
 }
 
 .truy-cap-hinh::after {
-  position: absolute;
-  inset: 0;
-  clip-path: polygon(100% 46%, 100% 100%, 43% 100%);
-  background: linear-gradient(147deg, var(--brand-primary) 30%, var(--brand-primary) 69%, var(--dk-xanh-chu-dao));
-  content: "";
+  background:
+    linear-gradient(180deg, rgb(0 0 0 / 0.5) 0%, transparent 24%),
+    linear-gradient(180deg, transparent 50%, color-mix(in srgb, var(--truy-cap-dem) 72%, transparent) 64%, var(--truy-cap-dem) 84%),
+    radial-gradient(120% 80% at 50% 30%, transparent 55%, rgb(0 0 0 / 0.35) 100%);
 }
 
 .tai-khoan-truy-cap[data-mode="register"] .truy-cap-hinh {
@@ -421,50 +500,74 @@
 
 .truy-cap-chu-thich {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   width: 100%;
-  padding: 26px 15% 64px 22%;
+  padding: 26px 12% 56px 22%;
 }
 
 .tai-khoan-truy-cap[data-mode="register"] .truy-cap-chu-thich {
-  padding-inline: 12% 24%;
+  padding-inline: 12% 20%;
+}
+
+.truy-cap-nhan-phu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  color: rgb(var(--brand-white-rgb) / 0.86);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.truy-cap-nhan-phu::before {
+  width: 28px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--truy-cap-nhan);
+  content: "";
 }
 
 .truy-cap-tieu-de-anh {
   margin: 0;
-  font-size: var(--co-chu-banner);
-  font-weight: 450;
-  line-height: 1.08;
+  font-size: calc(var(--co-chu-banner) * 1.08);
+  font-weight: 600;
+  line-height: 1.04;
   letter-spacing: -0.04em;
+  text-wrap: balance;
+  text-shadow: 0 2px 24px rgb(0 0 0 / 0.35);
 }
 
 .truy-cap-tieu-de-anh strong {
-  color: var(--brand-ink);
-  font-weight: 450;
+  color: var(--truy-cap-nhan);
+  font-weight: 800;
 }
 
-.truy-cap-chu-thich p {
-  max-width: 31ch;
-  margin: 22px 0 0;
-  color: var(--truy-cap-chu-phu);
+.truy-cap-chu-thich p:not(.truy-cap-nhan-phu) {
+  max-width: 34ch;
+  margin: 18px 0 0;
+  color: rgb(var(--brand-white-rgb) / 0.84);
   line-height: 1.65;
 }
 
-.truy-cap-vet-sang {
+/* Tấm xoay chuyển cảnh: kích thước và chân xoay do script đặt theo khung thật.
+   Cạnh trái của tấm là cạnh quét, nên vệt sáng và bóng đổ nằm ở phía đó. */
+.truy-cap-tam {
   position: absolute;
-  z-index: 1;
-  inset: 0;
+  z-index: 3;
   pointer-events: none;
-  opacity: 0;
-  background: linear-gradient(116deg, rgb(var(--brand-primary-rgb) / 0.58), transparent 61%, rgb(var(--brand-primary-rgb) / 0.502));
-  transition: opacity .18s ease-out;
+  transform-origin: 0 50%;
+  background: var(--brand-primary);
+  box-shadow:
+    inset 2px 0 0 var(--truy-cap-nhan),
+    -28px 0 56px -8px rgb(var(--brand-primary-rgb) / 0.35);
+  will-change: transform, opacity;
 }
 
-.truy-cap-san[data-dang-chuyen] .truy-cap-vet-sang { opacity: .19; }
+.truy-cap-tam[hidden] { display: none; }
 
 @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
-  .truy-cap-canh { will-change: transform; }
-  .truy-cap-hinh { will-change: clip-path; }
   .truy-cap-khung { will-change: opacity, transform; }
 }
 
@@ -482,13 +585,11 @@
     grid-template-areas: "mau";
     overflow: visible;
     min-height: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
   }
 
-  .truy-cap-canh { display: none; }
-  .truy-cap-noi-dung { padding: 32px 0 20px; }
+  .truy-cap-canh,
+  .truy-cap-tam { display: none; }
+  .truy-cap-noi-dung { padding: 32px clamp(18px, 5vw, 40px) 24px; }
 }
 
 @media (max-width: 530px) {
@@ -497,7 +598,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .truy-cap-vet-sang { display: none; }
+  .truy-cap-mach .xung { display: none; }
 
   .u403, .u403 * {
     animation-duration: .001ms !important;

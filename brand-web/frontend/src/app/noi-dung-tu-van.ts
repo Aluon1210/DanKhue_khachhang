@@ -1,4 +1,4 @@
-// Ba bài hướng dẫn chuẩn bị yêu cầu; nguồn nhà sản xuất chỉ dùng để đối chiếu thông tin.
+// Bốn bài hướng dẫn chuẩn bị yêu cầu; nguồn chỉ dùng để đối chiếu thông tin.
 export const baiTuVan = [
   {
     slug: "chuan-bi-thong-tin-thiet-bi-vat-tu",
@@ -42,5 +42,19 @@ export const baiTuVan = [
     source: { name: "3M — hướng dẫn sử dụng kính bảo hộ 1611 (PDF)", url: "https://multimedia.3m.com/mws/media/2577519O/3m-1611-protective-eyewear-use-instructions-pdf.pdf?fn=3m-1611-protective-eyewear-use-instruction.pdf", note: "Nguồn về việc đọc hướng dẫn, cảnh báo và giới hạn của đúng model." },
     extraSource: { name: "3M — sử dụng kết hợp phương tiện bảo vệ cá nhân", url: "https://www.3m.com/3M/en_US/worker-health-safety-us/safety-resources-training-news/integrated-protection-ppe/" },
     note: "Bài viết hỗ trợ đối chiếu tài liệu, không thay thế đánh giá rủi ro hoặc tư vấn an toàn chuyên môn.",
+  },
+  {
+    slug: "gom-nhu-cau-bao-gia-nhieu-bo-phan",
+    field: "Báo giá doanh nghiệp",
+    image: { src: "/khong-gian-van-phong-pham.jpg", alt: "Khu vực trưng bày văn phòng phẩm tại Đan Khuê" },
+    title: "Cách gom nhu cầu báo giá cho nhiều bộ phận.",
+    description: "Một dòng cho mỗi mặt hàng, kèm quy cách, đơn vị và số lượng để danh sách dễ kiểm tra trước khi gửi.",
+    sections: [
+      { title: "Ghi nhận nhu cầu theo từng bộ phận", paragraphs: ["Mỗi bộ phận lập danh sách riêng trước khi tổng hợp. Ghi tên hoặc hình ảnh mặt hàng, mục đích sử dụng và số lượng cần; thêm mã hàng nếu đã biết. Thông tin chưa rõ nên được đánh dấu để hỏi lại, thay vì tự đoán quy cách."] },
+      { title: "Chuẩn hóa thông tin trên từng dòng", paragraphs: ["Khi gộp danh sách, giữ các cột dễ đối chiếu như nhóm hàng, tên hoặc mã, quy cách, đơn vị tính và số lượng. Tách riêng những mặt hàng khác kích thước, model hoặc cách đóng gói để tránh nhập chung thành một dòng."] },
+      { title: "Rà soát và gửi cùng một yêu cầu", paragraphs: ["Kiểm tra các dòng trùng, xác nhận số lượng với từng bộ phận và ghi nơi nhận cùng thời điểm cần hàng. Nếu chấp nhận phương án thay thế, hãy ghi rõ dòng nào có thể thay; nếu cần đúng quy cách, đánh dấu để được xác nhận trước khi báo giá. Đan Khuê hỗ trợ tổng hợp nhiều nhóm hàng trong cùng một danh sách yêu cầu."] },
+    ],
+    source: { name: "Đan Khuê — Câu hỏi thường gặp", url: "/#cau-hoi", note: "Thông tin về việc tập hợp nhiều nhóm hàng trong một danh sách và gửi yêu cầu báo giá." },
+    note: "Bài viết giúp sắp xếp thông tin mua sắm; quy cách, giá, tình trạng hàng và điều kiện giao nhận cần được xác nhận cho từng yêu cầu.",
   },
 ];

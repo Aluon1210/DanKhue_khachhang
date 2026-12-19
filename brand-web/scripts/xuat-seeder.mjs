@@ -9,7 +9,7 @@ export const publicTables = [
   'product_description_media', 'product_categories', 'variant_attribute_definitions',
   'product_terms', 'products', 'product_category_links', 'product_variants',
   'product_quote_tiers', 'product_image_albums', 'product_images', 'related_products',
-  'homepage_banners', 'post_categories', 'tags', 'posts', 'post_tags',
+  'homepage_banners', 'post_categories', 'tags', 'posts', 'article_views', 'post_tags',
 ];
 const actorColumns = { products: ['created_by', 'updated_by'], posts: ['author_id'] };
 export const sha256 = value => createHash('sha256').update(value).digest('hex');

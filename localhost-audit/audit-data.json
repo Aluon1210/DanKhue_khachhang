@@ -1,0 +1,884 @@
+{
+ "meta": {
+  "domain": "localhost",
+  "url": "http://localhost:8082/",
+  "audit_date": "2026-12-18",
+  "pages_crawled": 59,
+  "html_pages": 57,
+  "sitemap_urls": 45,
+  "data_sources": [
+   "trình thu thập cục bộ",
+   "page_checks.py",
+   "Playwright Chromium",
+   "mã nguồn",
+   "WebSearch"
+  ],
+  "unavailable": [
+   "GSC",
+   "GA4",
+   "CrUX",
+   "DataForSEO",
+   "Lighthouse",
+   "Backlinks"
+  ]
+ },
+ "summary": {
+  "health_score": 46,
+  "business_type": "Cửa hàng B2B tại địa phương kết hợp bán hàng trực tuyến",
+  "top_findings": [
+   "20/38 trang sản phẩm là dữ liệu mẫu công khai, 16 trang có giá chưa xác nhận",
+   "LCP trang chủ trên di động khoảng 19,2 giây (lab)",
+   "Danh mục không có H1, không có trong sitemap; Thiết bị vật tư mang tiêu đề Đồng phục"
+  ],
+  "quick_wins": [
+   "Ẩn 20 sản phẩm mẫu DK-MAU-*",
+   "Tối ưu 3 ảnh banner trang chủ",
+   "Sửa tiêu đề Thiết bị vật tư, thêm H1 cho 4 danh mục",
+   "Thêm canonical, Open Graph; đưa danh mục vào sitemap",
+   "Đặt SITE_URL và chuyển X-Forwarded-Proto",
+   "Thêm schema doanh nghiệp",
+   "Gỡ /giao-dien-goc, noindex ?q= và /quan-tri"
+  ]
+ },
+ "categories": [
+  {
+   "name": "Technical SEO",
+   "score": 58,
+   "weight": 22,
+   "what_works": [
+    "robots.txt và sitemap.xml trả 200; trang không tồn tại trả đúng 404",
+    "Nội dung có sẵn trong HTML máy chủ, không phụ thuộc JavaScript",
+    "Không có liên kết nội bộ hỏng trong 59 URL đã thu thập"
+   ],
+   "findings": [
+    {
+     "title": "Chưa cố định tên miền chính thức (SITE_URL trống)",
+     "severity": "High",
+     "description": "Gửi Host: vi-du.test thì sitemap trả về http://vi-du.test/. Nginx cũng không chuyển X-Forwarded-Proto, nên khi TLS kết thúc ở nginx thì canonical và sitemap vẫn ghi http. Nguồn: brand-web/frontend/src/lib/dia-chi-goc.ts, brand-web/docker/nginx/default.conf.",
+     "recommendation": "Đặt SITE_URL=https://<tên miền thật> trên máy chủ thật trước khi mở cho Google; trang chủ cũng nên dùng diaChiGoc() thay vì tự đọc Host.",
+     "effort": "Low",
+     "surface": "Hosting/DNS",
+     "verify_check": "Gọi sitemap.xml với Host lạ: URL vẫn phải là tên miền chính thức."
+    },
+    {
+     "title": "Chỉ 1 trong 57 trang HTML có canonical",
+     "severity": "High",
+     "description": "Chỉ bài viết trong CSDL có canonical. Trang chủ, danh mục, sản phẩm, tư vấn đều thiếu; /bai-viet?q=... và ?chu-de=... cũng vào chỉ mục được với cùng một tiêu đề.",
+     "recommendation": "Thêm alternates.canonical cho mọi loại trang; đặt noindex cho kết quả tìm kiếm ?q=.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Mỗi trang có đúng một canonical tuyệt đối, không kèm tham số."
+    },
+    {
+     "title": "4 trang danh mục không có trong sitemap",
+     "severity": "High",
+     "description": "sitemap.ts chỉ liệt kê trang chủ, bài viết, tư vấn, sản phẩm (45 URL), không có /danh-muc/*.",
+     "recommendation": "Thêm các trang danh mục đang dùng vào sitemap.ts.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "sitemap.xml chứa đủ /danh-muc/*."
+    },
+    {
+     "title": "Trang giao diện cũ /giao-dien-goc đang mở",
+     "severity": "Medium",
+     "description": "Trả 200, không có noindex, dùng cùng tiêu đề với trang chủ. Không có liên kết nội bộ trỏ tới.",
+     "recommendation": "Xóa route này hoặc đặt noindex.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "/giao-dien-goc trả 404 hoặc có noindex."
+    },
+    {
+     "title": "Menu đi qua chuyển hướng tạm 307",
+     "severity": "Low",
+     "description": "/danh-muc/van-phong-pham được liên kết từ mọi trang nhưng chuyển 307 sang /danh-muc/van-phong-pham-tron-goi.",
+     "recommendation": "Trỏ thẳng liên kết tới URL cuối; dùng permanentRedirect cho chuyển hướng lâu dài.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Không còn liên kết nội bộ nào trả 3xx."
+    },
+    {
+     "title": "/quan-tri chỉ chặn bằng robots.txt",
+     "severity": "Low",
+     "description": "robots.txt chặn thu thập nhưng không ngăn URL bị hiện trong kết quả. Trang cũng dùng chung tiêu đề với trang chủ.",
+     "recommendation": "Thêm X-Robots-Tag: noindex cho /quan-tri; bỏ Disallow tương ứng để Google đọc được thẻ này.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Header X-Robots-Tag xuất hiện ở /quan-tri."
+    },
+    {
+     "title": "Thiếu header bảo mật",
+     "severity": "Low",
+     "description": "Phản hồi trang chủ không có CSP, X-Content-Type-Options, Referrer-Policy và còn lộ X-Powered-By.",
+     "recommendation": "Thêm header ở nginx và đặt poweredByHeader: false.",
+     "effort": "Low",
+     "surface": "Hosting/DNS",
+     "verify_check": "curl -I hiển thị các header mới."
+    }
+   ]
+  },
+  {
+   "name": "Content Quality",
+   "score": 42,
+   "weight": 23,
+   "what_works": [
+    "Bài chọn giày bảo hộ khoảng 1.580 từ, có dẫn nguồn thông tư và tài liệu tiêu chuẩn",
+    "4 bài tư vấn có nguồn tham khảo",
+    "Trang chủ công bố tên công ty, mã số thuế, địa chỉ, điện thoại"
+   ],
+   "findings": [
+    {
+     "title": "20 trong 38 trang sản phẩm là dữ liệu mẫu đang công khai",
+     "severity": "Critical",
+     "description": "Các trang SKU DK-MAU-001 đến DK-MAU-020 ghi 'Sản phẩm mẫu đang chờ cập nhật thông tin chính thức' và không có ảnh. 16 sản phẩm trong số đó hiện giá niêm yết và giá khuyến mãi. Chúng nằm trong sitemap, 12 sản phẩm hiện ngay trên trang chủ.",
+     "recommendation": "Chuyển 20 sản phẩm mẫu sang trạng thái không công khai cho tới khi có ảnh, thông số và giá thật.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Tìm 'Sản phẩm mẫu' trên toàn site phải ra 0 trang; sitemap giảm 20 URL."
+    },
+    {
+     "title": "Trang sản phẩm gần như giống nhau",
+     "severity": "High",
+     "description": "145 trong 703 cặp trang sản phẩm giống nhau từ 60% trở lên (cao nhất 81%). Phần lớn chữ là biểu mẫu và khối hỗ trợ dùng chung; phần riêng thường chỉ 1-2 câu.",
+     "recommendation": "Viết riêng cho mỗi sản phẩm: công dụng, tiêu chuẩn, chất liệu, cỡ, môi trường dùng, ảnh thật, tài liệu hãng.",
+     "effort": "High",
+     "surface": "Codebase/CMS",
+     "verify_check": "Đo lại độ giống nhau: dưới 60% với sản phẩm đã cập nhật."
+    },
+    {
+     "title": "Trang danh mục quá mỏng",
+     "severity": "High",
+     "description": "Phần nội dung chính chỉ 95-176 từ, chủ yếu là tên nhóm hàng. Phần hướng dẫn và checklist đã có trong du-lieu-danh-muc.ts nhưng không hiện trên trang.",
+     "recommendation": "Hiện lại phần giới thiệu, checklist và liên kết bài tư vấn đã có sẵn trong mã.",
+     "effort": "Medium",
+     "surface": "Codebase/CMS",
+     "verify_check": "Mỗi danh mục có đoạn mở đầu, hướng dẫn chọn và liên kết bài viết."
+    },
+    {
+     "title": "Thiếu trang Giới thiệu, Liên hệ và chính sách",
+     "severity": "Medium",
+     "description": "/gioi-thieu và /lien-he trả 404; chân trang không có chính sách giao hàng, đổi trả, bảo mật dù site thu thập thông tin cá nhân.",
+     "recommendation": "Tạo trang Giới thiệu, Liên hệ và các chính sách đã được doanh nghiệp duyệt.",
+     "effort": "Medium",
+     "surface": "Codebase/CMS",
+     "verify_check": "Các trang trả 200 và có liên kết ở chân trang."
+    }
+   ]
+  },
+  {
+   "name": "On-Page SEO",
+   "score": 48,
+   "weight": 20,
+   "what_works": [
+    "Mọi trang đều có tiêu đề và mô tả",
+    "Đường dẫn ngắn, tiếng Việt không dấu",
+    "Ngôn ngữ trang khai báo đúng là vi"
+   ],
+   "findings": [
+    {
+     "title": "Trang Thiết bị vật tư mang tiêu đề 'Đồng phục'",
+     "severity": "High",
+     "description": "/danh-muc/thiet-bi-vat-tu có title 'Đồng phục | Đan Khuê' nhưng nội dung là PCCC, bàn ghế, tủ kệ. Trong bảng product_categories, bản ghi id 2 tên 'Đồng phục' lại có slug và sector_slug là thiet-bi-vat-tu.",
+     "recommendation": "Sửa bản ghi id 2 trong quản trị cho khớp, hoặc lấy tiêu đề từ field.name.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Title của trang là 'Thiết bị vật tư ...'."
+    },
+    {
+     "title": "Cả 4 trang danh mục không có H1",
+     "severity": "High",
+     "description": "Không có H1 cả trong HTML máy chủ lẫn sau khi chạy JavaScript; trên di động không có chữ nào cho biết đang ở danh mục gì.",
+     "recommendation": "Thêm H1 và đoạn giới thiệu ngắn ở đầu bo-loc-danh-muc.tsx.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Mỗi trang danh mục có đúng một H1."
+    },
+    {
+     "title": "H1 trang chủ thay đổi theo băng chuyền",
+     "severity": "Medium",
+     "description": "H1 trong HTML là 'Bảo hộ lao động', rồi tự đổi thành 'Đồng phục', 'Văn phòng phẩm'. Trang chủ không có H1 nói Đan Khuê là ai, ở đâu.",
+     "recommendation": "Đặt một H1 cố định về công ty và khu vực; tiêu đề từng slide dùng thẻ p hoặc h2.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "H1 không đổi sau 30 giây."
+    },
+    {
+     "title": "Tiêu đề thiếu từ khóa và khu vực",
+     "severity": "Medium",
+     "description": "Title trang chủ và danh mục không nhắc Đà Nẵng; nhiều title sản phẩm dưới 30 ký tự. Hai sản phẩm trùng title 'Áo polo đồng phục'. page-a4 có 2 H1 và slug không mô tả sản phẩm.",
+     "recommendation": "Dùng bảng đề xuất fixes/04-titles-and-descriptions.csv.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Không còn title trùng; title chính có khu vực."
+    },
+    {
+     "title": "Chỉ 2 trang có ảnh và tiêu đề khi chia sẻ",
+     "severity": "Medium",
+     "description": "Chỉ trang chủ và bài viết trong CSDL có Open Graph. Chia sẻ danh mục, sản phẩm hoặc bài tư vấn qua Zalo, Facebook có thể không hiện ảnh đúng.",
+     "recommendation": "Thêm openGraph dùng ảnh sản phẩm/danh mục.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "og:image có trên mọi loại trang."
+    }
+   ]
+  },
+  {
+   "name": "Schema / Structured Data",
+   "score": 20,
+   "weight": 10,
+   "what_works": [
+    "Bài viết trong CSDL có BlogPosting JSON-LD hợp lệ về cú pháp"
+   ],
+   "findings": [
+    {
+     "title": "Thiếu dữ liệu cấu trúc của doanh nghiệp",
+     "severity": "High",
+     "description": "Chỉ 1 trong 57 trang HTML có JSON-LD. Tên, địa chỉ, điện thoại, mã số thuế chỉ ở dạng chữ.",
+     "recommendation": "Dán fixes/01-organization-schema.jsonld vào trang chủ.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Rich Results Test đọc được Store không lỗi."
+    },
+    {
+     "title": "Sản phẩm và đường dẫn chưa có schema",
+     "severity": "Medium",
+     "description": "Trang sản phẩm có breadcrumb nhìn thấy được nhưng không có BreadcrumbList hoặc Product.",
+     "recommendation": "Thêm BreadcrumbList cho danh mục, sản phẩm, bài viết. Chỉ thêm Product/Offer cho sản phẩm có ảnh và giá thật.",
+     "effort": "Medium",
+     "surface": "Codebase/CMS",
+     "verify_check": "Rich Results Test không báo lỗi."
+    }
+   ]
+  },
+  {
+   "name": "Performance (CWV)",
+   "score": 45,
+   "weight": 10,
+   "what_works": [
+    "CLS gần 0 trên cả 4 trang đo",
+    "LCP di động 1,5-2,2 giây ở trang danh mục, sản phẩm, bài viết",
+    "TTFB cục bộ dưới 60 ms"
+   ],
+   "findings": [
+    {
+     "title": "LCP trang chủ trên di động khoảng 19,2 giây",
+     "severity": "Critical",
+     "description": "Trung vị 3 lần đo phòng lab (mạng 1,6 Mbps, CPU chậm 4 lần). Ba ảnh /api/banner/1-3 là JPEG gốc 1920x2560, tổng 2,8 MB, tải cùng lúc. Nguồn: banner-ba-nganh.tsx đặt unoptimized; API trả Cache-Control: no-store nên lần xem sau vẫn tải lại.",
+     "recommendation": "Bỏ unoptimized cho ảnh banner, chỉ tải slide đầu rồi mới tải slide sau, và cho phép cache ảnh kèm phiên bản trong URL.",
+     "effort": "Medium",
+     "surface": "Codebase/CMS",
+     "verify_check": "Đo lại cùng cấu hình: LCP dưới 2,5 giây, ảnh trang chủ dưới 500 KB."
+    },
+    {
+     "title": "JavaScript khoảng 300 KB mỗi trang",
+     "severity": "Low",
+     "description": "Mọi trang đo được tải 298-310 KB JavaScript đã nén; thời gian chặn luồng chính trên di động 649 ms ở trang chủ, 541 ms ở trang sản phẩm.",
+     "recommendation": "Tải chậm hộp báo giá, PDF và phần bình luận.",
+     "effort": "Medium",
+     "surface": "Codebase/CMS",
+     "verify_check": "Thời gian chặn dưới 200 ms trên cùng cấu hình."
+    }
+   ]
+  },
+  {
+   "name": "AI Search Readiness",
+   "score": 50,
+   "weight": 10,
+   "what_works": [
+    "robots.txt không chặn bot AI",
+    "Nội dung đọc được không cần JavaScript",
+    "Bài chọn giày có cấu trúc rõ và dẫn nguồn"
+   ],
+   "findings": [
+    {
+     "title": "Thông tin nhận diện doanh nghiệp yếu",
+     "severity": "Medium",
+     "description": "Không có schema doanh nghiệp, trang Giới thiệu hay liên kết hồ sơ ngoài (Google Business Profile, Facebook).",
+     "recommendation": "Thêm schema, trang Giới thiệu; nối sameAs khi có hồ sơ thật.",
+     "effort": "Medium",
+     "surface": "Codebase/CMS",
+     "verify_check": "Tên, địa chỉ, điện thoại giống nhau ở site và hồ sơ ngoài."
+    },
+    {
+     "title": "Không có llms.txt",
+     "severity": "Info",
+     "description": "/llms.txt trả 404. Google Search không dùng tệp này nên không cần ưu tiên.",
+     "recommendation": "Có thể bỏ qua.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Không áp dụng."
+    }
+   ]
+  },
+  {
+   "name": "Images",
+   "score": 55,
+   "weight": 5,
+   "what_works": [
+    "Không có ảnh thiếu thuộc tính alt; không có ảnh hỏng trong 55 ảnh đã tải",
+    "Ảnh danh mục và sản phẩm được tối ưu theo kích thước màn hình"
+   ],
+   "findings": [
+    {
+     "title": "Ảnh nội dung dùng alt rỗng",
+     "severity": "Medium",
+     "description": "Trang danh mục và phần lớn ảnh trang chủ có alt=\"\" (25 trong 28 ảnh trang chủ), kể cả ảnh nhóm hàng, nên Google Hình ảnh thiếu mô tả.",
+     "recommendation": "Dùng tên nhóm hàng làm alt cho ảnh sản phẩm trong lưới; giữ alt rỗng cho ảnh trang trí.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Ảnh nhóm hàng có alt là tên nhóm."
+    },
+    {
+     "title": "20 sản phẩm chưa có ảnh",
+     "severity": "Medium",
+     "description": "Cả 20 sản phẩm mẫu hiện 'Chưa có ảnh sản phẩm'.",
+     "recommendation": "Chụp ảnh thật trước khi công khai lại.",
+     "effort": "High",
+     "surface": "Codebase/CMS",
+     "verify_check": "Không còn trang sản phẩm thiếu ảnh."
+    }
+   ]
+  }
+ ],
+ "keyword_opportunities": {
+  "data_source": "WebSearch (zero-paid-tool fallback)",
+  "note": "Không đo lượng tìm kiếm.",
+  "items": [
+   {
+    "keyword": "bảo hộ lao động đà nẵng",
+    "cluster": "Bảo hộ",
+    "intent": "Commercial",
+    "est_difficulty": "High (SERP-inferred)",
+    "opportunity": "High",
+    "recommended_action": "Trang chủ + danh mục",
+    "target_url": "/danh-muc/bao-ho-lao-dong",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Chưa kiểm tra (site chạy cục bộ)"
+   },
+   {
+    "keyword": "giày bảo hộ lao động đà nẵng",
+    "cluster": "Bảo hộ",
+    "intent": "Transactional",
+    "est_difficulty": "Medium (SERP-inferred)",
+    "opportunity": "High",
+    "recommended_action": "Mở trang danh mục con",
+    "target_url": null,
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Chưa kiểm tra (site chạy cục bộ)"
+   },
+   {
+    "keyword": "găng tay bảo hộ lao động",
+    "cluster": "Bảo hộ",
+    "intent": "Commercial",
+    "est_difficulty": "High (SERP-inferred)",
+    "opportunity": "Medium",
+    "recommended_action": "Mở trang danh mục con",
+    "target_url": null,
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Chưa kiểm tra (site chạy cục bộ)"
+   },
+   {
+    "keyword": "găng tay chống hóa chất",
+    "cluster": "Bảo hộ",
+    "intent": "Commercial",
+    "est_difficulty": "High (SERP-inferred)",
+    "opportunity": "Medium",
+    "recommended_action": "Trang sản phẩm đủ tiêu chuẩn + bài hướng dẫn",
+    "target_url": null,
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Chưa kiểm tra (site chạy cục bộ)"
+   },
+   {
+    "keyword": "áo phản quang đà nẵng",
+    "cluster": "Bảo hộ",
+    "intent": "Transactional",
+    "est_difficulty": "Medium (SERP-inferred)",
+    "opportunity": "High",
+    "recommended_action": "Tối ưu trang hiện có",
+    "target_url": "/san-pham/ao-phan-quang",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Chưa kiểm tra (site chạy cục bộ)"
+   },
+   {
+    "keyword": "mũ bảo hộ lao động",
+    "cluster": "Bảo hộ",
+    "intent": "Transactional",
+    "est_difficulty": "High (SERP-inferred)",
+    "opportunity": "Medium",
+    "recommended_action": "Mở trang danh mục con",
+    "target_url": null,
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Chưa kiểm tra (site chạy cục bộ)"
+   },
+   {
+    "keyword": "mặt nạ phòng độc",
+    "cluster": "Bảo hộ",
+    "intent": "Transactional",
+    "est_difficulty": "High (SERP-inferred)",
+    "opportunity": "Medium",
+    "recommended_action": "Thay trang mẫu bằng sản phẩm thật",
+    "target_url": null,
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Chưa kiểm tra (site chạy cục bộ)"
+   },
+   {
+    "keyword": "dây đai an toàn toàn thân",
+    "cluster": "Bảo hộ",
+    "intent": "Transactional",
+    "est_difficulty": "Medium (SERP-inferred)",
+    "opportunity": "Medium",
+    "recommended_action": "Tối ưu trang hiện có",
+    "target_url": "/san-pham/trang-bi-an-toan-tren-cao",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Chưa kiểm tra (site chạy cục bộ)"
+   },
+   {
+    "keyword": "may đồng phục bảo hộ lao động đà nẵng",
+    "cluster": "Đồng phục",
+    "intent": "Commercial",
+    "est_difficulty": "Medium (SERP-inferred)",
+    "opportunity": "High",
+    "recommended_action": "Tạo trang dịch vụ may, in, thêu",
+    "target_url": null,
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Chưa kiểm tra (site chạy cục bộ)"
+   },
+   {
+    "keyword": "đồng phục công nhân đà nẵng",
+    "cluster": "Đồng phục",
+    "intent": "Commercial",
+    "est_difficulty": "Medium (SERP-inferred)",
+    "opportunity": "High",
+    "recommended_action": "Mở trang danh mục con",
+    "target_url": null,
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Chưa kiểm tra (site chạy cục bộ)"
+   },
+   {
+    "keyword": "áo polo đồng phục in logo đà nẵng",
+    "cluster": "Đồng phục",
+    "intent": "Commercial",
+    "est_difficulty": "Medium (SERP-inferred)",
+    "opportunity": "Medium",
+    "recommended_action": "Tối ưu trang hiện có",
+    "target_url": "/san-pham/ao-polo-dong-phuc",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Chưa kiểm tra (site chạy cục bộ)"
+   },
+   {
+    "keyword": "văn phòng phẩm đà nẵng",
+    "cluster": "Văn phòng phẩm",
+    "intent": "Commercial",
+    "est_difficulty": "High (SERP-inferred)",
+    "opportunity": "High",
+    "recommended_action": "Tối ưu danh mục",
+    "target_url": "/danh-muc/van-phong-pham-tron-goi",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Chưa kiểm tra (site chạy cục bộ)"
+   },
+   {
+    "keyword": "văn phòng phẩm trọn gói cho doanh nghiệp",
+    "cluster": "Văn phòng phẩm",
+    "intent": "Commercial",
+    "est_difficulty": "Medium (SERP-inferred)",
+    "opportunity": "High",
+    "recommended_action": "Tối ưu danh mục",
+    "target_url": "/danh-muc/van-phong-pham-tron-goi",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Chưa kiểm tra (site chạy cục bộ)"
+   },
+   {
+    "keyword": "giày bảo hộ S1 S2 S3 khác nhau",
+    "cluster": "Hướng dẫn",
+    "intent": "Informational",
+    "est_difficulty": "Medium (SERP-inferred)",
+    "opportunity": "High",
+    "recommended_action": "Đã có bài, thêm liên kết tới sản phẩm",
+    "target_url": "/bai-viet/cach-chon-giay-bao-ho-lao-dong",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Chưa kiểm tra (site chạy cục bộ)"
+   },
+   {
+    "keyword": "danh mục trang cấp bảo hộ theo thông tư 25/2022",
+    "cluster": "Hướng dẫn",
+    "intent": "Informational",
+    "est_difficulty": "Medium (SERP-inferred)",
+    "opportunity": "High",
+    "recommended_action": "Viết bài mới",
+    "target_url": null,
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Chưa kiểm tra (site chạy cục bộ)"
+   }
+  ]
+ },
+ "paa_and_questions": {
+  "data_source": "Question-mining fallback (live Google PAA box hidden in WebSearch)",
+  "items": [
+   {
+    "question": "S1, S2, S3 trên giày bảo hộ khác nhau thế nào?",
+    "source_type": "inferred_question",
+    "intent": "Informational",
+    "funnel_stage": "TOFU",
+    "answered_on_site": true,
+    "target_url": "/bai-viet/cach-chon-giay-bao-ho-lao-dong",
+    "serp_format": "Direct answer block"
+   },
+   {
+    "question": "Doanh nghiệp phải cấp bảo hộ lao động cho vị trí nào?",
+    "source_type": "inferred_question",
+    "intent": "Informational",
+    "funnel_stage": "TOFU",
+    "answered_on_site": false,
+    "target_url": null,
+    "serp_format": "Direct answer block"
+   },
+   {
+    "question": "Chọn găng tay chống hóa chất theo tiêu chuẩn nào?",
+    "source_type": "inferred_question",
+    "intent": "Informational",
+    "funnel_stage": "TOFU",
+    "answered_on_site": false,
+    "target_url": null,
+    "serp_format": "Direct answer block"
+   },
+   {
+    "question": "Đặt hàng số lượng ít có được không?",
+    "source_type": "inferred_question",
+    "intent": "Commercial",
+    "funnel_stage": "BOFU",
+    "answered_on_site": false,
+    "target_url": null,
+    "serp_format": "Direct answer block"
+   },
+   {
+    "question": "Có xuất hóa đơn VAT không?",
+    "source_type": "inferred_question",
+    "intent": "Commercial",
+    "funnel_stage": "BOFU",
+    "answered_on_site": false,
+    "target_url": null,
+    "serp_format": "Direct answer block"
+   },
+   {
+    "question": "Giao hàng ở đâu, phí thế nào?",
+    "source_type": "inferred_question",
+    "intent": "Commercial",
+    "funnel_stage": "BOFU",
+    "answered_on_site": false,
+    "target_url": null,
+    "serp_format": "Direct answer block"
+   }
+  ]
+ },
+ "competitor_comparison": {
+  "selection_method": "Các site địa phương xuất hiện khi tìm 'bảo hộ lao động Đà Nẵng'",
+  "competitors": [
+   "danasafety.vn",
+   "baoholaodongnama.com",
+   "baoholaodongdanang.com"
+  ],
+  "dimensions": [
+   {
+    "dimension": "Tiêu đề trang chủ",
+    "your_site": "Không nhắc Đà Nẵng",
+    "competitors": "Cả 3 đều có 'Bảo hộ lao động Đà Nẵng'",
+    "winner": "Đối thủ"
+   },
+   {
+    "dimension": "Danh mục con",
+    "your_site": "404 (24 danh mục con có trong CSDL, không có trang)",
+    "competitors": "Có trang riêng cho giày, găng tay, mũ, áo phản quang (Nam Á, baoholaodongdanang.com)",
+    "winner": "Đối thủ"
+   },
+   {
+    "dimension": "Hướng dẫn chuyên sâu",
+    "your_site": "1 bài dài có dẫn nguồn, 4 bài tư vấn",
+    "competitors": "Chưa đối chiếu đủ",
+    "winner": "Chưa kết luận"
+   },
+   {
+    "dimension": "Câu hỏi VAT, số lượng ít, giao hàng",
+    "your_site": "Chưa trả lời cụ thể",
+    "competitors": "Nam Á trả lời ngay trên trang chủ",
+    "winner": "Đối thủ"
+   }
+  ]
+ },
+ "content_gaps": [
+  {
+   "topic": "Trang danh mục con (giày, găng tay, mũ, áo phản quang...)",
+   "gap_type": "Missing page",
+   "funnel_stage": "MOFU",
+   "why_it_matters": "2 trong 3 đối thủ có trang riêng cho từng nhóm",
+   "recommended_format": "Trang danh mục",
+   "priority": "High",
+   "effort": "Medium"
+  },
+  {
+   "topic": "May, in, thêu đồng phục tại Đà Nẵng",
+   "gap_type": "Missing page",
+   "funnel_stage": "BOFU",
+   "why_it_matters": "Có xưởng riêng nhưng không có trang dịch vụ",
+   "recommended_format": "Trang dịch vụ",
+   "priority": "High",
+   "effort": "Medium"
+  },
+  {
+   "topic": "Giới thiệu, liên hệ, VAT, giao hàng, đổi trả",
+   "gap_type": "Missing proof",
+   "funnel_stage": "BOFU",
+   "why_it_matters": "Người mua doanh nghiệp cần trước khi gửi yêu cầu",
+   "recommended_format": "Trang thông tin",
+   "priority": "High",
+   "effort": "Medium"
+  },
+  {
+   "topic": "Danh mục cấp phát bảo hộ theo Thông tư 25/2022",
+   "gap_type": "Missing page",
+   "funnel_stage": "TOFU",
+   "why_it_matters": "Các trang cùng ngành đã có bài về chủ đề này",
+   "recommended_format": "Hướng dẫn",
+   "priority": "Medium",
+   "effort": "Medium"
+  },
+  {
+   "topic": "Chọn găng tay theo EN 388, EN ISO 374",
+   "gap_type": "Missing page",
+   "funnel_stage": "TOFU",
+   "why_it_matters": "Nhiều trang cùng ngành đã có bài",
+   "recommended_format": "Hướng dẫn",
+   "priority": "Medium",
+   "effort": "Medium"
+  }
+ ],
+ "ai_readiness": {
+  "summary": "Nội dung đọc được, nhưng nhận diện doanh nghiệp yếu.",
+  "score": 50,
+  "llms_txt": "Missing",
+  "crawlers": {
+   "Tất cả bot": "Được phép, trừ các khu vực riêng tư"
+  }
+ },
+ "fix_kit": {
+  "fixes_dir": "fixes/",
+  "unconfirmed_facts": [
+   "TO CONFIRM: tên miền chính thức",
+   "TO CONFIRM: tỉnh/thành và phường theo địa giới hiện hành",
+   "TO CONFIRM: giờ mở cửa",
+   "TO CONFIRM: liên kết Facebook, Google Business Profile",
+   "TO CONFIRM: chính sách VAT, giao hàng, đổi trả"
+  ],
+  "files": [
+   {
+    "filename": "01-organization-schema.jsonld",
+    "type": "jsonld",
+    "title": "Schema cửa hàng",
+    "target": "Trang chủ",
+    "impact": "High",
+    "effort": "Low",
+    "ready_to_paste": false
+   },
+   {
+    "filename": "04-titles-and-descriptions.csv",
+    "type": "csv",
+    "title": "Tiêu đề và mô tả",
+    "target": "Metadata từng trang",
+    "impact": "High",
+    "effort": "Low",
+    "ready_to_paste": false
+   },
+   {
+    "filename": "05-copy-and-offsite.md",
+    "type": "md",
+    "title": "Nội dung mẫu",
+    "target": "Trang chủ và danh mục",
+    "impact": "High",
+    "effort": "Low",
+    "ready_to_paste": false
+   },
+   {
+    "filename": "README.md",
+    "type": "md",
+    "title": "Cách áp dụng",
+    "target": "Người triển khai",
+    "impact": "High",
+    "effort": "Low",
+    "ready_to_paste": false
+   }
+  ]
+ },
+ "limitations": [
+  "Audit trên localhost: không có tên miền, HTTPS, dữ liệu Google, backlink hay thứ hạng thật.",
+  "Công cụ thu thập của plugin chặn localhost nên đã dùng trình thu thập riêng, chỉ đọc, giới hạn 150 trang (không chạm giới hạn).",
+  "Hiệu năng là số đo lab bằng Chromium, không phải Lighthouse hay dữ liệu người dùng; chưa đo INP.",
+  "Phân tích chạy trực tiếp, không dùng các tác nhân phụ; không chạy Lighthouse Agentic Browsing.",
+  "Không tra tên thương hiệu trên web để tránh gửi thông tin dự án ra ngoài.",
+  "Điểm số là đánh giá có căn cứ theo phát hiện, không phải số của Google."
+ ],
+ "recheck": {
+  "target_date": "2027-01-17",
+  "checks": [
+   "Đo lại LCP trang chủ",
+   "Kiểm tra sitemap, canonical, H1",
+   "Chạy Rich Results Test trên tên miền thật"
+  ]
+ },
+ "action_plan": {
+  "phases": [
+   {
+    "name": "Phase 1: Critical Fixes",
+    "timeframe": "Tuần 1",
+    "items": [
+     {
+      "title": "Ẩn 20 sản phẩm mẫu DK-MAU-*",
+      "priority": "Critical",
+      "surface": "Codebase/CMS",
+      "effort": "Low",
+      "depends_on": "Không",
+      "verify_check": "Không còn trang nào chứa 'Sản phẩm mẫu'",
+      "leading_indicator": "Sitemap giảm 20 URL"
+     },
+     {
+      "title": "Tối ưu 3 ảnh banner trang chủ",
+      "priority": "Critical",
+      "surface": "Codebase/CMS",
+      "effort": "Medium",
+      "depends_on": "Không",
+      "verify_check": "LCP di động dưới 2,5 giây ở cùng cấu hình",
+      "leading_indicator": "Tổng ảnh trang chủ dưới 500 KB"
+     },
+     {
+      "title": "Sửa tiêu đề Thiết bị vật tư, thêm H1 cho 4 danh mục",
+      "priority": "High",
+      "surface": "Codebase/CMS",
+      "effort": "Low",
+      "depends_on": "Không",
+      "verify_check": "Mỗi danh mục có 1 H1 khớp title",
+      "leading_indicator": "Trang danh mục bắt đầu có lượt hiển thị"
+     },
+     {
+      "title": "Thêm canonical, Open Graph; đưa danh mục vào sitemap",
+      "priority": "High",
+      "surface": "Codebase/CMS",
+      "effort": "Low",
+      "depends_on": "Dùng SITE_URL",
+      "verify_check": "Mỗi trang có 1 canonical tuyệt đối",
+      "leading_indicator": "Search Console nhận đủ URL"
+     },
+     {
+      "title": "Đặt SITE_URL và chuyển X-Forwarded-Proto",
+      "priority": "High",
+      "surface": "Hosting/DNS",
+      "effort": "Low",
+      "depends_on": "Cần tên miền thật",
+      "verify_check": "Sitemap không đổi khi Host lạ",
+      "leading_indicator": "Không có URL http trong Search Console"
+     },
+     {
+      "title": "Thêm schema doanh nghiệp",
+      "priority": "High",
+      "surface": "Codebase/CMS",
+      "effort": "Low",
+      "depends_on": "Xác nhận thông tin ở fixes/README.md",
+      "verify_check": "Rich Results Test không lỗi",
+      "leading_indicator": "Google nhận diện đúng tên, địa chỉ"
+     },
+     {
+      "title": "Gỡ /giao-dien-goc, noindex ?q= và /quan-tri",
+      "priority": "Medium",
+      "surface": "Codebase/CMS",
+      "effort": "Low",
+      "depends_on": "Không",
+      "verify_check": "Các URL trả 404 hoặc noindex",
+      "leading_indicator": "Không có trang rác trong chỉ mục"
+     }
+    ]
+   },
+   {
+    "name": "Phase 2: High-Impact Improvements",
+    "timeframe": "Tuần 2-8",
+    "items": [
+     {
+      "title": "Mở trang danh mục con có sản phẩm thật",
+      "priority": "High",
+      "surface": "Codebase/CMS",
+      "effort": "Medium",
+      "depends_on": "Sau khi ẩn dữ liệu mẫu",
+      "verify_check": "Danh mục con trả 200, có ít nhất vài sản phẩm thật",
+      "leading_indicator": "Lượt hiển thị theo từng nhóm hàng"
+     },
+     {
+      "title": "Cập nhật ảnh, thông số, mô tả riêng từng sản phẩm",
+      "priority": "High",
+      "surface": "Codebase/CMS",
+      "effort": "High",
+      "depends_on": "Cần tài liệu hãng",
+      "verify_check": "Độ giống nhau dưới 60%",
+      "leading_indicator": "Số sản phẩm được lập chỉ mục"
+     },
+     {
+      "title": "Tạo trang Giới thiệu, Liên hệ, chính sách, may đồng phục",
+      "priority": "High",
+      "surface": "Codebase/CMS",
+      "effort": "Medium",
+      "depends_on": "Nội dung được duyệt",
+      "verify_check": "Trả 200, có ở chân trang",
+      "leading_indicator": "Số yêu cầu báo giá"
+     },
+     {
+      "title": "Viết 2 bài: cấp phát theo Thông tư 25/2022, chọn găng tay",
+      "priority": "Medium",
+      "surface": "Codebase/CMS",
+      "effort": "Medium",
+      "depends_on": "Liên kết tới danh mục con",
+      "verify_check": "Có nguồn gốc, liên kết sản phẩm",
+      "leading_indicator": "Lượt hiển thị truy vấn hỏi đáp"
+     },
+     {
+      "title": "Tạo hoặc kiểm tra Google Business Profile",
+      "priority": "High",
+      "surface": "Off-Site Accounts",
+      "effort": "Low",
+      "depends_on": "Cần địa chỉ chính xác",
+      "verify_check": "Tên, địa chỉ, điện thoại khớp site",
+      "leading_indicator": "Lượt gọi và chỉ đường"
+     }
+    ]
+   }
+  ]
+ },
+ "artifacts": {
+  "findings_dir": "findings/",
+  "screenshots_dir": "screenshots/",
+  "fixes_dir": "fixes/"
+ }
+}

@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
+import "./anh-giai-phap.css";
 
 const giaiPhap = [
   {
@@ -21,7 +22,7 @@ const giaiPhap = [
     name: "Văn phòng phẩm trọn gói",
     description: "Tập hợp giấy in, bìa hồ sơ, bút viết và những vật dụng cần thiết cho công việc mỗi ngày.",
     image: "/khong-gian-van-phong-pham.jpg",
-    href: "/danh-muc/van-phong-pham",
+    href: "/danh-muc/van-phong-pham-tron-goi",
   },
   {
     name: "Trang phục và đồng phục",
@@ -37,136 +38,72 @@ const giaiPhap = [
   },
 ];
 
+function viTri(index: number, chon: number, total: number) {
+  const half = Math.floor(total / 2);
+  return ((index - chon + total + half) % total) - half;
+}
+
 export default function AnhGiaiPhap() {
-  const [dangChon, datDangChon] = useState(0);
-  const stripRef = useRef<HTMLDivElement>(null);
-  const activePanelRef = useRef<HTMLElement>(null);
-  const viTriTruocKhiChon = useRef<Map<number, DOMRect> | null>(null);
-
-  function chonGiaiPhap(index: number) {
-    if (index === dangChon) return;
-
-    const panels = stripRef.current?.children;
-    viTriTruocKhiChon.current = panels
-      ? new Map(Array.from(panels, (panel, panelIndex) => [panelIndex, panel.getBoundingClientRect()]))
-      : null;
-    datDangChon(index);
-  }
+  const [trangThai, datTrangThai] = useState({ chon: 0, truoc: 0 });
+  const deckRef = useRef<HTMLDivElement>(null);
+  const centerRef = useRef<HTMLButtonElement>(null);
+  const total = giaiPhap.length;
+  const dangChon = trangThai.chon;
+  const current = giaiPhap[dangChon];
 
   useLayoutEffect(() => {
-    const previousRects = viTriTruocKhiChon.current;
-    viTriTruocKhiChon.current = null;
-    const strip = stripRef.current;
-    if (
-      !previousRects
-      || !strip
-      || window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) return;
-
-    Array.from(strip.children).forEach((panel, index) => {
-      const previous = previousRects.get(index);
-      const current = panel.getBoundingClientRect();
-      if (!previous || previous.width === 0 || previous.height === 0 || current.width === 0 || current.height === 0) return;
-
-      const x = previous.left - current.left;
-      const y = previous.top - current.top;
-      const scaleX = previous.width / current.width;
-      const scaleY = previous.height / current.height;
-      if (x === 0 && y === 0 && scaleX === 1 && scaleY === 1) return;
-
-      panel.animate(
-        [
-          { transform: `translate(${x}px, ${y}px) scale(${scaleX}, ${scaleY})`, transformOrigin: "top left" },
-          { transform: "translate(0, 0) scale(1, 1)", transformOrigin: "top left" },
-        ],
-        { duration: 480, easing: "cubic-bezier(.22, 1, .36, 1)" },
-      );
-    });
+    if (deckRef.current?.contains(document.activeElement)) {
+      centerRef.current?.focus({ preventScroll: true });
+    }
   }, [dangChon]);
 
-  useEffect(() => {
-    const strip = stripRef.current;
-    const panel = activePanelRef.current;
-    if (!strip || !panel) return;
+  function chon(index: number) {
+    datTrangThai(cu => (cu.chon === index ? cu : { chon: index, truoc: cu.chon }));
+  }
 
-    function centerPanel() {
-      if (!strip || !panel || !window.matchMedia("(max-width: 767px)").matches) return;
-      const stripRect = strip.getBoundingClientRect();
-      const panelRect = panel.getBoundingClientRect();
-      const left = strip.scrollLeft + panelRect.left - stripRect.left - (stripRect.width - panelRect.width) / 2;
-      const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
-      strip.scrollTo({ left, behavior });
-    }
+  function move(step: number) {
+    chon((dangChon + step + total) % total);
+  }
 
-    function handleTransitionEnd(event: TransitionEvent) {
-      if (event.target === panel && event.propertyName === "flex-basis") centerPanel();
-    }
-
-    centerPanel();
-    panel.addEventListener("transitionend", handleTransitionEnd);
-    return () => panel.removeEventListener("transitionend", handleTransitionEnd);
-  }, [dangChon]);
-
-  return (<>
-    <div className="home-solution-mobile">
-      {giaiPhap.map((item, index) => (
-        <details key={item.href} name="home-solution" open={index === 0}>
-          <summary>{item.name}<span aria-hidden="true">+</span></summary>
-          <div>
-            <Image src={item.image} alt="" width={640} height={360} sizes="(max-width: 767px) 90vw, 1px" />
-            <p>{item.description}</p>
-            <Link className="home-text-link" href={item.href}>Xem giải pháp <span aria-hidden="true">→</span></Link>
-          </div>
-        </details>
-      ))}
-    </div>
-    <div className="dk-solution-frame home-wide-only">
-      <div ref={stripRef} className="dk-solution-strip" role="group" aria-label="Ảnh các giải pháp cung ứng">
-        {giaiPhap.map((muc, index) => {
-          const active = dangChon === index;
-          const previousIndex = (dangChon - 1 + giaiPhap.length) % giaiPhap.length;
-          const nextIndex = (dangChon + 1) % giaiPhap.length;
-          const panelState = active
-            ? "is-active"
-            : index === previousIndex
-              ? "is-preview-previous"
-              : index === nextIndex
-                ? "is-preview-next"
-                : "is-hidden";
+  return (
+    <div className="supply-gallery" role="group" aria-labelledby="home-gallery-title">
+      <div className="supply-gallery-controls">
+        <button type="button" aria-label="Giải pháp trước" onClick={() => move(-1)}>‹</button>
+        <span aria-live="polite" aria-atomic="true">{dangChon + 1} / {total}</span>
+        <button type="button" aria-label="Giải pháp tiếp theo" onClick={() => move(1)}>›</button>
+      </div>
+      <div className="supply-gallery-deck" ref={deckRef}>
+        {giaiPhap.map((item, index) => {
+          const position = viTri(index, dangChon, total);
+          const positionTruoc = viTri(index, trangThai.truoc, total);
+          // Thẻ vòng từ mép này sang mép kia: không trượt ngang qua cả dãy mà mờ đi rồi hiện lại.
+          const vongQua = Math.abs(position - positionTruoc) > 2;
           return (
-            <article
-              key={muc.name}
-              ref={active ? activePanelRef : null}
-              className={`dk-solution-panel ${panelState}`}
+            <button
+              type="button"
+              className="supply-gallery-card"
+              key={item.name}
+              ref={position === 0 ? centerRef : undefined}
+              data-position={position}
+              data-wrap={vongQua ? (dangChon % 2 ? "a" : "b") : undefined}
+              aria-pressed={position === 0}
+              aria-label={item.name}
+              onClick={() => chon(index)}
             >
-              <div className="dk-solution-panel-content">
-                <Image
-                  src={muc.image}
-                  alt=""
-                  fill
-                  sizes={active ? "(max-width: 767px) 86vw, 65vw" : "(max-width: 767px) 62px, 104px"}
-                />
-                <button
-                  type="button"
-                  className="dk-solution-select"
-                  aria-label={`Xem ảnh ${muc.name}`}
-                  aria-pressed={active}
-                  onClick={() => chonGiaiPhap(index)}
-                />
-                <div className="dk-solution-caption">
-                  <h3>{muc.name}</h3>
-                  {active && (
-                    <>
-                      <p>{muc.description}</p>
-                      <Link href={muc.href}>Xem giải pháp <span aria-hidden="true">→</span></Link>
-                    </>
-                  )}
-                </div>
-              </div>
-            </article>
+              <span className="supply-gallery-photo">
+                <Image src={item.image} alt="" fill draggable={false} sizes="(max-width: 1072px) 56vw, 600px" />
+              </span>
+              <strong aria-hidden="true">{item.name}</strong>
+            </button>
           );
         })}
       </div>
+      <div className="supply-gallery-detail" key={dangChon}>
+        <p>{current.description}</p>
+        <Link className="home-text-link" href={current.href} aria-label={`Xem giải pháp ${current.name}`}>
+          Xem giải pháp <span aria-hidden="true">→</span>
+        </Link>
+      </div>
     </div>
-  </>);
+  );
 }

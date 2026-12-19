@@ -32,7 +32,8 @@ function dongSanPham(item: MatHang) {
   const quantity = typeof item.quantity === "number" ? so.format(item.quantity) : item.quantity;
   const amount = [quantity, item.unit].filter(Boolean).join(" ");
   return [
-    `• ${item.name || "Sản phẩm"}${amount ? ` × ${amount}` : ""}`,
+    `• ${item.name || "Sản phẩm"}`,
+    amount && `  Số lượng: ${amount}`,
     item.variantName && `  Quy cách: ${item.variantName}`,
     item.sku && `  Mã hàng: ${item.sku}`,
   ].filter(Boolean).join("\n");
@@ -50,12 +51,13 @@ export function soanThongBao(request: YeuCau) {
     contact.address && `${kind === "order" ? "Giao đến" : "Địa chỉ"}: ${contact.address}`,
   ].filter(Boolean).join("\n");
 
-  const sections = [`${subject}\n${action}`, lienHe];
+  const sections = [`${subject}\n${action}`];
   if (request.kind !== "consultation" && request.items.length) {
     const heading = request.kind === "order" ? "Sản phẩm khách đặt" : "Sản phẩm cần báo giá";
     if (request.kind === "order") sections.push(`Tiền hàng: ${so.format(request.subtotal)} ₫`);
     sections.push([`${heading} (${request.items.length})`, ...request.items.map(dongSanPham)].join("\n"));
   }
+  sections.push(lienHe);
   if (note) sections.push(`${kind === "consultation" ? "Khách cần tư vấn" : "Ghi chú của khách"}\n${note}`);
   return { subject, text: sections.join("\n\n") };
 }

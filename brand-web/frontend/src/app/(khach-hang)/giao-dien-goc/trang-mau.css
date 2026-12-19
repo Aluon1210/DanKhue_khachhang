@@ -28,7 +28,7 @@
 .trang-mau .support-grid,.trang-mau .about-grid{--bs-gutter-y:0}
 .trang-mau :is(a,button,summary):focus-visible{outline:3px solid var(--brand-primary);outline-offset:4px}
 
-@media(max-width:1100px){.trang-mau .header nav{gap:14px}.trang-mau .header-inner{gap:12px}.trang-mau .loi-tat-mua-sam a{font-size:12px;padding:7px}}
-@media(max-width:991.98px){.trang-mau .hero-grid{min-height:0}.trang-mau .hero-copy{padding:60px 0 50px}.trang-mau .header nav{gap:24px}.trang-mau .header-action{margin-left:0}.trang-mau .loi-tat-mua-sam{margin-left:auto}.trang-mau .hero-photo{min-height:370px}}
+@media(max-width:1100px){.trang-mau .header nav{gap:14px}.trang-mau .header-inner{gap:12px}}
+@media(max-width:991.98px){.trang-mau .hero-grid{min-height:0}.trang-mau .hero-copy{padding:60px 0 50px}.trang-mau .header nav{gap:24px}.trang-mau .header-action{margin-left:0}.trang-mau .hero-photo{min-height:370px}}
 @media(max-width:700px){.trang-mau .header-inner{padding-top:12px}.trang-mau .header-action{display:none}.trang-mau .hero h1{font-size:var(--co-chu-banner)}.trang-mau .hero-photo{min-height:300px}.trang-mau .hero-bottom{font-size:10px}.trang-mau .quote-list-callout{align-items:flex-start;flex-direction:column;padding:22px}.trang-mau .field-feature{grid-template-columns:1fr}.trang-mau .field-feature-image,.trang-mau .field-feature:nth-child(even) .field-feature-image{order:0;min-height:240px}.trang-mau .featured-copy p{min-height:0}}
 @media(prefers-reduced-motion:reduce){.trang-mau .featured-image img,.trang-mau .field-feature-image img{transition:none}.trang-mau .featured-image:hover img,.trang-mau .field-feature:hover .field-feature-image img{transform:none}}

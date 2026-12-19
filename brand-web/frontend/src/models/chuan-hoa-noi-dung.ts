@@ -14,15 +14,26 @@ export function normalize(resource: Resource, data: Record<string, string>): Con
   const title = field(resource === "products" ? "name" : "title", 220, true);
   const slug = field("slug", 240, true);
   const status = field("status", 20, true);
-  if (!title || !slug || !/^[\p{L}\p{N}_-]+$/u.test(slug) || !status || !(resource === "products" ? ["draft","published","archived"] : ["draft","published"]).includes(status)) throw new LoiNoiDung("Tên, đường dẫn hoặc trạng thái không hợp lệ.");
+  if (!title || !slug || !/^[\p{L}\p{N}_-]+$/u.test(slug) || !status || !(resource === "products" ? ["draft","published","archived"] : ["draft","in_review","published","archived"]).includes(status)) throw new LoiNoiDung("Tên, đường dẫn hoặc trạng thái không hợp lệ.");
   if (resource === "posts") {
     const excerpt = field("excerpt", 320), content = field("content", 100000, true);
-    if (excerpt === null || content === null) throw new LoiNoiDung("Tóm tắt hoặc nội dung bài viết không hợp lệ.");
+    if (excerpt === null) throw new LoiNoiDung("Tóm tắt tối đa 320 ký tự.");
+    if (content === null) throw new LoiNoiDung("Nhập nội dung bài viết (tối đa 100.000 ký tự).");
+    const seo_title = field("seo_title", 70), meta_description = field("meta_description", 160);
+    if (seo_title === null || meta_description === null) throw new LoiNoiDung("Tiêu đề SEO tối đa 70 ký tự, mô tả SEO tối đa 160 ký tự.");
+    const canonical_url = field("canonical_url", 500), og_image_url = field("og_image_url", 500);
+    const isHttp = (value: string) => /^https?:$/.test(URL.parse(value)?.protocol ?? "");
+    if (canonical_url === null || (canonical_url && !isHttp(canonical_url))) throw new LoiNoiDung("URL chuẩn (canonical) cần bắt đầu bằng http:// hoặc https://.");
+    if (og_image_url === null || (og_image_url && !/^\/(?![/\\])/.test(og_image_url) && !isHttp(og_image_url))) throw new LoiNoiDung("Đường dẫn ảnh đại diện không hợp lệ.");
     const categoryId = data.category_id ? Number(data.category_id) : null;
     if (categoryId !== null && (!Number.isSafeInteger(categoryId) || categoryId <= 0)) {
       throw new LoiNoiDung("Danh mục bài viết không hợp lệ.");
     }
-    return { title, slug, excerpt, content, status, ...(data.category_id === undefined ? {} : { category_id: categoryId }) };
+    return {
+      title, slug, excerpt, content, status, category_id: categoryId,
+      seo_title: seo_title || null, meta_description: meta_description || null,
+      canonical_url: canonical_url || null, og_image_url: og_image_url || null, noindex: data.noindex === "1" ? 1 : 0,
+    };
   }
   const sku = field("sku", 80, true), short_description = field("short_description", 10000), description = field("description", 100000), unit = field("unit", 50), stock_status = field("stock_status", 20, true), pricing_mode = field("pricing_mode", 10, true);
   const price_vnd = data.price_vnd === "" ? null : Number(data.price_vnd);

@@ -1,0 +1,420 @@
+{
+ "mobile /": {
+  "ttfb": 152,
+  "fcp": 1984,
+  "lcp": 3872,
+  "cls": 0,
+  "tbt": 869,
+  "load": 5144.9,
+  "lcps": [
+   3920,
+   3864,
+   3872
+  ],
+  "last": {
+   "ttfb": 151.90000000596046,
+   "fcp": 1984,
+   "lcp": {
+    "t": 3872,
+    "s": 280160,
+    "u": "http://localhost:8082/_next/image?url=%2Fapi%2Fbanner%2F1%2Fc0622a0b6437&w=1200&q=75",
+    "e": "IMG.is-active "
+   },
+   "cls": 0,
+   "shifts": [],
+   "tbt": 1077,
+   "load": 5144.9000000059605,
+   "req": 45,
+   "kb": {
+    "Document": 24,
+    "Stylesheet": 86,
+    "Image": 864,
+    "Script": 310,
+    "Font": 74,
+    "Fetch": 15
+   },
+   "idle": true,
+   "err": [],
+   "ux": {
+    "overflow": 0,
+    "targets": 57,
+    "small": 0,
+    "smallEx": [],
+    "h1": [
+     "Đan Khuê · Cung ứng cho doanh nghiệp tại Đà Nẵng"
+    ],
+    "imgBig": []
+   }
+  }
+ },
+ "mobile /danh-muc/bao-ho-lao-dong": {
+  "ttfb": 152.3,
+  "fcp": 1464,
+  "lcp": 2200,
+  "cls": 0,
+  "tbt": 78,
+  "load": 3027.5,
+  "lcps": [
+   2200,
+   2156,
+   2220
+  ],
+  "last": {
+   "ttfb": 151.80000001192093,
+   "fcp": 1556,
+   "lcp": {
+    "t": 2220,
+    "s": 32035,
+    "u": "http://localhost:8082/_next/image?url=%2Fnhom-mu-bao-ho.png&w=640&q=75",
+    "e": "IMG. "
+   },
+   "cls": 0,
+   "shifts": [],
+   "tbt": 78,
+   "load": 3050.9000000059605,
+   "req": 43,
+   "kb": {
+    "Document": 11,
+    "Stylesheet": 71,
+    "Image": 46,
+    "Script": 305,
+    "Font": 74,
+    "Fetch": 20
+   },
+   "idle": true,
+   "err": [],
+   "ux": {
+    "overflow": 0,
+    "targets": 23,
+    "small": 0,
+    "smallEx": [],
+    "h1": [
+     "Bảo hộ lao động"
+    ],
+    "imgBig": []
+   }
+  }
+ },
+ "mobile /san-pham/gang-tay-bao-ho": {
+  "ttfb": 152,
+  "fcp": 1592,
+  "lcp": 1592,
+  "cls": 0.0,
+  "tbt": 554,
+  "load": 3425.5,
+  "lcps": [
+   1592,
+   1668,
+   1564
+  ],
+  "last": {
+   "ttfb": 151.59999999403954,
+   "fcp": 1564,
+   "lcp": {
+    "t": 1564,
+    "s": 76160,
+    "u": "http://localhost:8082/_next/image?url=%2Fapi%2Fanh-san-pham%2F7&w=1080&q=75",
+    "e": "IMG. "
+   },
+   "cls": 0.0003051940832449162,
+   "shifts": [
+    [
+     0.0003051940832449162,
+     "A|SPAN|SPAN|SPAN"
+    ]
+   ],
+   "tbt": 489,
+   "load": 3426.7999999821186,
+   "req": 34,
+   "kb": {
+    "Document": 13,
+    "Stylesheet": 72,
+    "Image": 10,
+    "Script": 311,
+    "Font": 181,
+    "Fetch": 8
+   },
+   "idle": true,
+   "err": [],
+   "ux": {
+    "overflow": 0,
+    "targets": 27,
+    "small": 0,
+    "smallEx": [],
+    "h1": [
+     "Găng tay bảo hộ"
+    ],
+    "imgBig": []
+   }
+  }
+ },
+ "mobile /bai-viet/cach-chon-giay-bao-ho-lao-dong": {
+  "ttfb": 151.7,
+  "fcp": 1756,
+  "lcp": 1756,
+  "cls": 0,
+  "tbt": 87,
+  "load": 3207.2,
+  "lcps": [
+   1796,
+   1756,
+   1740
+  ],
+  "last": {
+   "ttfb": 151.7999999821186,
+   "fcp": 1740,
+   "lcp": {
+    "t": 1740,
+    "s": 96092,
+    "u": "http://localhost:8082/api/anh-mo-ta/1",
+    "e": "IMG. "
+   },
+   "cls": 0,
+   "shifts": [],
+   "tbt": 90,
+   "load": 3207.199999988079,
+   "req": 31,
+   "kb": {
+    "Document": 18,
+    "Stylesheet": 64,
+    "Image": 96,
+    "Script": 299,
+    "Font": 74,
+    "Fetch": 11
+   },
+   "idle": true,
+   "err": [],
+   "ux": {
+    "overflow": 0,
+    "targets": 38,
+    "small": 0,
+    "smallEx": [],
+    "h1": [
+     "Cách chọn giày bảo hộ lao động: hiểu đúng ký hiệu SB, S1, S2, S3"
+    ],
+    "imgBig": []
+   }
+  }
+ },
+ "desktop /": {
+  "ttfb": 28.9,
+  "fcp": 216,
+  "lcp": 216,
+  "cls": 0.0,
+  "tbt": 0,
+  "load": 223.9,
+  "lcps": [
+   216,
+   284,
+   204
+  ],
+  "last": {
+   "ttfb": 28,
+   "fcp": 204,
+   "lcp": {
+    "t": 204,
+    "s": 1094400,
+    "u": "http://localhost:8082/_next/image?url=%2Fapi%2Fbanner%2F1%2Fc0622a0b6437&w=1920&q=75",
+    "e": "IMG.is-active "
+   },
+   "cls": 0.00035128279320987654,
+   "shifts": [
+    [
+     0.00035128279320987654,
+     "dt-nav-item|dk-category-item|dt-nav-item|dt-nav-item|dk-category-item"
+    ]
+   ],
+   "tbt": 0,
+   "load": 221.90000000596046,
+   "req": 48,
+   "kb": {
+    "Document": 24,
+    "Stylesheet": 86,
+    "Font": 74,
+    "Image": 1524,
+    "Script": 310,
+    "Fetch": 13
+   },
+   "idle": true,
+   "err": [],
+   "ux": {
+    "overflow": 0,
+    "targets": 67,
+    "small": 0,
+    "smallEx": [],
+    "h1": [
+     "Đan Khuê · Cung ứng cho doanh nghiệp tại Đà Nẵng"
+    ],
+    "imgBig": []
+   }
+  }
+ },
+ "desktop /danh-muc/bao-ho-lao-dong": {
+  "ttfb": 23.5,
+  "fcp": 152,
+  "lcp": 192,
+  "cls": 0.0,
+  "tbt": 0,
+  "load": 158.4,
+  "lcps": [
+   192,
+   216,
+   164
+  ],
+  "last": {
+   "ttfb": 22.900000005960464,
+   "fcp": 140,
+   "lcp": {
+    "t": 164,
+    "s": 69716,
+    "u": "http://localhost:8082/_next/image?url=%2Fnhom-ao-phan-quang.png&w=384&q=75",
+    "e": "IMG. "
+   },
+   "cls": 0.00035132780349794235,
+   "shifts": [
+    [
+     0.00035132780349794235,
+     "dt-nav-item|dk-category-item|dt-nav-item|dt-nav-item|dk-category-item"
+    ]
+   ],
+   "tbt": 0,
+   "load": 150,
+   "req": 47,
+   "kb": {
+    "Document": 11,
+    "Stylesheet": 71,
+    "Font": 74,
+    "Image": 37,
+    "Script": 305,
+    "Fetch": 25
+   },
+   "idle": true,
+   "err": [],
+   "ux": {
+    "overflow": 0,
+    "targets": 35,
+    "small": 4,
+    "smallEx": [
+     "INPUT 16x16",
+     "INPUT 16x16",
+     "INPUT 16x16",
+     "INPUT 16x16"
+    ],
+    "h1": [
+     "Bảo hộ lao động"
+    ],
+    "imgBig": []
+   }
+  }
+ },
+ "desktop /san-pham/gang-tay-bao-ho": {
+  "ttfb": 25.9,
+  "fcp": 196,
+  "lcp": 196,
+  "cls": 0.0,
+  "tbt": 0,
+  "load": 249.2,
+  "lcps": [
+   196,
+   196,
+   196
+  ],
+  "last": {
+   "ttfb": 22.80000001192093,
+   "fcp": 196,
+   "lcp": {
+    "t": 196,
+    "s": 76160,
+    "u": "http://localhost:8082/_next/image?url=%2Fapi%2Fanh-san-pham%2F7&w=750&q=75",
+    "e": "IMG. "
+   },
+   "cls": 0.0004910512413998199,
+   "shifts": [
+    [
+     0.00013972343790187756,
+     "product-stock|BUTTON|A|SPAN|SPAN"
+    ],
+    [
+     0.00035132780349794235,
+     "dt-nav-item|dk-category-item|dt-nav-item|dt-nav-item|dk-category-item"
+    ]
+   ],
+   "tbt": 26,
+   "load": 249.19999998807907,
+   "req": 43,
+   "kb": {
+    "Document": 13,
+    "Stylesheet": 72,
+    "Font": 181,
+    "Image": 34,
+    "Script": 311,
+    "Fetch": 13
+   },
+   "idle": true,
+   "err": [],
+   "ux": {
+    "overflow": 0,
+    "targets": 35,
+    "small": 0,
+    "smallEx": [],
+    "h1": [
+     "Găng tay bảo hộ"
+    ],
+    "imgBig": []
+   }
+  }
+ },
+ "desktop /bai-viet/cach-chon-giay-bao-ho-lao-dong": {
+  "ttfb": 22.3,
+  "fcp": 152,
+  "lcp": 152,
+  "cls": 0.0,
+  "tbt": 0,
+  "load": 165.6,
+  "lcps": [
+   152,
+   152,
+   152
+  ],
+  "last": {
+   "ttfb": 24.700000017881393,
+   "fcp": 152,
+   "lcp": {
+    "t": 152,
+    "s": 513432,
+    "u": "http://localhost:8082/api/anh-mo-ta/1",
+    "e": "IMG. "
+   },
+   "cls": 0.0003510952503429355,
+   "shifts": [
+    [
+     0.0003510952503429355,
+     "dt-nav-item|dk-category-item|dt-nav-item|dt-nav-item|dk-category-item"
+    ]
+   ],
+   "tbt": 0,
+   "load": 165.40000000596046,
+   "req": 46,
+   "kb": {
+    "Document": 18,
+    "Stylesheet": 64,
+    "Font": 74,
+    "Image": 108,
+    "Script": 299,
+    "Fetch": 26
+   },
+   "idle": true,
+   "err": [],
+   "ux": {
+    "overflow": 0,
+    "targets": 46,
+    "small": 0,
+    "smallEx": [],
+    "h1": [
+     "Cách chọn giày bảo hộ lao động: hiểu đúng ký hiệu SB, S1, S2, S3"
+    ],
+    "imgBig": []
+   }
+  }
+ }
+}

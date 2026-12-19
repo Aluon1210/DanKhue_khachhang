@@ -1,0 +1,28 @@
+{
+ "name": "Schema / Structured Data",
+ "score": 20,
+ "weight": 10,
+ "what_works": [
+  "Bài viết trong CSDL có BlogPosting JSON-LD hợp lệ về cú pháp"
+ ],
+ "findings": [
+  {
+   "title": "Thiếu dữ liệu cấu trúc của doanh nghiệp",
+   "severity": "High",
+   "description": "Chỉ 1 trong 57 trang HTML có JSON-LD. Tên, địa chỉ, điện thoại, mã số thuế chỉ ở dạng chữ.",
+   "recommendation": "Dán fixes/01-organization-schema.jsonld vào trang chủ.",
+   "effort": "Low",
+   "surface": "Codebase/CMS",
+   "verify_check": "Rich Results Test đọc được Store không lỗi."
+  },
+  {
+   "title": "Sản phẩm và đường dẫn chưa có schema",
+   "severity": "Medium",
+   "description": "Trang sản phẩm có breadcrumb nhìn thấy được nhưng không có BreadcrumbList hoặc Product.",
+   "recommendation": "Thêm BreadcrumbList cho danh mục, sản phẩm, bài viết. Chỉ thêm Product/Offer cho sản phẩm có ảnh và giá thật.",
+   "effort": "Medium",
+   "surface": "Codebase/CMS",
+   "verify_check": "Rich Results Test không báo lỗi."
+  }
+ ]
+}

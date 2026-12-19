@@ -30,8 +30,8 @@ export function KienHangGioHang({ children }: { children: ReactNode }) {
       scene.add(keyLight);
 
       const unit = new THREE.BoxGeometry();
-      const shell = new THREE.MeshStandardMaterial({ color: 0x3030a5, roughness: .78 });
-      const tape = new THREE.MeshStandardMaterial({ color: 0xc1c1ed, roughness: .72 });
+      const shell = new THREE.MeshStandardMaterial({ color: 0xdedef8, roughness: .78 });
+      const tape = new THREE.MeshStandardMaterial({ color: 0x5656d6, roughness: .72 });
       const label = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .9 });
       const ink = new THREE.MeshStandardMaterial({ color: 0x030382, roughness: .9 });
 

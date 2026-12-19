@@ -1,0 +1,57 @@
+{
+ "name": "On-Page SEO",
+ "score": 48,
+ "weight": 20,
+ "what_works": [
+  "Mọi trang đều có tiêu đề và mô tả",
+  "Đường dẫn ngắn, tiếng Việt không dấu",
+  "Ngôn ngữ trang khai báo đúng là vi"
+ ],
+ "findings": [
+  {
+   "title": "Trang Thiết bị vật tư mang tiêu đề 'Đồng phục'",
+   "severity": "High",
+   "description": "/danh-muc/thiet-bi-vat-tu có title 'Đồng phục | Đan Khuê' nhưng nội dung là PCCC, bàn ghế, tủ kệ. Trong bảng product_categories, bản ghi id 2 tên 'Đồng phục' lại có slug và sector_slug là thiet-bi-vat-tu.",
+   "recommendation": "Sửa bản ghi id 2 trong quản trị cho khớp, hoặc lấy tiêu đề từ field.name.",
+   "effort": "Low",
+   "surface": "Codebase/CMS",
+   "verify_check": "Title của trang là 'Thiết bị vật tư ...'."
+  },
+  {
+   "title": "Cả 4 trang danh mục không có H1",
+   "severity": "High",
+   "description": "Không có H1 cả trong HTML máy chủ lẫn sau khi chạy JavaScript; trên di động không có chữ nào cho biết đang ở danh mục gì.",
+   "recommendation": "Thêm H1 và đoạn giới thiệu ngắn ở đầu bo-loc-danh-muc.tsx.",
+   "effort": "Low",
+   "surface": "Codebase/CMS",
+   "verify_check": "Mỗi trang danh mục có đúng một H1."
+  },
+  {
+   "title": "H1 trang chủ thay đổi theo băng chuyền",
+   "severity": "Medium",
+   "description": "H1 trong HTML là 'Bảo hộ lao động', rồi tự đổi thành 'Đồng phục', 'Văn phòng phẩm'. Trang chủ không có H1 nói Đan Khuê là ai, ở đâu.",
+   "recommendation": "Đặt một H1 cố định về công ty và khu vực; tiêu đề từng slide dùng thẻ p hoặc h2.",
+   "effort": "Low",
+   "surface": "Codebase/CMS",
+   "verify_check": "H1 không đổi sau 30 giây."
+  },
+  {
+   "title": "Tiêu đề thiếu từ khóa và khu vực",
+   "severity": "Medium",
+   "description": "Title trang chủ và danh mục không nhắc Đà Nẵng; nhiều title sản phẩm dưới 30 ký tự. Hai sản phẩm trùng title 'Áo polo đồng phục'. page-a4 có 2 H1 và slug không mô tả sản phẩm.",
+   "recommendation": "Dùng bảng đề xuất fixes/04-titles-and-descriptions.csv.",
+   "effort": "Low",
+   "surface": "Codebase/CMS",
+   "verify_check": "Không còn title trùng; title chính có khu vực."
+  },
+  {
+   "title": "Chỉ 2 trang có ảnh và tiêu đề khi chia sẻ",
+   "severity": "Medium",
+   "description": "Chỉ trang chủ và bài viết trong CSDL có Open Graph. Chia sẻ danh mục, sản phẩm hoặc bài tư vấn qua Zalo, Facebook có thể không hiện ảnh đúng.",
+   "recommendation": "Thêm openGraph dùng ảnh sản phẩm/danh mục.",
+   "effort": "Low",
+   "surface": "Codebase/CMS",
+   "verify_check": "og:image có trên mọi loại trang."
+  }
+ ]
+}

@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useId, useRef, useState, type FormEvent } from "react";
-import { deleteAdminContent, getAdminContent, listAdminContent, saveAdminContent } from "@/app/actions";
+import { useEffect, useState } from "react";
+import { deleteAdminContent, getAdminContent, listAdminContent } from "@/app/actions";
 import { Icon } from "./bieu-tuong";
-import Description from "./soan-mo-ta";
+import SoanBaiViet, { trangThai, tuBanGhi } from "./soan-bai-viet";
+import { layTheBaiViet } from "./thao-tac-bai-viet";
 import PostStatusFilter from "./loc-trang-thai-bai-viet";
 import "./bai-viet.css";
 
@@ -15,22 +16,10 @@ type DanhSach = { filters: BoLoc; data?: Awaited<ReturnType<typeof listAdminCont
 
 const danhSachHref = "/quan-tri?muc=bai-viet";
 const boLocMacDinh: BoLoc = { search: "", status: "", page: 1 };
-const baiVietTrong = { id: null as number | null, title: "", slug: "", excerpt: "", content: "", status: "draft", category_id: "" };
-const trangThai: Record<string, string> = {
-  published: "Đã xuất bản",
-  draft: "Bản nháp",
-  in_review: "Chờ duyệt",
-  archived: "Đã lưu trữ",
-};
 const tuyChonTrangThai = [["", "Tất cả"], ...Object.entries(trangThai)];
-const dinhDangNgay = new Intl.DateTimeFormat("vi-VN");
+const dinhDangNgay = new Intl.DateTimeFormat("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", dateStyle: "short", timeStyle: "short" });
 
 // Tạo đường dẫn từ tiêu đề khi người dùng chưa đặt đường dẫn riêng.
-function taoDuongDan(title: string) {
-  return title.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
-    .replaceAll("đ", "d").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-}
-
 export default function QuanLyBaiViet({ token, role, loading, initialCreate = false }: {
   token: string;
   role: string;
@@ -38,18 +27,16 @@ export default function QuanLyBaiViet({ token, role, loading, initialCreate = fa
   initialCreate?: boolean;
 }) {
   const router = useRouter();
-  const formId = useId();
-  const editorHeading = useRef<HTMLHeadingElement>(null);
   const [filters, setFilters] = useState<BoLoc>(boLocMacDinh);
   const [search, setSearch] = useState("");
   const [list, setList] = useState<DanhSach>();
   const [categories, setCategories] = useState<Awaited<ReturnType<typeof listAdminContent>>["categories"]>();
-  const [entry, setEntry] = useState(initialCreate ? { ...baiVietTrong } : null);
+  const [entry, setEntry] = useState<"new" | ReturnType<typeof tuBanGhi> | null>(initialCreate ? "new" : null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const access = !!token && ["admin", "editor", "author"].includes(role);
-  const editing = !!entry;
+  const [now] = useState(() => Date.now());
 
   useEffect(() => {
     if (!access) return;
@@ -67,10 +54,8 @@ export default function QuanLyBaiViet({ token, role, loading, initialCreate = fa
     return () => { active = false; };
   }, [access, filters, token]);
 
-  useEffect(() => { if (editing && access) editorHeading.current?.focus(); }, [editing, access]);
-
   function startCreate() {
-    setEntry({ ...baiVietTrong });
+    setEntry("new");
     setError("");
     setNotice("");
   }
@@ -80,16 +65,8 @@ export default function QuanLyBaiViet({ token, role, loading, initialCreate = fa
     setError("");
     setNotice("");
     try {
-      const item = await getAdminContent(token, "posts", id);
-      setEntry({
-        id,
-        title: String(item.title ?? ""),
-        slug: String(item.slug ?? ""),
-        excerpt: String(item.excerpt ?? ""),
-        content: String(item.content ?? ""),
-        status: String(item.status ?? "draft"),
-        category_id: String(item.category_id ?? ""),
-      });
+      const [item, tags] = await Promise.all([getAdminContent(token, "posts", id), layTheBaiViet(token, id)]);
+      setEntry(tuBanGhi(item, tags.selected));
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Không mở được bài viết.");
     } finally {
@@ -97,39 +74,14 @@ export default function QuanLyBaiViet({ token, role, loading, initialCreate = fa
     }
   }
 
-  function changeTitle(title: string) {
-    setEntry(current => current && ({
-      ...current,
-      title,
-      slug: current.id === null || current.slug === taoDuongDan(current.title) ? taoDuongDan(title) : current.slug,
-    }));
-  }
-
   function closeEditor() {
     if (initialCreate) router.push(danhSachHref);
-    else setEntry(null);
-    setError("");
-    setNotice("");
-  }
-
-  async function save(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!entry || busy) return;
-    const { id, title, slug, excerpt, status, category_id } = entry;
-    const content = String(new FormData(event.currentTarget).get("content") ?? "");
-    setBusy(true);
-    setError("");
-    setNotice("");
-    try {
-      await saveAdminContent(token, "posts", id, { title, slug, excerpt, content, status, category_id });
+    else {
       setEntry(null);
-      setNotice("Đã lưu bài viết.");
-      setFilters(current => ({ ...current, page: 1 }));
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Không thể lưu bài viết.");
-    } finally {
-      setBusy(false);
+      setFilters(current => ({ ...current }));
     }
+    setError("");
+    setNotice("");
   }
 
   async function remove(item: BaiViet) {
@@ -164,17 +116,9 @@ export default function QuanLyBaiViet({ token, role, loading, initialCreate = fa
   const data = currentList?.data;
   const filtered = !!(filters.search || filters.status);
   const pageCount = data ? Math.max(1, Math.ceil(data.total / data.perPage)) : 1;
-  const validStatus = entry?.status === "draft" || (entry?.status === "published" && role !== "author");
-  const saveLabel = busy ? "Đang lưu…" : "Lưu bài viết";
 
   return <div className="sp-admin post-admin">
-    {entry ? <header className="admin-top">
-      <h1 ref={editorHeading} tabIndex={-1}>{entry.id === null ? "Viết bài mới" : "Chỉnh sửa bài viết"}</h1>
-      <div className="post-edit-actions">
-        <button type="button" onClick={closeEditor} disabled={busy}>Danh sách bài viết</button>
-        <button className="admin-primary post-mobile-save" type="submit" form={formId} disabled={busy || !validStatus}>{saveLabel}</button>
-      </div>
-    </header> : <header className="admin-top">
+    {!entry && <header className="admin-top">
       <h1>Bài viết</h1>
       <button className="admin-primary" type="button" onClick={startCreate} disabled={busy}><Icon name="plus"/> Viết bài mới</button>
     </header>}
@@ -182,42 +126,8 @@ export default function QuanLyBaiViet({ token, role, loading, initialCreate = fa
     {notice && <p className="admin-notice" role="status">{notice}</p>}
     {error && <p className="admin-error" role="alert">{error}</p>}
 
-    {entry ? <form className="sp-layout" id={formId} onSubmit={save}>
-      <div className="sp-stack">
-        <section className="sp-box">
-          <label>Tiêu đề<input className="sp-title" required maxLength={220} value={entry.title} onChange={event => changeTitle(event.target.value)}/></label>
-          <label>Đường dẫn (slug)<input required maxLength={240} pattern={"[\\p{L}\\p{N}_\\-]+"} value={entry.slug} onChange={event => setEntry({ ...entry, slug: event.target.value })}/></label>
-        </section>
-        <Description name="content" value={entry.content} label="Nội dung bài viết" token={token}/>
-        <section className="sp-box">
-          <label>Tóm tắt<textarea rows={3} maxLength={320} value={entry.excerpt} onChange={event => setEntry({ ...entry, excerpt: event.target.value })}/></label>
-        </section>
-      </div>
-      <aside className="sp-stack">
-        <section className="sp-box">
-          <label>Danh mục bài viết
-            <select disabled={busy || !categories} value={entry.category_id} onChange={event => setEntry({ ...entry, category_id: event.target.value })}>
-              <option value="">Chưa phân loại</option>
-              {entry.category_id && !categories?.some(category => String(category.id) === entry.category_id) &&
-                <option value={entry.category_id}>Danh mục hiện tại</option>}
-              {categories?.map(category => <option key={category.id} value={category.id}>{category.name}</option>)}
-            </select>
-          </label>
-        </section>
-        <section className="sp-box">
-          <h2>Xuất bản</h2>
-          <label>Trạng thái
-            <select value={entry.status} onChange={event => setEntry({ ...entry, status: event.target.value })}>
-              {!validStatus && <option value={entry.status} disabled>{trangThai[entry.status] || "Chưa xác định"}</option>}
-              <option value="draft">Bản nháp</option>
-              {role !== "author" && <option value="published">Đã xuất bản</option>}
-            </select>
-          </label>
-          {!validStatus && <p className="post-field-note">Chọn trạng thái được phép trước khi lưu bài viết.</p>}
-          <button className="admin-primary" type="submit" disabled={busy || !validStatus}>{saveLabel}</button>
-        </section>
-      </aside>
-    </form> : <section className="admin-list catalog-list" aria-label="Danh sách bài viết">
+    {entry ? <SoanBaiViet key={entry === "new" ? "new" : entry.id} token={token} role={role} initial={entry === "new" ? null : entry}
+      categories={categories} onCategory={category => setCategories(current => [...(current ?? []), category])} onClose={closeEditor}/> : <section className="admin-list catalog-list" aria-label="Danh sách bài viết">
       <div className="catalog-toolbar">
         <PostStatusFilter options={tuyChonTrangThai} value={filters.status} onChange={status => {
           if (filters.status !== status) setFilters({ ...filters, status, page: 1 });
@@ -243,21 +153,25 @@ export default function QuanLyBaiViet({ token, role, loading, initialCreate = fa
             <th scope="col">Tiêu đề</th>
             <th scope="col" className="post-summary">Tóm tắt</th>
             <th scope="col">Trạng thái</th>
-            <th scope="col">Cập nhật</th>
+            <th scope="col">Ngày đăng</th>
+            <th scope="col">Lượt xem</th>
             <th scope="col"><span className="visually-hidden">Thao tác</span></th>
           </tr></thead>
           <tbody role="rowgroup">
             {data?.items.map(item => {
-              const date = new Date(item.updated_at);
+              const date = item.published_at ? new Date(item.published_at) : null;
+              const scheduled = item.status === "published" && !!date && date.valueOf() > now;
               return <tr key={item.id} role="row">
                 <td className="post-title-cell" role="cell">
                   <button className="post-title" type="button" aria-label={`Chỉnh sửa ${item.title}`} disabled={busy} onClick={() => void startEdit(item.id)}>{item.title}</button>
                   <small>/{item.slug}</small>
                 </td>
                 <td className="post-summary" role="cell"><span>{item.excerpt?.trim() || "—"}</span></td>
-                <td className="post-status-cell" role="cell"><span className={`badge catalog-status ${item.status}`}>{trangThai[item.status] || item.status}</span></td>
-                <td className="post-date" role="cell">{Number.isNaN(date.valueOf()) ? "—" : <time dateTime={date.toISOString()}>{dinhDangNgay.format(date)}</time>}</td>
+                <td className="post-status-cell" role="cell"><span className={`badge catalog-status ${scheduled ? "in_review" : item.status}`}>{scheduled ? "Đã lên lịch" : trangThai[item.status] || item.status}</span></td>
+                <td className="post-date" role="cell">{!date || Number.isNaN(date.valueOf()) ? "—" : <time dateTime={date.toISOString()}>{dinhDangNgay.format(date)}</time>}</td>
+                <td className="post-date" role="cell">{Number(item.view_count ?? 0).toLocaleString("vi-VN")}</td>
                 <td className="post-row-actions" role="cell">
+                  {item.status === "published" && !scheduled && <a href={`/bai-viet/${encodeURIComponent(item.slug)}`} target="_blank" rel="noopener" aria-label={`Xem ${item.title} trên website`}>Xem</a>}
                   <button type="button" aria-label={`Xóa bài viết ${item.title}`} disabled={busy} onClick={() => void remove(item)}>Xóa</button>
                 </td>
               </tr>;

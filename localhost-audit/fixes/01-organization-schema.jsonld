@@ -1,0 +1,15 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Store",
+  "name": "Đan Khuê",
+  "legalName": "Công ty Cổ phần Bảo hộ và Thiết bị Đan Khuê",
+  "taxID": "4001342275",
+  "telephone": "+84989062212",
+  "email": "baoholaodongdankhue@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "69 Trần Thủ Độ, Phường Điện Bàn Đông",
+    "addressLocality": "Đà Nẵng",
+    "addressCountry": "VN"
+  }
+}

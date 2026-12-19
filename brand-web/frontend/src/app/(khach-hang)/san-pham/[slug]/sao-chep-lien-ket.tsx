@@ -29,7 +29,7 @@ export default function SaoChepLienKet() {
 
   return <div className={`u008${trangThai === "ready" ? "" : ` is-${trangThai}`}`}>
     <button className="u008-btn" type="button" aria-label="Sao chép liên kết sản phẩm" title="Sao chép liên kết" onClick={saoChep}>
-      <svg className="u008-cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg>
+      <svg className="u008-cp" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 13 4-4m-6 6-1 1a4.2 4.2 0 0 1-6-6l4-4a4.2 4.2 0 0 1 6 0m2 3 1-1a4.2 4.2 0 0 1 6 6l-4 4a4.2 4.2 0 0 1-6 0"/></svg>
       <svg className="u008-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg>
     </button>
     <span className="u008-tip" role="status">

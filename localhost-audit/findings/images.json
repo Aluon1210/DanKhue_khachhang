@@ -1,0 +1,29 @@
+{
+ "name": "Images",
+ "score": 55,
+ "weight": 5,
+ "what_works": [
+  "Không có ảnh thiếu thuộc tính alt; không có ảnh hỏng trong 55 ảnh đã tải",
+  "Ảnh danh mục và sản phẩm được tối ưu theo kích thước màn hình"
+ ],
+ "findings": [
+  {
+   "title": "Ảnh nội dung dùng alt rỗng",
+   "severity": "Medium",
+   "description": "Trang danh mục và phần lớn ảnh trang chủ có alt=\"\" (25 trong 28 ảnh trang chủ), kể cả ảnh nhóm hàng, nên Google Hình ảnh thiếu mô tả.",
+   "recommendation": "Dùng tên nhóm hàng làm alt cho ảnh sản phẩm trong lưới; giữ alt rỗng cho ảnh trang trí.",
+   "effort": "Low",
+   "surface": "Codebase/CMS",
+   "verify_check": "Ảnh nhóm hàng có alt là tên nhóm."
+  },
+  {
+   "title": "20 sản phẩm chưa có ảnh",
+   "severity": "Medium",
+   "description": "Cả 20 sản phẩm mẫu hiện 'Chưa có ảnh sản phẩm'.",
+   "recommendation": "Chụp ảnh thật trước khi công khai lại.",
+   "effort": "High",
+   "surface": "Codebase/CMS",
+   "verify_check": "Không còn trang sản phẩm thiếu ảnh."
+  }
+ ]
+}

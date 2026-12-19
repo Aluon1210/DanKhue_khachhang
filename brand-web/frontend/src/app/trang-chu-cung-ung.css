@@ -38,6 +38,23 @@
 }
 .home-supply .home-icon { flex: none; width: 22px; height: 22px; }
 
+.home-scroll-track {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1001;
+  height: 5px;
+  background: rgb(var(--brand-primary-rgb) / .1);
+  pointer-events: none;
+}
+/* Thanh tiến độ cuộn: dải xanh đậm sang xanh sáng, có quầng sáng để dễ thấy trên nền trắng. */
+.home-scroll-progress {
+  height: 100%;
+  background: linear-gradient(90deg, var(--brand-primary) 0%, #1d4ed8 55%, #38bdf8 100%);
+  box-shadow: 0 0 10px rgb(56 189 248 / .75), 0 2px 6px rgb(var(--brand-primary-rgb) / .45);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
 /* Màn hình đầu: nền xanh hải quân theo mẫu banner, mờ dần sang phải để lộ ảnh. Đổi màu banner tại hai biến dưới đây. */
 .home-supply :is(.home-hero, .home-benefits) { --banner-rgb: 0 49 102; --banner-deep-rgb: 2 34 74; }
 .home-supply .home-hero {
@@ -695,6 +712,7 @@
 .home-supply .home-section .home-product-copy h3 { flex: 1 0 auto; margin: 0 0 var(--dk-home-space-1); font-size: var(--dk-home-product-size); line-height: 1.45; text-wrap: wrap; }
 .home-supply .home-product-copy p { margin: 0 0 var(--dk-home-space-2); font-size: var(--dk-home-body-size); color: var(--home-body); line-height: var(--dk-home-leading); font-variant-numeric: tabular-nums; }
 /* Liên kết tên hàng phủ cả thẻ nên bấm vào ảnh cũng mở trang chi tiết; nút báo giá nằm trên lớp này. */
+.home-supply .home-product-prices { margin-bottom: var(--dk-home-space-2); }
 .home-supply .home-product-title-link { position: static; }
 .home-supply .home-product-title-link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
 .home-supply .home-product-title-link:focus-visible { outline: 0; }
@@ -819,21 +837,77 @@
   .home-article-copy { padding: var(--dk-home-space-2); }
 }
 
-/* Biểu mẫu: lời mời trên mảng xanh, các ô nhập trên nền trắng. */
-.home-supply .dk-consult { padding-block: 0 var(--home-section-gap); background: none; }
-.home-supply .dk-consult-inner { width: min(var(--dk-content-max), calc(100% - 2 * var(--dk-content-gutter))); border-radius: var(--dk-home-section-radius); background: var(--home-facets); backdrop-filter: none; }
-.home-supply .dk-consult .dk-consult-inner > :is(h2, p) { color: var(--brand-white); }
-.home-supply .dk-consult form { padding: var(--dk-home-space-4); border-radius: var(--home-card-radius); background: var(--home-card); }
+/* Dải tư vấn trên ảnh kho hàng. */
+.home-supply .dk-consult {
+  padding-block: clamp(32px, 4.5vw, 76px);
+  background-color: var(--home-navy);
+  background-image:
+    linear-gradient(90deg, rgb(7 19 44 / .84), rgb(7 19 44 / .66) 38%, rgb(7 19 44 / .18) 76%),
+    url("/trang-chu-kho-hang.webp");
+  background-position: center;
+  background-size: cover;
+  border-bottom: 1px solid rgb(var(--brand-white-rgb) / .18);
+}
+.home-supply .dk-consult-inner { display: grid; gap: var(--dk-home-space-3); }
+.home-supply .dk-consult .dk-consult-intro h2 {
+  color: var(--brand-white);
+  font-size: clamp(2rem, 3vw, 3.5rem);
+  line-height: 1.15;
+}
+.dk-consult-intro p { max-width: 42ch; margin: 12px 0 0; color: var(--dk-home-primary-light); line-height: 1.65; }
+.dk-consult-map {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--home-card-radius);
+  background: var(--home-card);
+}
+.dk-consult-map iframe { display: block; width: 100%; height: clamp(190px, 15vw, 240px); border: 0; }
+.dk-consult-map figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 12px;
+  padding: 6px 16px;
+  color: var(--home-body);
+  font-size: var(--dk-home-small-size);
+}
+.dk-consult-map figcaption span { flex: 1 1 210px; }
+.dk-consult-map a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--brand-primary); font-weight: 600; }
+.dk-consult-map a:hover { text-decoration: underline; }
+.dk-consult-map a svg { width: 16px; height: 16px; }
+.home-supply .dk-consult form {
+  padding: var(--dk-home-space-4);
+  border: 1px solid rgb(var(--brand-white-rgb) / .66);
+  border-radius: var(--home-card-radius);
+  background: rgb(var(--brand-white-rgb) / .78);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+@media (max-width: 1023px) {
+  .home-supply .dk-consult {
+    background-image:
+      linear-gradient(180deg, rgb(7 19 44 / .80), rgb(7 19 44 / .68) 25%, rgb(7 19 44 / .20) 62%),
+      url("/trang-chu-kho-hang.webp");
+  }
+}
 @media (min-width: 1024px) {
-  .home-supply .dk-consult-inner { display: grid; grid-template: auto 1fr / minmax(0, 4fr) minmax(0, 7fr); column-gap: var(--dk-home-space-5); padding: 40px; }
-  .home-supply .dk-consult-inner > h2 { align-self: end; padding-top: var(--dk-home-space-4); }
-  .home-supply .dk-consult form { grid-area: 1 / 2 / -1; }
+  .home-supply .dk-consult-inner {
+    grid-template: "intro intro" auto "map form" auto / minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--dk-home-space-4);
+  }
+  .dk-consult-intro { grid-area: intro; justify-self: center; text-align: center; }
+  .dk-consult-intro p { max-width: 64ch; margin-inline: auto; }
+  .dk-consult-map { grid-area: map; display: flex; flex-direction: column; }
+  .dk-consult-map iframe { flex: 1 1 auto; height: auto; min-height: 240px; }
+  .home-supply .dk-consult form { grid-area: form; display: flex; flex-direction: column; justify-content: center; }
 }
 .home-supply .dk-consult label { color: var(--home-body); font-weight: 500; }
 .home-supply .dk-consult input { min-height: var(--dk-home-control-height); border-color: var(--dk-home-muted); font-size: 16px; color: var(--home-body); }
 .home-supply .dk-consult input::placeholder { color: var(--home-muted); }
 .home-supply .dk-consult input:focus-visible { border-color: var(--home-blue); }
-.home-supply .dk-consult-note { display: block; margin: 12px 0 0; color: var(--home-muted); font-size: var(--dk-home-small-size); font-weight: 500; }
+.home-supply .dk-consult-note { display: block; margin: 12px 0 0; color: var(--home-body); font-size: var(--dk-home-small-size); font-weight: 500; }
 .home-supply p { text-wrap: pretty; }
 .home-supply :is(a, button, summary):focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 3px; }
 

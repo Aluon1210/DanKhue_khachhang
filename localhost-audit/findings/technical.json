@@ -1,0 +1,75 @@
+{
+ "name": "Technical SEO",
+ "score": 58,
+ "weight": 22,
+ "what_works": [
+  "robots.txt và sitemap.xml trả 200; trang không tồn tại trả đúng 404",
+  "Nội dung có sẵn trong HTML máy chủ, không phụ thuộc JavaScript",
+  "Không có liên kết nội bộ hỏng trong 59 URL đã thu thập"
+ ],
+ "findings": [
+  {
+   "title": "Chưa cố định tên miền chính thức (SITE_URL trống)",
+   "severity": "High",
+   "description": "Gửi Host: vi-du.test thì sitemap trả về http://vi-du.test/. Nginx cũng không chuyển X-Forwarded-Proto, nên khi TLS kết thúc ở nginx thì canonical và sitemap vẫn ghi http. Nguồn: brand-web/frontend/src/lib/dia-chi-goc.ts, brand-web/docker/nginx/default.conf.",
+   "recommendation": "Đặt SITE_URL=https://<tên miền thật> trên máy chủ thật trước khi mở cho Google; trang chủ cũng nên dùng diaChiGoc() thay vì tự đọc Host.",
+   "effort": "Low",
+   "surface": "Hosting/DNS",
+   "verify_check": "Gọi sitemap.xml với Host lạ: URL vẫn phải là tên miền chính thức."
+  },
+  {
+   "title": "Chỉ 1 trong 57 trang HTML có canonical",
+   "severity": "High",
+   "description": "Chỉ bài viết trong CSDL có canonical. Trang chủ, danh mục, sản phẩm, tư vấn đều thiếu; /bai-viet?q=... và ?chu-de=... cũng vào chỉ mục được với cùng một tiêu đề.",
+   "recommendation": "Thêm alternates.canonical cho mọi loại trang; đặt noindex cho kết quả tìm kiếm ?q=.",
+   "effort": "Low",
+   "surface": "Codebase/CMS",
+   "verify_check": "Mỗi trang có đúng một canonical tuyệt đối, không kèm tham số."
+  },
+  {
+   "title": "4 trang danh mục không có trong sitemap",
+   "severity": "High",
+   "description": "sitemap.ts chỉ liệt kê trang chủ, bài viết, tư vấn, sản phẩm (45 URL), không có /danh-muc/*.",
+   "recommendation": "Thêm các trang danh mục đang dùng vào sitemap.ts.",
+   "effort": "Low",
+   "surface": "Codebase/CMS",
+   "verify_check": "sitemap.xml chứa đủ /danh-muc/*."
+  },
+  {
+   "title": "Trang giao diện cũ /giao-dien-goc đang mở",
+   "severity": "Medium",
+   "description": "Trả 200, không có noindex, dùng cùng tiêu đề với trang chủ. Không có liên kết nội bộ trỏ tới.",
+   "recommendation": "Xóa route này hoặc đặt noindex.",
+   "effort": "Low",
+   "surface": "Codebase/CMS",
+   "verify_check": "/giao-dien-goc trả 404 hoặc có noindex."
+  },
+  {
+   "title": "Menu đi qua chuyển hướng tạm 307",
+   "severity": "Low",
+   "description": "/danh-muc/van-phong-pham được liên kết từ mọi trang nhưng chuyển 307 sang /danh-muc/van-phong-pham-tron-goi.",
+   "recommendation": "Trỏ thẳng liên kết tới URL cuối; dùng permanentRedirect cho chuyển hướng lâu dài.",
+   "effort": "Low",
+   "surface": "Codebase/CMS",
+   "verify_check": "Không còn liên kết nội bộ nào trả 3xx."
+  },
+  {
+   "title": "/quan-tri chỉ chặn bằng robots.txt",
+   "severity": "Low",
+   "description": "robots.txt chặn thu thập nhưng không ngăn URL bị hiện trong kết quả. Trang cũng dùng chung tiêu đề với trang chủ.",
+   "recommendation": "Thêm X-Robots-Tag: noindex cho /quan-tri; bỏ Disallow tương ứng để Google đọc được thẻ này.",
+   "effort": "Low",
+   "surface": "Codebase/CMS",
+   "verify_check": "Header X-Robots-Tag xuất hiện ở /quan-tri."
+  },
+  {
+   "title": "Thiếu header bảo mật",
+   "severity": "Low",
+   "description": "Phản hồi trang chủ không có CSP, X-Content-Type-Options, Referrer-Policy và còn lộ X-Powered-By.",
+   "recommendation": "Thêm header ở nginx và đặt poweredByHeader: false.",
+   "effort": "Low",
+   "surface": "Hosting/DNS",
+   "verify_check": "curl -I hiển thị các header mới."
+  }
+ ]
+}

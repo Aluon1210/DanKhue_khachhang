@@ -173,6 +173,13 @@ CREATE TABLE `posts` (
   CONSTRAINT `fk_posts_category` FOREIGN KEY (`category_id`) REFERENCES `post_categories` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 
+CREATE TABLE `article_views` (
+  `article_type` enum('post','guide') NOT NULL,
+  `article_slug` varchar(240) NOT NULL,
+  `view_count` bigint(20) unsigned NOT NULL DEFAULT 0,
+  PRIMARY KEY (`article_type`,`article_slug`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+
 CREATE TABLE `product_categories` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `parent_id` bigint(20) unsigned DEFAULT NULL,
@@ -422,6 +429,21 @@ CREATE TABLE `variant_attribute_definitions` (
   UNIQUE KEY `uq_variant_attribute_field_code` (`field_slug`,`code`),
   KEY `idx_variant_attribute_field` (`field_slug`,`is_active`,`sort_order`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE `post_revisions` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `post_id` bigint(20) unsigned NOT NULL,
+  `user_id` bigint(20) unsigned DEFAULT NULL,
+  `title` varchar(220) NOT NULL,
+  `excerpt` varchar(320) DEFAULT NULL,
+  `content` longtext NOT NULL,
+  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `idx_post_revisions_post` (`post_id`,`id`),
+  KEY `fk_post_revisions_user` (`user_id`),
+  CONSTRAINT `fk_post_revisions_post` FOREIGN KEY (`post_id`) REFERENCES `posts` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `fk_post_revisions_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 
 SET FOREIGN_KEY_CHECKS = @seed_previous_foreign_keys;
 
