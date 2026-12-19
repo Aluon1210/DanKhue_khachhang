@@ -1,17 +1,18 @@
 {
-  "exportedAt": "2026-12-15T01:24:16.386Z",
+  "exportedAt": "2026-12-19T10:47:06.785Z",
   "sourceVersion": "11.4.13-MariaDB-ubu2404",
   "schema": {
-    "article_views": "bb5610de76036eaa40d425e64025cc7932f946674dbce9b2ea20e59df1b734a6",
     "account_carts": "548128cc56abf5f507d82142dd2d37223ccbc2c83f2baf29f0844eb4957b1274",
     "api_rate_limits": "dff8b6bf60e989e6f5793f067e50bfaace9c10c97468ba24c011f77262d6ebd1",
     "api_tokens": "a6cf7a296c0219f911f584f7436774243847b532d3b59089f2e04ec70f922ee6",
-    "consultation_requests": "42dc8cfbe558790a6a9e4e17f8382fed3ef62826c1e14b3c71c2e35f6eed8c1c",
+    "article_views": "bb5610de76036eaa40d425e64025cc7932f946674dbce9b2ea20e59df1b734a6",
+    "consultation_requests": "647a4d8005b0dfb59725ba4f686e80c11417dade2e0eaa1a01012141e5c4dc8c",
     "homepage_banners": "649124b0dcafa30cc7edb42a4916007f46ef5cce678efb8def5ccef80ca7c408",
     "order_items": "d4e2c9ebddac70c002980e5815e9f1aa75bd232720aa20afcf6bc63729dcd966",
     "orders": "cfd174c3f7a0a98cb410f84fd5984ef9b9c6ed2490c6128430f8937aeb4a338e",
     "payments": "63f6d332fa57c19807dd9756cdceff912c0cbb935744607c73217805af9e4df0",
     "post_categories": "9df944fcd4081f5e834ca7933fac2b71ccee636f569d8a26037673bdef4f82bf",
+    "post_revisions": "24823f8d4b351189183ae95abad3a461ae34db30dfb50ed7e0e0368d1186af49",
     "post_tags": "053fa2892d0c19673947d471c9cebac04acf60cee348cfe0a5c6e097b207badd",
     "posts": "5a717305cfeb91d0b30bb65f2fc1d0026bcdfa794716b21c621b0d18d06089f1",
     "product_categories": "2dd21e86d98cb4a237f930c40e3cadaec5202fba1f322c724de7d8d7ed76b97a",
@@ -28,12 +29,11 @@
     "related_products": "ae17f9416d8082f4f0cedb5246a3506cbbd94cbd5900c85940a4a93e70681ed0",
     "tags": "2e68a6f2b16ed078b9f4badacef18e8b140f1f233ebe8befb8747e843722b9b6",
     "users": "0584d52915d20cb1d0e3a6b20f278bcd2dec507dd309bdd5b48b1e479f7bd64d",
-    "variant_attribute_definitions": "d5df3d8ab0c942fb9b0c22e5e8cdfa65192c0e58914aa5f88c04c2ca23ecb64c",
-    "post_revisions": "24823f8d4b351189183ae95abad3a461ae34db30dfb50ed7e0e0368d1186af49"
+    "variant_attribute_definitions": "d5df3d8ab0c942fb9b0c22e5e8cdfa65192c0e58914aa5f88c04c2ca23ecb64c"
   },
   "data": {
     "product_description_media": {
-      "count": 0,
+      "count": 4,
       "columns": [
         "id",
         "title",
@@ -44,10 +44,10 @@
       "orderBy": [
         "id"
       ],
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "sha256": "59642ccebe903b74d3c617325564e060f1c69f1ace2d3f20536c77db2a9416ef"
     },
     "product_categories": {
-      "count": 3,
+      "count": 35,
       "columns": [
         "id",
         "parent_id",
@@ -67,7 +67,7 @@
       "orderBy": [
         "id"
       ],
-      "sha256": "cfec0f60b8d46bfd964a87ad55fe28be69ffd6cde870d360f1e73994a7762c1e"
+      "sha256": "6aefb03b4c219233c50271f88772f51140076171c97ad72ca34b4342ede9e576"
     },
     "variant_attribute_definitions": {
       "count": 35,
@@ -106,7 +106,7 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "products": {
-      "count": 18,
+      "count": 38,
       "columns": [
         "id",
         "category_id",
@@ -147,10 +147,10 @@
       "orderBy": [
         "id"
       ],
-      "sha256": "a1ef93ac8b01a9da697471a18393f666fd9f16c41457536bfc2695226746d9ad"
+      "sha256": "2cba3c45dbd2ebb0d2b8114b19010dc2051ce23de2572396f0651352e78e4278"
     },
     "product_category_links": {
-      "count": 13,
+      "count": 18,
       "columns": [
         "product_id",
         "category_id"
@@ -159,7 +159,7 @@
         "product_id",
         "category_id"
       ],
-      "sha256": "81874643b7c5ae815e187a1cadb14d06dcc6a0caffddcea0e0a135d348f8c64a"
+      "sha256": "e9d4212c87849a75373f5a987dea9c24c4738cf7d0fb3a58e8fb775f2154d7b5"
     },
     "product_variants": {
       "count": 51,
@@ -280,7 +280,7 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "tags": {
-      "count": 0,
+      "count": 3,
       "columns": [
         "id",
         "name",
@@ -289,10 +289,10 @@
       "orderBy": [
         "id"
       ],
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "sha256": "93656a952806b5203433fa7c67833bff74b7df3d335ac81662ae7077f472eb53"
     },
     "posts": {
-      "count": 0,
+      "count": 1,
       "columns": [
         "id",
         "author_id",
@@ -314,10 +314,10 @@
       "orderBy": [
         "id"
       ],
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "sha256": "5856fed3159937f30979284ec03f13cb701a8568104020b54389aa4f3e2fc283"
     },
     "article_views": {
-      "count": 0,
+      "count": 3,
       "columns": [
         "article_type",
         "article_slug",
@@ -327,10 +327,10 @@
         "article_type",
         "article_slug"
       ],
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "sha256": "9f9029eed4d4617ede66b6eda238c90248fbc674b28d2ea89a0af70678b40627"
     },
     "post_tags": {
-      "count": 0,
+      "count": 3,
       "columns": [
         "post_id",
         "tag_id"
@@ -339,10 +339,30 @@
         "post_id",
         "tag_id"
       ],
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "sha256": "5d1f20be4a7b04ef0491e19d0ef6ccac8849fed9195527e5258964e75c64fc00"
     }
   },
   "assets": [
+    {
+      "route": "/api/anh-mo-ta/1",
+      "mimeType": "image/webp",
+      "sha256": "f88362a294e176ec514c444e9c138710cbc247f85ce2ba1ba05a4af706a165a5"
+    },
+    {
+      "route": "/api/anh-mo-ta/2",
+      "mimeType": "image/webp",
+      "sha256": "45d278b526996e5e450234c93d363225e45c3d52aa4c0916b493b251392f5565"
+    },
+    {
+      "route": "/api/anh-mo-ta/3",
+      "mimeType": "image/webp",
+      "sha256": "31a5eb34736295d11119efc71277feb75eee14ea880fd1141179172c7d6e1c37"
+    },
+    {
+      "route": "/api/anh-mo-ta/4",
+      "mimeType": "image/png",
+      "sha256": "ba86b8320e151bf057a37899005a898dfdb2587989499495f72df6bf022b08ea"
+    },
     {
       "route": "/api/anh-san-pham/1",
       "mimeType": "image/jpeg",

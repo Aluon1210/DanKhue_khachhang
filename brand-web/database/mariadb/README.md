@@ -9,9 +9,11 @@ docker compose up -d --build
 docker compose ps
 ```
 
-Với volume mới, Docker nạp duy nhất `001-khoi-tao-day-du.sql`, gồm schema và catalogue/banner hiện tại. Bản xuất ngày 15/12/2026 có 27 bảng. Xem [hướng dẫn VPS](../TRIEN-KHAI-VPS.md) và [manifest kiểm tra](./seeder-manifest.json).
+Với volume mới, Docker nạp duy nhất `001-khoi-tao-day-du.sql`, gồm schema và catalogue/banner hiện tại. Bản xuất ngày 19/12/2026 có 28 bảng. Xem [hướng dẫn VPS](../TRIEN-KHAI-VPS.md) và [manifest kiểm tra](./seeder-manifest.json).
 
-Các tệp SQL 002–019 và `nang-cap-co-so-cu.sql` được giữ làm migration/tư liệu cho cơ sở dữ liệu cũ. Không nạp chúng chồng lên bộ khởi tạo đầy đủ trên database mới. Với volume hiện hữu, chỉ áp dụng migration còn thiếu sau khi sao lưu; không xóa volume để chạy lại seeder.
+Với VPS đã có dữ liệu, dùng `024-nang-cap-vps-19-12-2026.sql` theo [hướng dẫn VPS](../TRIEN-KHAI-VPS.md#vps-đã-có-dữ-liệu).
+
+Các tệp SQL 002–023 và `nang-cap-co-so-cu.sql` được giữ làm migration/tư liệu cho cơ sở dữ liệu cũ. Không nạp chúng chồng lên bộ khởi tạo đầy đủ trên database mới. Với volume hiện hữu, chỉ áp dụng migration còn thiếu sau khi sao lưu; không xóa volume để chạy lại seeder.
 
 Các bản sao lưu cũ có thể chứa dữ liệu riêng tư; chúng không thuộc seeder website. Bộ khởi tạo hiện được kiểm tra trên MariaDB 11.4, không dùng làm bộ migration MySQL 8.4 khi chưa kiểm tra tương thích.
 
