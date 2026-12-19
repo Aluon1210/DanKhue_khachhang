@@ -25,3 +25,6 @@
 /brand-web/backend/public/uploads/
 /brand-web/database/sao-luu-laravel/
 /brand-web/database/mariadb/005-du-lieu-mau-admin.sql
+# Database dumps created during deployment; never commit local customer data.
+/brand-web/backups/
+/sao-luu-truoc-*.sql
