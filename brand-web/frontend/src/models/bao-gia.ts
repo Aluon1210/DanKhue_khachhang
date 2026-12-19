@@ -15,6 +15,27 @@ export type GiaTinhBaoGia = {
   lineTotal: number;
 };
 
+type GiaBienThe = { pricing_mode: string; price_vnd: number | null };
+type GiaSanPham = GiaBienThe & {
+  sale_price_vnd: number | null;
+  quote_base_price_vnd: number | null;
+  quote_tiers: BacBaoGia[];
+};
+
+// Giá riêng của biến thể được ưu tiên; không có thì theo giá khuyến mãi hoặc niêm yết của sản phẩm.
+// Giá nền của sản phẩm lưu theo hình thức cũ chỉ là giá tham khảo, chưa dùng để đặt hàng.
+export function giaTheoQuyCach(product: GiaSanPham, variant?: GiaBienThe | null) {
+  const productPrice = product.pricing_mode === "fixed" ? product.sale_price_vnd ?? product.price_vnd : null;
+  const price = (variant?.pricing_mode === "fixed" ? variant.price_vnd : null) ?? productPrice;
+  const basePrice = price ?? product.quote_base_price_vnd;
+  return {
+    basePrice,
+    confirmed: price !== null,
+    tiers: basePrice === null ? [] : product.quote_tiers.filter((tier) =>
+      tier.discount_type === "percent" || tier.discount_value < basePrice),
+  };
+}
+
 export function tinhDonGiaBaoGia(giaNen: number, soLuong: number, bacGia: BacBaoGia[]): Omit<GiaTinhBaoGia, "lineTotal"> {
   if (!Number.isSafeInteger(giaNen) || giaNen <= 0 || !Number.isSafeInteger(soLuong) || soLuong < 1 || soLuong > 999999) {
     throw new Error("Giá nền hoặc số lượng không hợp lệ.");
@@ -36,7 +57,7 @@ export function chuanHoaBacBaoGia(raw: string, giaNen: number | null): BacBaoGia
   }
   if (!Array.isArray(value)) throw new LoiBacBaoGia("Bảng giá theo số lượng không đúng định dạng.");
   if (value.length > 20) throw new LoiBacBaoGia("Mỗi sản phẩm được nhập tối đa 20 bậc giá.");
-  if (value.length > 0 && giaNen === null) throw new LoiBacBaoGia("Nhập giá nền trước khi cấu hình bậc giảm.");
+  if (value.length > 0 && giaNen === null) throw new LoiBacBaoGia("Nhập giá niêm yết trước khi cấu hình bậc giảm theo số lượng.");
 
   const tiers = value.map((row, index): BacBaoGia => {
     const label = `Bậc ${index + 1}`;
@@ -58,7 +79,7 @@ export function chuanHoaBacBaoGia(raw: string, giaNen: number | null): BacBaoGia
       throw new LoiBacBaoGia(`${label} cần mức giảm từ 0,01% đến 100%, tối đa hai chữ số thập phân.`);
     }
     if (discount_type === "amount" && (!Number.isSafeInteger(discount_value) || discount_value <= 0 || giaNen === null || discount_value >= giaNen)) {
-      throw new LoiBacBaoGia(`${label} cần mức giảm nguyên dương và nhỏ hơn giá nền.`);
+      throw new LoiBacBaoGia(`${label} cần mức giảm nguyên dương và nhỏ hơn giá bán.`);
     }
     return { quantity_from, quantity_to, discount_type, discount_value };
   }).sort((a, b) => a.quantity_from - b.quantity_from);

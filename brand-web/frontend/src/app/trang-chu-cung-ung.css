@@ -704,7 +704,8 @@
 /* Thẻ hàng: ảnh hiện trọn sản phẩm; tên ở đầu, giá và nút cùng nằm trên một đường. */
 .home-supply .u039-list { gap: var(--dk-home-space-2); }
 .home-supply .u039-row { border-color: var(--home-line); transition: border-color .18s ease; }
-.home-supply .u039-row:is(:hover, :focus-within) { border-color: var(--brand-primary); box-shadow: none; }
+.home-supply .u039-row:hover { border-color: var(--home-line); box-shadow: none; }
+.home-supply .u039-row:focus-within { border-color: var(--brand-primary); box-shadow: none; }
 /* Ảnh hàng có nền trắng; chế độ nhân màu giúp nền ảnh hòa vào ô màu. */
 .home-supply .home-product-image { background: var(--home-soft); }
 .home-supply .home-product-image img { padding: var(--dk-home-space-2); object-fit: contain; mix-blend-mode: multiply; }
@@ -721,10 +722,9 @@
 .home-supply .home-product .home-product-link--quote { width: 100%; min-height: 44px; white-space: normal; }
 .home-supply .home-product:hover .home-product-link--quote:not(:hover) { background: var(--brand-white); }
 @media (hover: hover) { .home-supply .home-product .home-product-link--quote:hover { transform: none; } }
-/* Số cột theo số mặt hàng thực có của tab, tránh một thẻ lẻ ở hàng cuối. */
+/* Năm cột giúp thẻ hàng đủ rộng; tab ngắn hơn dùng bốn cột. */
 @media (min-width: 1200px) {
-  .home-supply .u039-list { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .home-supply .u039-list:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .home-supply .u039-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .home-supply .u039-list:not(:has(> :nth-child(5))) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .home-supply .u039-list:not(:has(> :nth-child(5))) .home-product-image { aspect-ratio: 3 / 2; }
 }

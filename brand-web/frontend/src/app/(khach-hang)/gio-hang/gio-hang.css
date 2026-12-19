@@ -221,7 +221,8 @@
 
 /* Điều khiển chọn hàng và số lượng. */
 .cart-page .u433-row { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; position: relative; }
-.cart-page .u433-in { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+/* Trùng khít ô vẽ để vòng focus của trình duyệt/hệ điều hành không hiện lệch. */
+.cart-page .u433-in { position: absolute; width: 20px; height: 20px; margin: 0; border-radius: 6px; opacity: 0; pointer-events: none; }
 .cart-page .u433-cb {
   flex: none;
   width: 20px;
@@ -234,7 +235,7 @@
   color: var(--cart-paper);
   transition: border-color .2s, background-color .2s, transform .2s var(--cart-ease);
 }
-.checkout-product .u433-cb { margin-left: 2px; }
+.cart-page .checkout-product :is(.u433-in, .u433-cb) { margin-left: 2px; }
 .cart-page .u433-cb svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
 .cart-page .u433-cb path { stroke-dasharray: 22; stroke-dashoffset: 22; transition: stroke-dashoffset .12s var(--cart-ease); }
 .cart-page .u433-in:is(:checked, :indeterminate) + .u433-cb path { stroke-dashoffset: 0; transition: stroke-dashoffset .32s var(--cart-ease) .08s; }
@@ -242,7 +243,8 @@
 .cart-page .u433-row:active .u433-in:enabled + .u433-cb { transform: scale(.88); }
 .cart-page .u433-in:is(:checked, :indeterminate) + .u433-cb { background: var(--cart-blue); border-color: var(--cart-blue); }
 .cart-page .u433-in:disabled + .u433-cb { opacity: .55; }
-.cart-page .u433-in:focus-visible + .u433-cb { outline: 2px solid var(--cart-blue); outline-offset: 3px; }
+.cart-page .u433-in:focus-visible { outline: none; }
+.cart-page .u433-in:focus-visible + .u433-cb { outline: 2px solid color-mix(in srgb, var(--cart-blue) 55%, var(--cart-paper)); outline-offset: 2px; }
 .cart-page .u018-step {
   display: flex;
   justify-self: center;

@@ -18,8 +18,7 @@ type QuoteProps = {
   unit: string;
   variantName?: string;
   specs: string;
-  quoteBase: number | null;
-  fixedPrice: number | null;
+  basePrice: number | null;
   tiers: BacBaoGia[];
 };
 
@@ -43,7 +42,7 @@ function contactDetails(form: FormData) {
 }
 
 export default function ProductQuoteDialog({
-  ref, slug, productName, imageId, sku, unit, variantName, specs, quoteBase, fixedPrice, tiers,
+  ref, slug, productName, imageId, sku, unit, variantName, specs, basePrice, tiers,
 }: QuoteProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const form = useRef<HTMLFormElement>(null);
@@ -78,15 +77,14 @@ export default function ProductQuoteDialog({
 
   const quantity = Number(quantityText);
   const valid = validQuantity(quantity);
-  const activeTier = valid && quoteBase !== null
+  const activeTier = valid && basePrice !== null
     ? tiers.find((tier) => quantity >= tier.quantity_from && quantity <= tier.quantity_to)
     : undefined;
-  const nextTier = valid && quoteBase !== null ? tiers.find((tier) => tier.quantity_from > quantity) : undefined;
-  const unitBase = quoteBase ?? fixedPrice;
+  const nextTier = valid && basePrice !== null ? tiers.find((tier) => tier.quantity_from > quantity) : undefined;
   const productSpecs = specs.trim();
-  const estimate: GiaTinhBaoGia | null = valid && unitBase !== null
-    && unitBase <= Math.floor(Number.MAX_SAFE_INTEGER / quantity)
-    ? tinhGiaBaoGia(unitBase, quantity, quoteBase !== null ? tiers : [])
+  const estimate: GiaTinhBaoGia | null = valid && basePrice !== null
+    && basePrice <= Math.floor(Number.MAX_SAFE_INTEGER / quantity)
+    ? tinhGiaBaoGia(basePrice, quantity, tiers)
     : null;
 
   function discountLabel(tier: BacBaoGia) {
@@ -269,12 +267,12 @@ export default function ProductQuoteDialog({
                 <div className="product-quote-total"><dt>Tạm tính</dt><dd><bdi>{vnd(estimate.lineTotal)}</bdi></dd></div>
               </dl>
               <p>Giá tham khảo, chưa xác nhận thuế và giao nhận.</p>
-            </> : <p><strong>{unitBase === null ? "Chiết khấu theo số lượng" : "Cần xác nhận giá"}</strong>
-              {unitBase === null
+            </> : <p><strong>{basePrice === null ? "Chiết khấu theo số lượng" : "Cần xác nhận giá"}</strong>
+              {basePrice === null
                 ? "Nhập tổng số lượng cần đặt. Đan Khuê sẽ xác nhận giá sỉ và mức chiết khấu theo quy cách, số lượng."
                 : "Số lượng vượt giới hạn tính giá tự động. Bạn vẫn có thể gửi yêu cầu."}</p>}
           </div>}
-          {quoteBase !== null && tiers.length > 0 && <details className="product-quote-tier-details">
+          {basePrice !== null && tiers.length > 0 && <details className="product-quote-tier-details">
             <summary>Xem các bậc chiết khấu</summary>
             <table>
               <thead><tr><th scope="col">Số lượng ({unit})</th><th scope="col">Chiết khấu</th></tr></thead>

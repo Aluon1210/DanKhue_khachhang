@@ -51,8 +51,8 @@ export function VariantPanel({token,productId,products,reloadProducts}:{token:st
     <label>Sản phẩm<select required name="product_id" defaultValue={edit?.product_id??productId??parents[0]?.id}>{parents.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
     <label>Tên biến thể<input required name="name" maxLength={180} defaultValue={edit?.name}/></label><label>SKU biến thể<input name="sku" required maxLength={80} defaultValue={edit?.sku}/></label>
     <AttributeFields defs={defs} raw={edit?.attributes}/>
-    <label>Đơn vị<input name="unit" maxLength={50} defaultValue={edit?.unit??""}/></label><label>Hình thức giá<select name="pricing_mode" defaultValue={edit?.pricing_mode}><option value="quote">Báo giá</option><option value="fixed">Giá cố định</option></select></label>
-    <label>Giá cố định (₫)<input type="number" name="price_vnd" min="1" defaultValue={edit?.price_vnd??""}/></label><label>Tồn kho<select name="stock_status" defaultValue={edit?.stock_status}><option value="on_request">Theo yêu cầu</option><option value="in_stock">Còn hàng</option><option value="out_of_stock">Hết hàng</option></select></label>
+    <label>Đơn vị<input name="unit" maxLength={50} defaultValue={edit?.unit??""}/></label><label>Hình thức giá<select name="pricing_mode" defaultValue={edit?.pricing_mode}><option value="quote">Theo giá sản phẩm</option><option value="fixed">Giá riêng</option></select></label>
+    <label>Giá riêng (₫)<input type="number" name="price_vnd" min="1" defaultValue={edit?.price_vnd??""}/></label><label>Tồn kho<select name="stock_status" defaultValue={edit?.stock_status}><option value="on_request">Theo yêu cầu</option><option value="in_stock">Còn hàng</option><option value="out_of_stock">Hết hàng</option></select></label>
     <label>Trạng thái<select name="status" defaultValue={edit?.status}><option value="draft">Bản nháp</option><option value="published">Đã xuất bản</option><option value="archived">Lưu trữ</option></select></label>
     <button disabled={busy}>Lưu biến thể</button> <button type="button" onClick={()=>setEdit(undefined)}>Hủy</button></form>}</section>
 }

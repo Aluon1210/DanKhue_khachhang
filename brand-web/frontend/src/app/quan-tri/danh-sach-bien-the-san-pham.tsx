@@ -22,7 +22,7 @@ function ChiTietBienThe({ id, row, update }: { id: string; row: DongBienThe; upd
     <label>SKU biến thể<input value={row.sku} maxLength={80} onChange={event => update({ sku: event.target.value })}/></label>
     <label>Đơn vị tính<input value={row.unit} maxLength={50} onChange={event => update({ unit: event.target.value })}/></label>
     <label>Hình thức giá<select value={row.pricing_mode} onChange={event => update({ pricing_mode: event.target.value })}>
-      <option value="quote">Liên hệ báo giá</option><option value="fixed">Giá cố định</option>
+      <option value="quote">Theo giá sản phẩm</option><option value="fixed">Giá riêng</option>
     </select></label>
     {row.pricing_mode === "fixed" &&
       <label>Giá cố định (₫)<input value={row.price_vnd} type="number" min="1" step="1" onChange={event => update({ price_vnd: event.target.value })}/></label>}

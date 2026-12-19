@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useCart } from "@/app/gio-hang";
-import { tinhDonGiaBaoGia, tinhGiaBaoGia } from "@/models/bao-gia";
+import { giaTheoQuyCach, tinhDonGiaBaoGia, tinhGiaBaoGia } from "@/models/bao-gia";
 import type { SanPhamChiTiet } from "@/models/san-pham-chi-tiet";
 import BieuTuong from "./product-icon";
 import ProductQuoteDialog, { type ProductQuoteHandle } from "./product-quote-dialog";
@@ -59,28 +59,23 @@ export default function ChiTietSanPham({ product, children }: { product: SanPham
   const [imageExpanded, setImageExpanded] = useState(false);
   const [notice, setNotice] = useState("");
   const variant = product.variants.find((item) => item.id === variantId);
-  const pricingMode = variant?.pricing_mode ?? product.pricing_mode;
+  const { basePrice, confirmed, tiers } = giaTheoQuyCach(product, variant);
   const unit = variant?.unit || product.unit || "đơn vị";
   const sku = variant?.sku ?? product.sku;
   const stock = variant?.stock_status ?? product.stock_status;
   const quantity = Number(quantityInput);
   const validQuantity = Number.isSafeInteger(quantity) && quantity >= 1 && quantity <= 999999;
-  const quoteBase = pricingMode === "quote" && product.pricing_mode === "quote" ? product.quote_base_price_vnd : null;
-  const quotePrice = quoteBase && validQuantity && quoteBase <= Math.floor(Number.MAX_SAFE_INTEGER / quantity)
-    ? tinhGiaBaoGia(quoteBase, quantity, product.quote_tiers)
+  const price = basePrice !== null && validQuantity && basePrice <= Math.floor(Number.MAX_SAFE_INTEGER / quantity)
+    ? tinhGiaBaoGia(basePrice, quantity, tiers)
     : null;
-  const fixedPrice = pricingMode === "fixed" ? variant?.price_vnd ?? product.sale_price_vnd ?? product.price_vnd : null;
-  const hasDisplayedPrice = pricingMode === "fixed" ? fixedPrice !== null : quotePrice !== null;
-  const displayedPrice = pricingMode === "fixed"
-    ? fixedPrice !== null ? displayMoney(fixedPrice) : "Giá cần được xác nhận"
-    : quotePrice ? displayMoney(quotePrice.unitPrice) : "Liên hệ báo giá";
+  // Khi số lượng chưa hợp lệ vẫn hiển thị giá bán lẻ đã xác nhận.
+  const unitPrice = price?.unitPrice ?? (confirmed ? basePrice : null);
+  const displayedPrice = unitPrice !== null ? displayMoney(unitPrice) : "Liên hệ báo giá";
   const specs = specRows(product);
   const activeQuoteTier = validQuantity
-    ? product.quote_tiers.find((tier) => quantity >= tier.quantity_from && quantity <= tier.quantity_to)
+    ? tiers.find((tier) => quantity >= tier.quantity_from && quantity <= tier.quantity_to)
     : undefined;
   const activePhoto = product.images[activeImage];
-  const unitPrice = fixedPrice ?? quotePrice?.unitPrice;
-  const total = validQuantity && unitPrice !== undefined ? unitPrice * quantity : null;
   const quickSpecs = [
     ...(variant?.attributes ?? []),
     ...specs,
@@ -95,7 +90,7 @@ export default function ChiTietSanPham({ product, children }: { product: SanPham
   const tabs = [
     { id: "description", label: "Mô tả sản phẩm" },
     { id: "specs", label: "Thông số kỹ thuật" },
-    ...(pricingMode === "quote" && quoteBase ? [{ id: "pricing", label: "Bảng giá theo số lượng" }] : []),
+    ...(basePrice !== null && tiers.length ? [{ id: "pricing", label: "Bảng giá theo số lượng" }] : []),
     { id: "reviews", label: "Đánh giá & bình luận" },
   ];
   const visibleTab = tabs.some((tab) => tab.id === activeTab) ? activeTab : tabs[0].id;
@@ -111,11 +106,6 @@ export default function ChiTietSanPham({ product, children }: { product: SanPham
   // Giỏ hàng gom nhu cầu báo giá, giữ riêng từng quy cách và số lượng đã chọn.
   function addToCart() {
     setCartError("");
-    if (pricingMode === "fixed" && unitPrice === undefined) {
-      setCartFeedback(null);
-      setCartError("Sản phẩm chưa có giá bán được xác nhận. Vui lòng yêu cầu báo giá.");
-      return;
-    }
     try {
       addCart({
         id: `san-pham/${product.id}${variant ? `/bien-the/${variant.id}` : ""}`,
@@ -124,7 +114,7 @@ export default function ChiTietSanPham({ product, children }: { product: SanPham
         image: product.images[0] ? `/api/anh-san-pham/${product.images[0].id}` : "/nhom-dung-cu-van-phong.png",
         sku,
         unit,
-        ...(pricingMode === "fixed" && unitPrice !== undefined ? { unitPrice } : {}),
+        ...(confirmed && basePrice !== null ? { basePrice, priceTiers: tiers } : {}),
         ...(variant ? { variantName: variant.name } : {}),
       }, quantity);
       const target = document.body;
@@ -207,12 +197,12 @@ export default function ChiTietSanPham({ product, children }: { product: SanPham
         </div>}
 
         <div className="product-order-line">
-          <div className={`product-price-panel${hasDisplayedPrice ? " has-price" : ""}`}>
+          <div className={`product-price-panel${unitPrice !== null ? " has-price" : ""}`}>
             <div className="product-price-readout" aria-live="polite" aria-atomic="true">
-              <div className="product-price-value">{displayedPrice}{hasDisplayedPrice && <span> / {unit}</span>}</div>
-              <span>{hasDisplayedPrice ? pricingMode === "quote" ? "Đơn giá tham khảo" : "Đơn giá sản phẩm" : "Xác nhận giá theo quy cách và số lượng"}</span>
+              <div className="product-price-value">{displayedPrice}{unitPrice !== null && <span> / {unit}</span>}</div>
+              <span>{unitPrice !== null ? confirmed ? activeQuoteTier ? `Đơn giá sỉ · ${quoteTierLabel(activeQuoteTier)}` : "Đơn giá sản phẩm" : "Đơn giá tham khảo" : "Xác nhận giá theo quy cách và số lượng"}</span>
             </div>
-            {!hasDisplayedPrice && <a className="product-price-phone" href={quotePhone.href}><BieuTuong name="phone"/>Gọi {quotePhone.display}</a>}
+            {unitPrice === null && <a className="product-price-phone" href={quotePhone.href}><BieuTuong name="phone"/>Gọi {quotePhone.display}</a>}
           </div>
           <div className="product-quantity-control">
             <label htmlFor="product-quote-quantity">Số lượng{unit !== "đơn vị" && <span> ({unit})</span>}</label>
@@ -224,7 +214,7 @@ export default function ChiTietSanPham({ product, children }: { product: SanPham
           </div>
         </div>
         {!validQuantity && <p id="product-quantity-error" className="product-quote-error" role="alert">Nhập số lượng nguyên từ 1 đến 999.999.</p>}
-        {total !== null && Number.isSafeInteger(total) && <p className="product-subtotal"><span>Tạm tính · {money.format(quantity)} {unit}</span><strong>{displayMoney(total)}</strong></p>}
+        {price && <p className="product-subtotal"><span>Tạm tính · {money.format(quantity)} {unit}</span><strong>{displayMoney(price.lineTotal)}</strong></p>}
 
         <div className="product-detail-actions">
           <button type="button" className="button product-primary-action" onClick={openQuote}><BieuTuong name="quote"/>Yêu cầu báo giá sỉ</button>
@@ -278,13 +268,13 @@ export default function ChiTietSanPham({ product, children }: { product: SanPham
           <h2>Thông số kỹ thuật</h2>
           <div className="product-specification"><dl>{fullSpecs.map((row) => <div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>)}</dl></div>
         </section>
-        {pricingMode === "quote" && quoteBase !== null && <section className="product-info-panel product-discount-tiers" id="product-panel-pricing" role="tabpanel" aria-labelledby="product-tab-pricing" tabIndex={0} hidden={visibleTab !== "pricing"}>
+        {basePrice !== null && tiers.length > 0 && <section className="product-info-panel product-discount-tiers" id="product-panel-pricing" role="tabpanel" aria-labelledby="product-tab-pricing" tabIndex={0} hidden={visibleTab !== "pricing"}>
             <h2 id="product-quote-tiers-heading">Bảng giá theo số lượng</h2>
             <div className="product-quote-tier-table-wrap"><table>
               <thead><tr><th scope="col">Số lượng</th><th scope="col">Mức giảm</th><th scope="col">Đơn giá</th></tr></thead>
               <tbody>
-                {product.quote_tiers.map((tier) => {
-                  const tierPrice = tinhDonGiaBaoGia(quoteBase, tier.quantity_from, product.quote_tiers);
+                {tiers.map((tier) => {
+                  const tierPrice = tinhDonGiaBaoGia(basePrice, tier.quantity_from, tiers);
                   return <tr className={activeQuoteTier === tier ? "is-current" : undefined} key={`${tier.quantity_from}-${tier.quantity_to}`}>
                     <th scope="row">{money.format(tier.quantity_from)}–{money.format(tier.quantity_to)} {unit}</th>
                     <td>{quoteTierLabel(tier)}</td>
@@ -292,9 +282,9 @@ export default function ChiTietSanPham({ product, children }: { product: SanPham
                   </tr>;
                 })}
                 <tr className={!activeQuoteTier && validQuantity ? "is-current" : undefined}>
-                  <th scope="row">{product.quote_tiers.length ? "Ngoài các bậc trên" : "Mọi số lượng"}</th>
+                  <th scope="row">Ngoài các bậc trên</th>
                   <td>Không giảm</td>
-                  <td>{displayMoney(quoteBase)} / {unit}</td>
+                  <td>{displayMoney(basePrice)} / {unit}</td>
                 </tr>
               </tbody>
             </table></div>
@@ -337,9 +327,8 @@ export default function ChiTietSanPham({ product, children }: { product: SanPham
       unit={unit}
       variantName={variant?.name}
       specs={variant ? quickSpecs.map(({label, value}) => `${label}: ${value}`).join("\n") : product.catalog_attributes || ""}
-      quoteBase={quoteBase}
-      fixedPrice={fixedPrice}
-      tiers={product.quote_tiers}
+      basePrice={basePrice}
+      tiers={tiers}
     />
   </>;
 }

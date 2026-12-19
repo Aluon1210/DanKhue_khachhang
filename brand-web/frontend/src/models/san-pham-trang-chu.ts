@@ -1,5 +1,7 @@
 import type { RowDataPacket } from "mysql2";
 import { db } from "@/lib/co-so-du-lieu";
+import { layBacBaoGia } from "./bac-bao-gia";
+import type { BacBaoGia } from "./bao-gia";
 
 export type SanPhamTrangChu = {
   id: number;
@@ -11,6 +13,7 @@ export type SanPhamTrangChu = {
   price_vnd: number | null;
   list_price_vnd: number | null;
   sale_price_vnd: number | null;
+  quote_tiers: BacBaoGia[];
   unit: string | null;
   image_id: number | null;
 };
@@ -61,6 +64,7 @@ export async function laySanPhamTrangChu(categoryIds: number[]): Promise<SanPham
     LIMIT 12
   `, [categoryIds, categoryIds]);
 
+  const tiers = await layBacBaoGia(rows.map((row) => Number(row.id)));
   return rows.map((row) => {
     const price = row.price_vnd === null ? null : Number(row.price_vnd);
     const listPrice = row.list_price_vnd === null ? null : Number(row.list_price_vnd);
@@ -79,6 +83,7 @@ export async function laySanPhamTrangChu(categoryIds: number[]): Promise<SanPham
       price_vnd: price,
       list_price_vnd: listPrice,
       sale_price_vnd: salePrice,
+      quote_tiers: tiers.get(Number(row.id)) ?? [],
       unit: row.unit,
       image_id: row.image_id === null ? null : Number(row.image_id),
     };

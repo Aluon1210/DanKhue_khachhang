@@ -9,10 +9,11 @@ import { db } from "@/lib/co-so-du-lieu";
 import { deleteContent, getContent, listCategories, listContent, listVariants, getVariant, saveVariant, deleteVariant, type Resource } from "@/models/admin-content";
 import { categoryTree } from "@/models/cay-danh-muc";
 import { listPostCategories } from "@/models/danh-muc-bai-viet";
+import type { BacBaoGia } from "@/models/bao-gia";
 
 type Account = { id: number; name: string; email: string; phone: string | null; address: string | null; role: string; created_at: string };
 type AdminUser = { id: number; role: string };
-type CartItem = { id: string; name: string; href: string; image: string; quantity: number; variantName?: string; sku?: string; unit?: string; unitPrice?: number };
+type CartItem = { id: string; name: string; href: string; image: string; quantity: number; variantName?: string; sku?: string; unit?: string; unitPrice?: number; basePrice?: number; priceTiers?: BacBaoGia[] };
 type AdminListItem = { id: number; title: string; slug: string; status: string; excerpt?: string | null; view_count?: number | string; published_at: string | null; sku?: string; pricing_mode?: string; price_vnd?: number | null; sale_price_vnd?: number | null; updated_at: string };
 const digest = (value: string) => createHash("sha256").update(value).digest("hex");
 const plain = <T,>(value: unknown): T => JSON.parse(JSON.stringify(value)) as T;

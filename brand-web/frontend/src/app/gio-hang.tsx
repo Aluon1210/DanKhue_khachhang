@@ -8,6 +8,7 @@ import { CartCheck, QuantityStepper } from "./dieu-khien-gio-hang";
 import { KienHangGioHang } from "./kien-hang-gio-hang";
 import { loadAccountCart, saveAccountCart } from "./actions";
 import { ACCOUNT_TOKEN_CHANGE, ACCOUNT_TOKEN_KEY } from "./phien-tai-khoan";
+import { tinhDonGiaBaoGia, type BacBaoGia } from "@/models/bao-gia";
 
 export type CartItem = {
   id:string;
@@ -18,7 +19,10 @@ export type CartItem = {
   variantName?:string;
   sku?:string;
   unit?:string;
+  // Đơn giá ở số lượng hiện tại, tính lại từ giá bán và các bậc giảm mỗi khi số lượng thay đổi.
   unitPrice?:number;
+  basePrice?:number;
+  priceTiers?:BacBaoGia[];
 };
 const KEY = "dan-khue-cart";
 // Đọc danh sách hiện tại để các lần thêm từ nhiều trang không ghi đè lẫn nhau.
@@ -33,6 +37,10 @@ function readCart():CartItem[] {
   return value.filter((item):item is CartItem => item && typeof item === "object" && typeof item.id === "string"
     && typeof item.name === "string" && typeof item.href === "string" && typeof item.image === "string"
     && Number.isSafeInteger(item.quantity) && item.quantity >= 1 && item.quantity <= 999999);
+}
+function withQuantityPrice(item: CartItem): CartItem {
+  if (!Number.isSafeInteger(item.basePrice) || (item.basePrice ?? 0) <= 0 || !Array.isArray(item.priceTiers)) return item;
+  return { ...item, unitPrice: tinhDonGiaBaoGia(item.basePrice!, item.quantity, item.priceTiers).unitPrice };
 }
 function mergeWithAccountCart(local: CartItem[], account: CartItem[]) {
   const serverIds = new Set(account.map((item) => item.id));
@@ -74,7 +82,8 @@ export function useCart() {
       window.removeEventListener(ACCOUNT_TOKEN_CHANGE, syncAccountCart);
     };
   }, []);
-  function persist(next:CartItem[]) {
+  function persist(items:CartItem[]) {
+    const next = items.map(withQuantityPrice);
     try {
       localStorage.setItem(KEY, JSON.stringify(next));
       setItems(next);
@@ -89,7 +98,7 @@ export function useCart() {
     const current = readCart();
     const found = current.find(x=>x.id===item.id);
     if (found && found.quantity + quantity > 999999) throw new Error("Tổng số lượng trong giỏ không được vượt quá 999.999.");
-    persist(found ? current.map(x=>x.id===item.id ? {...x,...item,quantity:x.quantity+quantity}:x) : [...current,{...item,quantity}]);
+    persist(found ? current.map(x=>x.id===item.id ? {...item,quantity:x.quantity+quantity}:x) : [...current,{...item,quantity}]);
   }
   function remove(id:string) { persist(readCart().filter(item=>item.id!==id)); }
   function updateQuantity(id:string, quantity:number) {

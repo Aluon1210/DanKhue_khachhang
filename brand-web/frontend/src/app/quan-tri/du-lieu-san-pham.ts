@@ -190,21 +190,21 @@ async function persistProduct(token:string,id:number|null,form:FormData) {
   const categoryIds=[...new Set(form.getAll("categories").map(Number))];
   if(categoryIds.some(value=>!Number.isSafeInteger(value)||value<1)) throw new LoiLuuSanPham("Danh mục sản phẩm không hợp lệ.");
   const primary=Number(data.primary_category);
-  const base=normalize("products",{...data,category_id:String(categoryIds.includes(primary)?primary:categoryIds[0]??"")});
+  // Có giá niêm yết thì bán theo giá đó; để trống cả hai giá thì sản phẩm hiển thị Liên hệ báo giá.
+  const pricing_mode=data.price_vnd?.trim()||data.sale_price_vnd?.trim()?"fixed":"quote";
+  const base=normalize("products",{...data,pricing_mode,category_id:String(categoryIds.includes(primary)?primary:categoryIds[0]??"")});
   function optional(key:string,max:number) {
     const value=data[key]?.trim()||null;
     if(value && value.length>max) throw new LoiLuuSanPham("Nội dung vượt giới hạn độ dài.");
     return value;
   }
   const quantity=data.stock_quantity?.trim() ? Number(data.stock_quantity) : null;
-  const quoteBase=data.quote_base_price_vnd?.trim()?Number(data.quote_base_price_vnd):null;
-  if(quoteBase!==null&&(!Number.isSafeInteger(quoteBase)||quoteBase<=0))throw new LoiBacBaoGia("Giá nền báo giá phải là số nguyên dương hợp lệ.");
-  const quoteTiers=chuanHoaBacBaoGia(data.quote_tiers??"[]",data.pricing_mode==="quote"?quoteBase:null);
+  const quoteTiers=chuanHoaBacBaoGia(data.quote_tiers??"[]",(base.sale_price_vnd??base.price_vnd??null) as number|null);
   if(data.variant_field_slug && !isSector(data.variant_field_slug))throw new LoiLuuSanPham("Lĩnh vực sản phẩm không hợp lệ.");
   if(quantity!==null && (!Number.isSafeInteger(quantity)||quantity<0||quantity>4294967295)) throw new LoiLuuSanPham("Số lượng tồn kho không hợp lệ.");
   if(!["variable","simple"].includes(data.product_type)) throw new LoiLuuSanPham("Loại sản phẩm không hợp lệ.");
   const catalogAttributes = form.has("catalog_attributes") ? { catalog_attributes: optional("catalog_attributes",10000) } : {};
-  const values={...base,...catalogAttributes,quote_base_price_vnd:data.pricing_mode==="quote"?quoteBase:null,brand_name:optional("brand_name",160),tag_names:optional("tag_names",500),seo_title:optional("seo_title",70),meta_description:optional("meta_description",160),gtin:optional("gtin",32),shipping_note:optional("shipping_note",500), stock_quantity:quantity, sold_individually:Number(data.sold_individually==="on"),is_featured:Number(data.is_featured==="on"),product_type:data.product_type,updated_by:user};
+  const values={...base,...catalogAttributes,quote_base_price_vnd:null,brand_name:optional("brand_name",160),tag_names:optional("tag_names",500),seo_title:optional("seo_title",70),meta_description:optional("meta_description",160),gtin:optional("gtin",32),shipping_note:optional("shipping_note",500), stock_quantity:quantity, sold_individually:Number(data.sold_individually==="on"),is_featured:Number(data.is_featured==="on"),product_type:data.product_type,updated_by:user};
   const uploads=form.getAll("gallery").filter((x):x is File=>typeof x!=="string" && x.size>0);
   const cover=form.get("cover");
   const files=typeof cover!=="string" && cover?.size ? [cover,...uploads]:uploads;

@@ -80,6 +80,7 @@
   .sp-admin .sp-box :is(input:not([type=checkbox]),select,textarea) { min-height: 44px; }
 }
 .sp-admin .sp-quote-pricing{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.sp-admin .sp-quote-pricing>h3{font-size:1rem;margin:0 0 4px}
 .sp-admin .sp-quote-pricing>p{font-size:.9375rem;line-height:1.6;color:var(--muted);max-width:70ch}
 .sp-admin .sp-quote-tiers{max-width:760px;overflow-x:auto}
 .sp-admin .sp-quote-tiers table{width:100%;min-width:590px;margin:12px 0}

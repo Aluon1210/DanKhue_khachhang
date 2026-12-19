@@ -8,6 +8,7 @@ import BoLocDanhMuc, { type SanPhamNhom } from "@/app/bo-loc-danh-muc";
 import { categoryTree } from "@/models/cay-danh-muc";
 import { laySanPhamTheoDanhMuc } from "@/models/san-pham-trang-chu";
 import { laySanPhamChiTiet, type SanPhamChiTiet } from "@/models/san-pham-chi-tiet";
+import { giaTheoQuyCach } from "@/models/bao-gia";
 import "@/app/danh-muc.css";
 
 export const dynamic = "force-dynamic";
@@ -25,10 +26,9 @@ async function loadCategory(slug:string) {
 // Dùng quy cách mặc định và cùng mã giỏ hàng với trang chi tiết để không tạo dòng trùng.
 function sanPhamChoNhom(product: SanPhamChiTiet): SanPhamNhom {
   const variant = product.variants.find((item) => item.is_default) ?? product.variants[0];
-  const pricingMode = variant?.pricing_mode ?? product.pricing_mode;
   const unit = variant?.unit || product.unit || "đơn vị";
   const sku = variant?.sku ?? product.sku;
-  const fixedPrice = pricingMode === "fixed" ? variant?.price_vnd ?? product.sale_price_vnd ?? product.price_vnd : null;
+  const { basePrice, confirmed, tiers } = giaTheoQuyCach(product, variant);
   return {
     slug: product.slug,
     description: product.short_description?.replace(/<[^>]+>/g, " ").replace(/&nbsp;/gi, " ").trim() || null,
@@ -39,17 +39,15 @@ function sanPhamChoNhom(product: SanPhamChiTiet): SanPhamNhom {
       image: product.images[0] ? `/api/anh-san-pham/${product.images[0].id}` : "/nhom-dung-cu-van-phong.png",
       sku,
       unit,
-      ...(fixedPrice !== null ? { unitPrice: fixedPrice } : {}),
+      ...(confirmed && basePrice !== null ? { basePrice, priceTiers: tiers } : {}),
       ...(variant ? { variantName: variant.name } : {}),
     },
     imageId: product.images[0]?.id,
     sku,
     unit,
     specs: variant?.attributes.map(({ label, value }) => `${label}: ${value}`).join("\n") || product.catalog_attributes || "",
-    quoteBase: pricingMode === "quote" && product.pricing_mode === "quote" ? product.quote_base_price_vnd : null,
-    fixedPrice,
-    tiers: product.quote_tiers,
-    canAddToCart: pricingMode === "quote" || fixedPrice !== null,
+    basePrice,
+    tiers,
   };
 }
 

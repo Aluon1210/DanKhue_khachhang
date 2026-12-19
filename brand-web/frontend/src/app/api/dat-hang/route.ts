@@ -6,6 +6,8 @@ import { db } from "@/lib/co-so-du-lieu";
 import { guiThongBaoEmail } from "@/lib/thong-bao-email";
 import { guiThongBaoZalo } from "@/lib/thong-bao-zalo";
 import { soanThongBao } from "@/lib/noi-dung-thong-bao";
+import { layBacBaoGia } from "@/models/bac-bao-gia";
+import { giaTheoQuyCach, tinhDonGiaBaoGia } from "@/models/bao-gia";
 
 type CartInput = {
   id:string;
@@ -73,6 +75,7 @@ export async function POST(request:Request) {
         [orderCode,account?.id ?? null,companyName||contactName,contactName,phone,email||account?.email||null,address,note||null,subtotal,subtotal],
       );
       const orderId=orderResult.insertId;
+      const tiers=await layBacBaoGia([...new Set(items.map((item)=>Number(item.id.split("/")[1])))]);
 
       for (const item of items) {
         // Chốt quy cách và giá từ danh mục để tổng đơn luôn khớp các dòng lịch sử.
@@ -80,14 +83,22 @@ export async function POST(request:Request) {
         const [products] = await connection.execute<RowDataPacket[]>(
           `SELECT p.name,v.name AS variant_name,COALESCE(v.sku,p.sku) AS sku,
                   COALESCE(NULLIF(v.unit,''),p.unit) AS unit,
-                  COALESCE(v.price_vnd,p.sale_price_vnd,p.price_vnd) AS price
+                  p.pricing_mode,p.price_vnd,p.sale_price_vnd,
+                  v.pricing_mode AS variant_mode,v.price_vnd AS variant_price
            FROM products p LEFT JOIN product_variants v ON v.product_id=p.id AND v.id=? AND v.status='published'
-           WHERE p.id=? AND p.status='published' AND (? IS NULL OR v.id IS NOT NULL)
-             AND IF(v.id IS NULL,p.pricing_mode='fixed',v.pricing_mode='fixed')`,
+           WHERE p.id=? AND p.status='published' AND (? IS NULL OR v.id IS NOT NULL)`,
           [variantId ?? null, productId, variantId ?? null],
         );
         const product = products[0];
-        if (!product || Number(product.price) !== item.unitPrice) {
+        const price = product && giaTheoQuyCach({
+          pricing_mode: product.pricing_mode,
+          price_vnd: product.price_vnd,
+          sale_price_vnd: product.sale_price_vnd,
+          quote_base_price_vnd: null,
+          quote_tiers: tiers.get(Number(productId)) ?? [],
+        }, product.variant_mode ? { pricing_mode: product.variant_mode, price_vnd: product.variant_price } : null);
+        if (!price || price.basePrice === null
+          || tinhDonGiaBaoGia(price.basePrice, item.quantity, price.tiers).unitPrice !== item.unitPrice) {
           await connection.rollback();
           return NextResponse.json({error:"Sản phẩm hoặc giá đã thay đổi. Vui lòng kiểm tra lại giỏ hàng."},{status:409});
         }

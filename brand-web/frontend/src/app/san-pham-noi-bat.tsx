@@ -121,9 +121,8 @@ export default function SanPhamNoiBat({ tabs }: { tabs: DanhMuc[] }) {
           sku={quoteProduct.sku}
           unit={quoteProduct.unit || "đơn vị"}
           specs={quoteProduct.short_description || ""}
-          quoteBase={null}
-          fixedPrice={quoteProduct.pricing_mode === "fixed" ? quoteProduct.price_vnd : null}
-          tiers={[]}
+          basePrice={quoteProduct.price_vnd}
+          tiers={quoteProduct.quote_tiers}
         />
       </div>}
     </div>

@@ -144,7 +144,7 @@ export async function laySanPhamChiTiet(slug: string): Promise<SanPhamChiTiet | 
     quantity_to: Number(tier.quantity_to),
     discount_type: tier.discount_type,
     discount_value: Number(tier.discount_value),
-  }))), row.pricing_mode === "quote" ? quoteBase : null);
+  }))), row.pricing_mode === "quote" ? quoteBase : optionalPrice(row.public_sale_price_vnd ?? row.public_price_vnd));
   const [variantRows] = await db.execute<RowDataPacket[]>(`
     SELECT id,name,sku,unit,pricing_mode,CAST(price_vnd AS CHAR) price_vnd,stock_status,is_default,attributes,sort_order
     FROM product_variants

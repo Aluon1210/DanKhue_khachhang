@@ -18,10 +18,8 @@ export type SanPhamNhom = {
   sku: string;
   unit: string;
   specs: string;
-  quoteBase: number | null;
-  fixedPrice: number | null;
+  basePrice: number | null;
   tiers: BacBaoGia[];
-  canAddToCart: boolean;
 };
 
 const tien = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 0 });
@@ -58,7 +56,7 @@ export default function BoLocDanhMuc({ field, products, nhomCon }: {
     ...products.filter((product) => product.slug in nhomCon).map((product) => ({
       id: `san-pham-${product.slug}`, name: product.cartItem.name,
       image: product.imageId ? `/api/anh-san-pham/${product.imageId}` : null, description: product.description,
-      slug: product.slug, filter: nhomCon[product.slug], price: product.fixedPrice, unit: product.unit,
+      slug: product.slug, filter: nhomCon[product.slug], price: product.cartItem.basePrice ?? null, unit: product.unit,
     })),
   ];
   const filters = ["Tất cả", ...new Set(items.map((item) => item.filter))];
@@ -75,17 +73,14 @@ export default function BoLocDanhMuc({ field, products, nhomCon }: {
 
   function addToCart(product: SanPhamNhom) {
     cartButton.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    let message = "Sản phẩm chưa có giá bán được xác nhận. Vui lòng chọn Báo giá nhanh.";
-    let ok = false;
-    if (product.canAddToCart) {
-      try {
-        addCart(product.cartItem);
-        const { name, variantName } = product.cartItem;
-        message = `Đã thêm ${name}${variantName ? ` (${variantName})` : ""} vào giỏ hàng`;
-        ok = true;
-      } catch (error) {
-        message = error instanceof Error ? error.message : "Chưa lưu được giỏ hàng. Vui lòng thử lại.";
-      }
+    const { name, variantName } = product.cartItem;
+    let message = `Đã thêm ${name}${variantName ? ` (${variantName})` : ""} vào giỏ hàng`;
+    let ok = true;
+    try {
+      addCart(product.cartItem);
+    } catch (error) {
+      message = error instanceof Error ? error.message : "Chưa lưu được giỏ hàng. Vui lòng thử lại.";
+      ok = false;
     }
     setCartFeedback((current) => ({ message, ok, version: (current?.version ?? 0) + 1 }));
   }
@@ -168,8 +163,7 @@ export default function BoLocDanhMuc({ field, products, nhomCon }: {
         unit={quoteProduct.unit}
         variantName={quoteProduct.cartItem.variantName}
         specs={quoteProduct.specs}
-        quoteBase={quoteProduct.quoteBase}
-        fixedPrice={quoteProduct.fixedPrice}
+        basePrice={quoteProduct.basePrice}
         tiers={quoteProduct.tiers}
       />
     </div>}
