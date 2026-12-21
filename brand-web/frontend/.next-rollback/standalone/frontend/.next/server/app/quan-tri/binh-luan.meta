@@ -1,0 +1,41 @@
+{
+  "status": 307,
+  "headers": {
+    "location": "/quan-tri?muc=binh-luan",
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/quan-tri/layout,_N_T_/quan-tri/binh-luan/layout,_N_T_/quan-tri/binh-luan/page,_N_T_/quan-tri/binh-luan"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/quan-tri/binh-luan/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 96,
+            "slots": {
+              "children": {
+                "hints": 160,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/2fc1b0b554b170f58b8d9b0765800404f57b06a7a526a45ffb15a3b93457f818/$/quan-tri/binh-luan",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/quan-tri/binh-luan/page"
+    },
+    "isFallback": false
+  }
+}

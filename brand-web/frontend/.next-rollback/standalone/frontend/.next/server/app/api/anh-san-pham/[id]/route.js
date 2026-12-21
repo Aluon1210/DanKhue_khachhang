@@ -1,0 +1,12 @@
+var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/anh-san-pham/[id]/route.js")
+R.c("server/chunks/[externals]__0hp2npbdt0uts._.js")
+R.c("server/chunks/[root-of-the-server]__0ewzzwo-8y0ex._.js")
+R.c("server/chunks/frontend_12lu7_u7vcqgj._.js")
+R.c("server/chunks/[root-of-the-server]__0j3v9nvb91mpd._.js")
+R.c("server/chunks/19xk_next_1zbdv-opktfkj._.js")
+R.c("server/chunks/19xk_next_dist_01wtc7jeqiix4._.js")
+R.c("server/chunks/frontend_1_4kj39smd8v3._.js")
+R.c("server/chunks/19xk_next_dist_0a2wkqo83fvqf._.js")
+R.c("server/chunks/frontend_159r2ejew-tlt._.js")
+R.m(33353)
+module.exports=R.m(33353).exports

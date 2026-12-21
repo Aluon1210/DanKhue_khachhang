@@ -1,0 +1,39 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(khach-hang)/layout,_N_T_/(khach-hang)/giao-dien-goc/layout,_N_T_/(khach-hang)/giao-dien-goc/page,_N_T_/giao-dien-goc"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/!KGtoYWNoLWhhbmcp/giao-dien-goc/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 96,
+            "slots": {
+              "children": {
+                "hints": 160,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/06014bdad1b72c622dc0b9986385243436903d2ce06a6e511c7c90b5a9034083/$/giao-dien-goc",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/(khach-hang)/giao-dien-goc/page"
+    },
+    "isFallback": false
+  }
+}

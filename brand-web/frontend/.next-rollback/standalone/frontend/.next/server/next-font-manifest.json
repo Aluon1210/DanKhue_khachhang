@@ -1,0 +1,58 @@
+{
+  "app": {
+    "[project]/frontend/src/app/(khach-hang)/[slug]/page": [
+      "static/media/be_vietnam_pro_variable-s.p.3rsglch5lfyey.ttf"
+    ],
+    "[project]/frontend/src/app/(khach-hang)/bai-viet/[slug]/page": [
+      "static/media/be_vietnam_pro_variable-s.p.3rsglch5lfyey.ttf"
+    ],
+    "[project]/frontend/src/app/(khach-hang)/bai-viet/page": [
+      "static/media/be_vietnam_pro_variable-s.p.3rsglch5lfyey.ttf"
+    ],
+    "[project]/frontend/src/app/(khach-hang)/danh-muc/[linhVuc]/page": [
+      "static/media/be_vietnam_pro_variable-s.p.3rsglch5lfyey.ttf"
+    ],
+    "[project]/frontend/src/app/(khach-hang)/giao-dien-goc/page": [
+      "static/media/be_vietnam_pro_variable-s.p.3rsglch5lfyey.ttf"
+    ],
+    "[project]/frontend/src/app/(khach-hang)/gio-hang/page": [
+      "static/media/be_vietnam_pro_variable-s.p.3rsglch5lfyey.ttf"
+    ],
+    "[project]/frontend/src/app/(khach-hang)/lich-su-don-hang/page": [
+      "static/media/be_vietnam_pro_variable-s.p.3rsglch5lfyey.ttf"
+    ],
+    "[project]/frontend/src/app/(khach-hang)/page": [
+      "static/media/be_vietnam_pro_variable-s.p.3rsglch5lfyey.ttf"
+    ],
+    "[project]/frontend/src/app/(khach-hang)/san-pham/[slug]/page": [
+      "static/media/be_vietnam_pro_variable-s.p.3rsglch5lfyey.ttf"
+    ],
+    "[project]/frontend/src/app/(khach-hang)/tai-khoan/page": [
+      "static/media/be_vietnam_pro_variable-s.p.3rsglch5lfyey.ttf"
+    ],
+    "[project]/frontend/src/app/(khach-hang)/tu-van/[slug]/page": [
+      "static/media/be_vietnam_pro_variable-s.p.3rsglch5lfyey.ttf"
+    ],
+    "[project]/frontend/src/app/(khach-hang)/yeu-cau-bao-gia/page": [
+      "static/media/be_vietnam_pro_variable-s.p.3rsglch5lfyey.ttf"
+    ],
+    "[project]/frontend/src/app/_not-found/page": [
+      "static/media/be_vietnam_pro_variable-s.p.3rsglch5lfyey.ttf"
+    ],
+    "[project]/frontend/src/app/quan-tri/bien-the/page": [
+      "static/media/be_vietnam_pro_variable-s.p.3rsglch5lfyey.ttf"
+    ],
+    "[project]/frontend/src/app/quan-tri/binh-luan/page": [
+      "static/media/be_vietnam_pro_variable-s.p.3rsglch5lfyey.ttf"
+    ],
+    "[project]/frontend/src/app/quan-tri/page": [
+      "static/media/be_vietnam_pro_variable-s.p.3rsglch5lfyey.ttf"
+    ],
+    "[project]/frontend/src/app/quan-tri/san-pham/page": [
+      "static/media/be_vietnam_pro_variable-s.p.3rsglch5lfyey.ttf"
+    ]
+  },
+  "appUsingSizeAdjust": true,
+  "pages": {},
+  "pagesUsingSizeAdjust": false
+}

@@ -1,0 +1,41 @@
+{
+  "status": 307,
+  "headers": {
+    "location": "/quan-tri?muc=bien-the",
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/quan-tri/layout,_N_T_/quan-tri/bien-the/layout,_N_T_/quan-tri/bien-the/page,_N_T_/quan-tri/bien-the"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/quan-tri/bien-the/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 96,
+            "slots": {
+              "children": {
+                "hints": 160,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/bcf4946dfe45fad1c31d770d466ab5eabf6979b550455bec7e19be456c3feaa8/$/quan-tri/bien-the",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/quan-tri/bien-the/page"
+    },
+    "isFallback": false
+  }
+}

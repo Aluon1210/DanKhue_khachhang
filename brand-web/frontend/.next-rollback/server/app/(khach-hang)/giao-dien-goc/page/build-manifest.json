@@ -1,0 +1,22 @@
+{
+  "devFiles": [],
+  "ampDevFiles": [],
+  "polyfillFiles": [
+    "static/chunks/0cz1d0mv5g_q7.js"
+  ],
+  "lowPriorityFiles": [],
+  "rootMainFiles": [
+    "static/chunks/21h_b7h3ybd_h.js",
+    "static/chunks/1lgod7s670f9l.js",
+    "static/chunks/3ige1oh5v1-e-.js",
+    "static/chunks/3uwxxw5tixip8.js",
+    "static/chunks/turbopack-2u1d16houkiyo.js"
+  ],
+  "pages": {},
+  "ampFirstPages": [],
+  "rootMainFilesTree": {},
+  "pagesChunkGroupBootstrapParams": {
+    "/(khach-hang)/giao-dien-goc/page": {"otherChunks":["static/chunks/21h_b7h3ybd_h.js","static/chunks/1lgod7s670f9l.js","static/chunks/3ige1oh5v1-e-.js","static/chunks/3uwxxw5tixip8.js"],"runtimeModuleIds":[24153]}
+  },
+  "chunkLoadingGlobal": "TURBOPACK"
+}

@@ -1,0 +1,45 @@
+{
+  "node": {
+    "40035c3f2782f338b4155b36947d10c776b87abd65": {
+      "workers": {
+        "app/(khach-hang)/bai-viet/[slug]/page": {
+          "moduleId": 39575,
+          "async": false
+        }
+      },
+      "exportedName": "getAccount",
+      "filename": "frontend/src/app/actions.ts"
+    },
+    "40a59223990c6d2bb2257dc117613b3d672cf01ee8": {
+      "workers": {
+        "app/(khach-hang)/bai-viet/[slug]/page": {
+          "moduleId": 39575,
+          "async": false
+        }
+      },
+      "exportedName": "submitConsultation",
+      "filename": "frontend/src/app/tu-van-actions.ts"
+    },
+    "405ce37e68f59232b68a9b8bfe3d8beba64e930b56": {
+      "workers": {
+        "app/(khach-hang)/bai-viet/[slug]/page": {
+          "moduleId": 39575,
+          "async": false
+        }
+      },
+      "exportedName": "loadAccountCart",
+      "filename": "frontend/src/app/actions.ts"
+    },
+    "60627124749efeb278302c34c7f343ee71d29e8e8b": {
+      "workers": {
+        "app/(khach-hang)/bai-viet/[slug]/page": {
+          "moduleId": 39575,
+          "async": false
+        }
+      },
+      "exportedName": "saveAccountCart",
+      "filename": "frontend/src/app/actions.ts"
+    }
+  },
+  "edge": {}
+}

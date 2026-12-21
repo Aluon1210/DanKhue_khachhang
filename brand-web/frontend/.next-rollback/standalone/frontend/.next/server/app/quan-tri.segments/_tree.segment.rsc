@@ -1,0 +1,11 @@
+:HL["/_next/static/chunks/3v1yuljw8mvk1.css","style"]
+:HL["/_next/static/chunks/0fxi_h-xzasxo.css","style"]
+:HL["/_next/static/chunks/0_jg8nnkqgbot.css","style"]
+:HL["/_next/static/chunks/1qqo-fgpd5jkx.css","style"]
+:HL["/_next/static/media/be_vietnam_pro_variable-s.p.3rsglch5lfyey.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
+:HL["/_next/static/chunks/2d0452ps2yprd.css","style"]
+:HL["/_next/static/chunks/1wgmq2tylz6zm.css","style"]
+:HL["/_next/static/chunks/3rh0anbm9k5r-.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"quan-tri","h":96,"c":"$Q2"}]]
+0:{"b":"_2kdHZebPdhHty-L4_tH4","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

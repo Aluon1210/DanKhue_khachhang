@@ -1,0 +1,9 @@
+:HL["/_next/static/chunks/3v1yuljw8mvk1.css","style"]
+:HL["/_next/static/chunks/0fxi_h-xzasxo.css","style"]
+:HL["/_next/static/chunks/0_jg8nnkqgbot.css","style"]
+:HL["/_next/static/chunks/1qqo-fgpd5jkx.css","style"]
+:HL["/_next/static/media/be_vietnam_pro_variable-s.p.3rsglch5lfyey.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":"binh-luan","h":96,"c":"$Q3"}]]
+1:[["children",{"s":"quan-tri","h":96,"c":"$Q2"}]]
+0:{"b":"_2kdHZebPdhHty-L4_tH4","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

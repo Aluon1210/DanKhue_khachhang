@@ -1,0 +1,252 @@
+{
+  "version": 3,
+  "pages404": true,
+  "appType": "app",
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "internal": true,
+      "priority": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/:path*",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ],
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+    }
+  ],
+  "onMatchHeaders": [],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [],
+    "fallback": []
+  },
+  "dynamicRoutes": [
+    {
+      "page": "/api/anh-mo-ta/[id]",
+      "regex": "^/api/anh\\-mo\\-ta/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/anh\\-mo\\-ta/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/anh-san-pham/[id]",
+      "regex": "^/api/anh\\-san\\-pham/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/anh\\-san\\-pham/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/banner/[id]/[[...phienBan]]",
+      "regex": "^/api/banner/([^/]+?)(?:/(.+?))?(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid",
+        "nxtPphienBan": "nxtPphienBan"
+      },
+      "namedRegex": "^/api/banner/(?<nxtPid>[^/]+?)(?:/(?<nxtPphienBan>.+?))?(?:/)?$"
+    },
+    {
+      "page": "/bai-viet/[slug]",
+      "regex": "^/bai\\-viet/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/bai\\-viet/(?<nxtPslug>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/danh-muc/[linhVuc]",
+      "regex": "^/danh\\-muc/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPlinhVuc": "nxtPlinhVuc"
+      },
+      "namedRegex": "^/danh\\-muc/(?<nxtPlinhVuc>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/san-pham/[slug]",
+      "regex": "^/san\\-pham/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/san\\-pham/(?<nxtPslug>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/tu-van/[slug]",
+      "regex": "^/tu\\-van/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/tu\\-van/(?<nxtPslug>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/[slug]",
+      "regex": "^/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/(?<nxtPslug>[^/]+?)(?:/)?$"
+    }
+  ],
+  "staticRoutes": [
+    {
+      "page": "/",
+      "regex": "^/(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/(?:/)?$"
+    },
+    {
+      "page": "/_global-error",
+      "regex": "^/_global\\-error(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_global\\-error(?:/)?$"
+    },
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/api/bai-viet/luot-xem",
+      "regex": "^/api/bai\\-viet/luot\\-xem(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/bai\\-viet/luot\\-xem(?:/)?$"
+    },
+    {
+      "page": "/api/danh-muc-bai-viet",
+      "regex": "^/api/danh\\-muc\\-bai\\-viet(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/danh\\-muc\\-bai\\-viet(?:/)?$"
+    },
+    {
+      "page": "/api/danh-muc-san-pham",
+      "regex": "^/api/danh\\-muc\\-san\\-pham(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/danh\\-muc\\-san\\-pham(?:/)?$"
+    },
+    {
+      "page": "/api/dat-hang",
+      "regex": "^/api/dat\\-hang(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/dat\\-hang(?:/)?$"
+    },
+    {
+      "page": "/api/tim-kiem-san-pham",
+      "regex": "^/api/tim\\-kiem\\-san\\-pham(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/tim\\-kiem\\-san\\-pham(?:/)?$"
+    },
+    {
+      "page": "/bai-viet",
+      "regex": "^/bai\\-viet(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/bai\\-viet(?:/)?$"
+    },
+    {
+      "page": "/favicon.ico",
+      "regex": "^/favicon\\.ico(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/favicon\\.ico(?:/)?$"
+    },
+    {
+      "page": "/giao-dien-goc",
+      "regex": "^/giao\\-dien\\-goc(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/giao\\-dien\\-goc(?:/)?$"
+    },
+    {
+      "page": "/gio-hang",
+      "regex": "^/gio\\-hang(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/gio\\-hang(?:/)?$"
+    },
+    {
+      "page": "/lich-su-don-hang",
+      "regex": "^/lich\\-su\\-don\\-hang(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/lich\\-su\\-don\\-hang(?:/)?$"
+    },
+    {
+      "page": "/quan-tri",
+      "regex": "^/quan\\-tri(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/quan\\-tri(?:/)?$"
+    },
+    {
+      "page": "/quan-tri/bien-the",
+      "regex": "^/quan\\-tri/bien\\-the(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/quan\\-tri/bien\\-the(?:/)?$"
+    },
+    {
+      "page": "/quan-tri/binh-luan",
+      "regex": "^/quan\\-tri/binh\\-luan(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/quan\\-tri/binh\\-luan(?:/)?$"
+    },
+    {
+      "page": "/quan-tri/san-pham",
+      "regex": "^/quan\\-tri/san\\-pham(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/quan\\-tri/san\\-pham(?:/)?$"
+    },
+    {
+      "page": "/robots.txt",
+      "regex": "^/robots\\.txt(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/robots\\.txt(?:/)?$"
+    },
+    {
+      "page": "/sitemap.xml",
+      "regex": "^/sitemap\\.xml(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/sitemap\\.xml(?:/)?$"
+    },
+    {
+      "page": "/tai-khoan",
+      "regex": "^/tai\\-khoan(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/tai\\-khoan(?:/)?$"
+    },
+    {
+      "page": "/yeu-cau-bao-gia",
+      "regex": "^/yeu\\-cau\\-bao\\-gia(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/yeu\\-cau\\-bao\\-gia(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments",
+    "clientParamParsing": false,
+    "dynamicRSCPrerender": false
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  }
+}

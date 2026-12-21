@@ -1,0 +1,505 @@
+{
+  "node": {
+    "40035c3f2782f338b4155b36947d10c776b87abd65": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "getAccount",
+      "filename": "frontend/src/app/actions.ts"
+    },
+    "4087ee7907746944490e4329bf8fcc9c513834cd0a": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "getAdminUnreadCounts",
+      "filename": "frontend/src/app/quan-tri/thong-bao-actions.ts"
+    },
+    "60ca184bd11cb45e58b4ba5228d7c40d11f1168462": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "authenticate",
+      "filename": "frontend/src/app/actions.ts"
+    },
+    "40214fc8d7b0be2751285337d20eb585c26b68824e": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "listConsultations",
+      "filename": "frontend/src/app/tu-van-actions.ts"
+    },
+    "4075e0a865e374774a6797feb5684e5a0a63b4b2d2": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "listAdminComments",
+      "filename": "frontend/src/app/binh-luan-actions.ts"
+    },
+    "70855c068080a0bc1b17d68ddbb31c8edd50876641": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "deleteAdminContent",
+      "filename": "frontend/src/app/actions.ts"
+    },
+    "702ce71207ccc3905203fcb5a570c5e5d9bc00b533": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "getAdminContent",
+      "filename": "frontend/src/app/actions.ts"
+    },
+    "7cd9dabfc19d2e957f4b3c3d1479154ac07cda426b": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "listAdminContent",
+      "filename": "frontend/src/app/actions.ts"
+    },
+    "608b89ca57e78c49c820325ec276771aed3f8455ff": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "getMedia",
+      "filename": "frontend/src/app/quan-tri/thu-vien-mo-ta.ts"
+    },
+    "602f87dcf3a50945ff00cb4bcdb98ca1f50b947f29": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "uploadMedia",
+      "filename": "frontend/src/app/quan-tri/thu-vien-mo-ta.ts"
+    },
+    "7090ba6e84746911500e63f7fff6025c2053edeea6": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "layPhienBan",
+      "filename": "frontend/src/app/quan-tri/thao-tac-bai-viet.ts"
+    },
+    "60e296ffc838dbfa742f45056faa7e7f90d403c44e": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "layPhienBans",
+      "filename": "frontend/src/app/quan-tri/thao-tac-bai-viet.ts"
+    },
+    "780e40230442784069b571a6456407db13be51f074": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "saveCategory",
+      "filename": "frontend/src/app/quan-tri/thao-tac-danh-muc.ts"
+    },
+    "701198f3e9a14cf9208826f960532c9627857cff9f": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "doiTenAnh",
+      "filename": "frontend/src/app/quan-tri/thao-tac-bai-viet.ts"
+    },
+    "6091e1c8940522d2098e00db141d68ea1796ed4b6d": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "layTenAnh",
+      "filename": "frontend/src/app/quan-tri/thao-tac-bai-viet.ts"
+    },
+    "608eacfdf969a31d3dbc14c47c302cb619de61a3ff": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "layTheBaiViet",
+      "filename": "frontend/src/app/quan-tri/thao-tac-bai-viet.ts"
+    },
+    "78705de232d1aea742f62d7f06ba1b4b88c2dbd44c": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "luuBaiViet",
+      "filename": "frontend/src/app/quan-tri/thao-tac-bai-viet.ts"
+    },
+    "60d5a12b7971046d0e5b17f4fb5a6ac398ce2fad5a": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "xemTruocBaiViet",
+      "filename": "frontend/src/app/quan-tri/thao-tac-bai-viet.ts"
+    },
+    "4023fa529c0c9dc34927962fea7e8662516c21ef1b": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "catalogue",
+      "filename": "frontend/src/app/quan-tri/du-lieu-san-pham.ts"
+    },
+    "704fdfb822b920170bdd0ac62948a7ae9ff84815d5": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "feature",
+      "filename": "frontend/src/app/quan-tri/du-lieu-san-pham.ts"
+    },
+    "60da96d96ca0f40cdf2206cce5b21d450f57df4da8": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "photos",
+      "filename": "frontend/src/app/quan-tri/du-lieu-san-pham.ts"
+    },
+    "40455053440debebc61dac921662856dd80eee6103": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "productTerms",
+      "filename": "frontend/src/app/quan-tri/du-lieu-san-pham.ts"
+    },
+    "700036b94909633492a0f96185f90d965872280160": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "storeProduct",
+      "filename": "frontend/src/app/quan-tri/du-lieu-san-pham.ts"
+    },
+    "6054c92cd4cab299dfe75d4b50048abd36e54adcb0": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "taiCauHinhBienThe",
+      "filename": "frontend/src/app/quan-tri/thao-tac-bien-the.ts"
+    },
+    "78cdaa036873908f6f64e4c7354e77008450f16e77": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "luuCauHinhBienThe",
+      "filename": "frontend/src/app/quan-tri/thao-tac-bien-the.ts"
+    },
+    "78ae105cf454551a7a9bab7507ffe4499bdfc29594": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "themGiaTriDungChung",
+      "filename": "frontend/src/app/quan-tri/thao-tac-bien-the.ts"
+    },
+    "6002eed15ffc60e9ea8e8f37ff834f7f58b2bc3e93": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "listAdminVariants",
+      "filename": "frontend/src/app/actions.ts"
+    },
+    "70933a8762b0251ef3379bb79b87c7ce72e45f2649": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "saveAdminVariant",
+      "filename": "frontend/src/app/actions.ts"
+    },
+    "60e44f165eb80833bcb9beb6bdd8df4416e73678cf": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "deleteAdminVariant",
+      "filename": "frontend/src/app/actions.ts"
+    },
+    "7075820b3e0711c5dc5848647eb46fbe0f18eea2b7": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "assignProductSector",
+      "filename": "frontend/src/app/quan-tri/du-lieu-san-pham.ts"
+    },
+    "401cc89bd21fb3d952c4f3c7b6bcc60f9a38c267e1": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "variantDefinitions",
+      "filename": "frontend/src/app/quan-tri/du-lieu-san-pham.ts"
+    },
+    "602dfe97a866b818caaf06ce0d1ff00278f1e1469e": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "adminCategories",
+      "filename": "frontend/src/app/quan-tri/thao-tac-danh-muc.ts"
+    },
+    "701a3c28c3386fe98e20e98b3e36ad6fb76aa8254b": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "deleteCategories",
+      "filename": "frontend/src/app/quan-tri/thao-tac-danh-muc.ts"
+    },
+    "602832f3c3c4ff4ff8833503879b6bb680315b6906": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "addAttribute",
+      "filename": "frontend/src/app/quan-tri/du-lieu-san-pham.ts"
+    },
+    "70b8a4c1c4a895e6a1dbf868f8b289c746edb5226b": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "addProductTerm",
+      "filename": "frontend/src/app/quan-tri/du-lieu-san-pham.ts"
+    },
+    "70523575874f20523b74222a26e4d4eee13b7ecd90": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "deleteAttribute",
+      "filename": "frontend/src/app/quan-tri/du-lieu-san-pham.ts"
+    },
+    "709d5db75c036597b938ecb1ae5454902049e09eb5": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "deleteProductTerm",
+      "filename": "frontend/src/app/quan-tri/du-lieu-san-pham.ts"
+    },
+    "78d82f5002a1bd3e4c0ab6f648646f276da82818ec": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "updateAttribute",
+      "filename": "frontend/src/app/quan-tri/du-lieu-san-pham.ts"
+    },
+    "78e10a4d51dbb7315d90d77f275dc041ac4436fac3": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "updateProductTerm",
+      "filename": "frontend/src/app/quan-tri/du-lieu-san-pham.ts"
+    },
+    "604217fb3931dd9fcbea6e5351614d37a85610a3e8": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "markConsultationViewed",
+      "filename": "frontend/src/app/tu-van-actions.ts"
+    },
+    "78c880a041f55c0a47aa7d8e592f7a87054b58f802": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "replyConsultation",
+      "filename": "frontend/src/app/tu-van-actions.ts"
+    },
+    "60712c39a799c2e00a25956908cbda389010b08ad3": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "deleteComment",
+      "filename": "frontend/src/app/binh-luan-actions.ts"
+    },
+    "605fbe9adbdef72fbb76cee0f193ee21dd46a9c8c8": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "markCommentViewed",
+      "filename": "frontend/src/app/binh-luan-actions.ts"
+    },
+    "70d465a2cb4f21a97bfe439c272fc47cf4c7f9fd9a": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "setCommentStatus",
+      "filename": "frontend/src/app/binh-luan-actions.ts"
+    },
+    "60611799cf62cc20686fedba97b229e45cf2331521": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "deleteFAQ",
+      "filename": "frontend/src/app/faq-actions.ts"
+    },
+    "40b7626631ec4a0e9e823d5ff13fd5145f419d6a85": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "listFAQs",
+      "filename": "frontend/src/app/faq-actions.ts"
+    },
+    "60127c43b399e9ae6291d4796b77c51a1c63c00bf5": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "saveFAQ",
+      "filename": "frontend/src/app/faq-actions.ts"
+    },
+    "60d5ef8cbdc6d72855766f1069c7346881d34dd80f": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "deleteBanner",
+      "filename": "frontend/src/app/banner-actions.ts"
+    },
+    "40807cfd2019d7c32ede6ffcb126c8e08950e7758a": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "listAdminBanners",
+      "filename": "frontend/src/app/banner-actions.ts"
+    },
+    "60637d0fd536ed057c8fd447b0a2d7ff52e73f4be2": {
+      "workers": {
+        "app/quan-tri/page": {
+          "moduleId": 1248,
+          "async": false
+        }
+      },
+      "exportedName": "saveBanner",
+      "filename": "frontend/src/app/banner-actions.ts"
+    }
+  },
+  "edge": {}
+}

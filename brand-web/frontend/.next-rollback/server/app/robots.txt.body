@@ -1,0 +1,11 @@
+User-Agent: *
+Allow: /
+Allow: /api/anh-mo-ta/
+Allow: /api/anh-san-pham/
+Allow: /api/banner/
+Disallow: /tai-khoan
+Disallow: /gio-hang
+Disallow: /lich-su-don-hang
+Disallow: /api/
+
+Sitemap: https://dankhue.azmedia.com.vn/sitemap.xml

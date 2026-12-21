@@ -1,0 +1,13 @@
+var R=require("../../../chunks/[turbopack]_runtime.js")("server/app/api/dat-hang/route.js")
+R.c("server/chunks/[externals]__0--64btisro11._.js")
+R.c("server/chunks/19xk_next_0yk-dvy-x6_qt._.js")
+R.c("server/chunks/[root-of-the-server]__0ewzzwo-8y0ex._.js")
+R.c("server/chunks/frontend_1gmjvf72ytdo-._.js")
+R.c("server/chunks/[root-of-the-server]__0-9xo9dd1yrh3._.js")
+R.c("server/chunks/19xk_next_1zbdv-opktfkj._.js")
+R.c("server/chunks/19xk_next_dist_01wtc7jeqiix4._.js")
+R.c("server/chunks/frontend_1_4kj39smd8v3._.js")
+R.c("server/chunks/19xk_next_dist_0a2wkqo83fvqf._.js")
+R.c("server/chunks/frontend_159r2ejew-tlt._.js")
+R.m(1997)
+module.exports=R.m(1997).exports

@@ -1,0 +1,12 @@
+var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/bai-viet/luot-xem/route.js")
+R.c("server/chunks/[externals]__09tgjbyo-1fih._.js")
+R.c("server/chunks/19xk_next_dist_0qllow6pil_c_._.js")
+R.c("server/chunks/19xk_next_dist_0a2wkqo83fvqf._.js")
+R.c("server/chunks/frontend_src_01-1i6ga9yu8e._.js")
+R.c("server/chunks/19xk_next_0yk-dvy-x6_qt._.js")
+R.c("server/chunks/[root-of-the-server]__0ewzzwo-8y0ex._.js")
+R.c("server/chunks/frontend_159r2ejew-tlt._.js")
+R.c("server/chunks/frontend_11-a7qhbzdk07._.js")
+R.c("server/chunks/1oju__next-internal_server_app_api_bai-viet_luot-xem_route_actions_0j5ux2vm4wjxk.js")
+R.m(30472)
+module.exports=R.m(30472).exports

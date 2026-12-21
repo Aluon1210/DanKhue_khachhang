@@ -1,0 +1,39 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(khach-hang)/layout,_N_T_/(khach-hang)/lich-su-don-hang/layout,_N_T_/(khach-hang)/lich-su-don-hang/page,_N_T_/lich-su-don-hang"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/!KGtoYWNoLWhhbmcp/lich-su-don-hang/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 96,
+            "slots": {
+              "children": {
+                "hints": 160,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/324b32c8af5821e49acc2f80e90cda72dd13d5642a506e6111e5682d22b59713/$/lich-su-don-hang",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/(khach-hang)/lich-su-don-hang/page"
+    },
+    "isFallback": false
+  }
+}

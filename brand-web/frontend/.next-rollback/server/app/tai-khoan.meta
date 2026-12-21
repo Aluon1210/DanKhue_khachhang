@@ -1,0 +1,39 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(khach-hang)/layout,_N_T_/(khach-hang)/tai-khoan/layout,_N_T_/(khach-hang)/tai-khoan/page,_N_T_/tai-khoan"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/!KGtoYWNoLWhhbmcp/tai-khoan/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 96,
+            "slots": {
+              "children": {
+                "hints": 160,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/09e44c939b523b3a670fc9f163a92d1ea25ff7860e59212b7f4c65ba71398f4c/$/tai-khoan",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/(khach-hang)/tai-khoan/page"
+    },
+    "isFallback": false
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "status": 307,
+  "headers": {
+    "location": "/quan-tri?muc=san-pham",
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/quan-tri/layout,_N_T_/quan-tri/san-pham/layout,_N_T_/quan-tri/san-pham/page,_N_T_/quan-tri/san-pham"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/quan-tri/san-pham/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 96,
+            "slots": {
+              "children": {
+                "hints": 160,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/803f9d55f8dfc3324f0d66e10cac5104fff3293f112e01b689cc53d50f43a518/$/quan-tri/san-pham",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/quan-tri/san-pham/page"
+    },
+    "isFallback": false
+  }
+}

@@ -1,0 +1,3 @@
+module.exports=[27942,a=>{"use strict";var b=a.i(18332),c=a.i(26248);a.s(["default",0,function(){return(0,b.jsxs)("main",{className:"container py-5",id:"noi-dung",tabIndex:-1,children:[(0,b.jsx)("h1",{children:"Không tìm thấy trang"}),(0,b.jsx)(c.default,{href:"/",children:"Về trang chủ"})]})}])},19586,function(a){a.n(a.i(27942))}];
+
+//# sourceMappingURL=frontend_src_app_%28khach-hang%29_not-found_tsx_02ao_pz_16x3q._.js.map

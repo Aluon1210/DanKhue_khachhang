@@ -1,0 +1,10 @@
+{
+  "pages": {},
+  "app": {
+    "[project]/frontend/src/app/(khach-hang)/san-pham/[slug]/page": [
+      "static/media/be_vietnam_pro_variable-s.p.3rsglch5lfyey.ttf"
+    ]
+  },
+  "appUsingSizeAdjust": true,
+  "pagesUsingSizeAdjust": false
+}

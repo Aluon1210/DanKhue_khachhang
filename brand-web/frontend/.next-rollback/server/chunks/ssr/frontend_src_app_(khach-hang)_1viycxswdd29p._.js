@@ -1,0 +1,3 @@
+module.exports=[2095,a=>{"use strict";var b=a.i(17442);a.S([b,"default,default"],2095)},42284,function(a){a.n(a.i(2095))},17442,a=>{"use strict";var b=a.i(18332),c=a.i(26248);a.s(["default",0,function(){return(0,b.jsxs)("main",{className:"container py-5",id:"noi-dung",tabIndex:-1,children:[(0,b.jsx)("h1",{children:"Không tìm thấy sản phẩm"}),(0,b.jsx)(c.default,{href:"/",children:"Về trang chủ"})]})}])}];
+
+//# sourceMappingURL=frontend_src_app_%28khach-hang%29_1viycxswdd29p._.js.map

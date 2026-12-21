@@ -1,0 +1,3 @@
+module.exports=[17442,a=>{"use strict";var b=a.i(18332),c=a.i(26248);a.s(["default",0,function(){return(0,b.jsxs)("main",{className:"container py-5",id:"noi-dung",tabIndex:-1,children:[(0,b.jsx)("h1",{children:"Không tìm thấy sản phẩm"}),(0,b.jsx)(c.default,{href:"/",children:"Về trang chủ"})]})}])},37364,function(a){a.n(a.i(17442))}];
+
+//# sourceMappingURL=frontend_src_app_%28khach-hang%29_san-pham_not-found_tsx_19nf0o87dphmw._.js.map
