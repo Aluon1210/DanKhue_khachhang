@@ -31,6 +31,7 @@ export type DongBienThe = {
   stock_status: string;
   is_default: boolean;
   sort_order: number;
+  image_ids: number[];
 };
 
 export type DuLieuBienThe = {

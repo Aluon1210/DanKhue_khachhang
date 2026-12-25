@@ -19,6 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
   return [
     { url: `${goc}/` },
+    { url: `${goc}/danh-muc` },
     ...linhVuc.map((field) => ({ url: goc + duongDanLinhVuc(field, categories) })),
     { url: `${goc}/bai-viet` },
     ...posts.map((row) => ({ url: `${goc}/bai-viet/${encodeURIComponent(row.slug)}`, lastModified: row.updated_at })),

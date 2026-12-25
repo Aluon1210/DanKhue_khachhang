@@ -55,6 +55,21 @@ docker compose exec db mariadb --default-character-set=utf8mb4 -u TEN_NGUOI_DUNG
 
 Với phpMyAdmin, chọn database phát triển, mở tab **Nhập** và chọn cùng tệp SQL. Seeder chạy theo yêu cầu, giữ các bản ghi đã có và bổ sung mô tả còn trống cho danh mục mẫu. Hai sản phẩm mẫu được đặt ở trạng thái xuất bản để có thể xem trên giao diện phát triển.
 
+## Nhập thư mục ảnh bảo hộ lao động
+
+[`scripts/nhap-anh-bhld.mjs`](../scripts/nhap-anh-bhld.mjs) nhập các thư mục lá trong `uploads/bhld` thành sản phẩm đã xuất bản. Mỗi thư mục lá là một sản phẩm, toàn bộ ảnh trong thư mục được lưu vào album; sản phẩm dùng `pricing_mode='quote'` nên giao diện hiển thị **Liên hệ báo giá** và không hiển thị đơn giá. Tệp `.heic` được lưu nguyên dạng `image/heic`; nếu cần hỗ trợ mọi trình duyệt, hãy chuyển chúng sang JPG/PNG trước khi nhập.
+
+Chạy từ thư mục `brand-web` sau khi database đã có đủ schema và migration:
+
+```sh
+node --env-file=.env scripts/nhap-anh-bhld.mjs --dry-run
+node --env-file=.env scripts/nhap-anh-bhld.mjs
+```
+
+Script có thể chạy lại an toàn cho các SKU bắt đầu bằng `BHLD-IMPORT` do script quản lý; ảnh của các sản phẩm đã nhập sẽ được đồng bộ lại. Có thể đổi thư mục nguồn bằng biến `BHLD_IMAGE_DIR`, hoặc dùng `--skip-heic` để bỏ qua ảnh HEIC.
+
+Trên production, tiến trình `dankhue-khachhang` chạy bằng PM2 và kết nối MariaDB native tại `127.0.0.1:3306`; không dùng cổng container `3308`.
+
 ## Cơ sở dữ liệu MongoDB
 
 MongoDB được bổ sung riêng, chưa thay thế API MariaDB hiện tại. Dữ liệu mẫu chỉ dùng để phát triển, có `is_demo: true` và sản phẩm ở trạng thái `draft`; giá và SKU là minh họa, không công bố cho khách.

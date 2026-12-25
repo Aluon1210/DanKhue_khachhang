@@ -5,6 +5,7 @@ import {
 } from "@/models/cau-hinh-bien-the";
 import { doiViTri, LuuThayDoi, MoDong, NutSapXep } from "./cau-hinh-thuoc-tinh";
 import { Icon } from "./bieu-tuong";
+import ChonAnh, { duongDanAnhThuVien } from "./chon-anh";
 
 function GiaTriBienThe({ axis, value, empty, label, change }: {
   axis: ThuocTinhSanPham; value: string; empty: string; label: string; change: (value: string) => void;
@@ -16,8 +17,43 @@ function GiaTriBienThe({ axis, value, empty, label, change }: {
   </select>;
 }
 
-function ChiTietBienThe({ id, row, update }: { id: string; row: DongBienThe; update: (patch: Partial<DongBienThe>) => void }) {
+function AnhBienThe({ token, row, update }: { token: string; row: DongBienThe; update: (patch: Partial<DongBienThe>) => void }) {
+  const [picking, setPicking] = useState(false);
+  const images = row.image_ids ?? [];
+  function move(index: number, offset: number) {
+    const next = [...images];
+    const target = index + offset;
+    if (target < 0 || target >= next.length) return;
+    [next[index], next[target]] = [next[target], next[index]];
+    update({ image_ids: next });
+  }
+  return <section className="vc-variant-gallery" aria-label={`Album ảnh ${row.name}`}>
+    <div className="vc-gallery-heading"><strong>Ảnh biến thể</strong><span>{images.length} ảnh</span></div>
+    <p>Ảnh đầu tiên là ảnh đại diện. Dùng các nút để sắp xếp album.</p>
+    {images.length > 0 && <div className="vc-gallery-list">{images.map((image, index) => <div className="vc-gallery-image" key={image}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- ảnh lấy từ thư viện nội dung */}
+      <img src={duongDanAnhThuVien(image)} alt={`${row.name}, ảnh ${index + 1}`}/>
+      {index === 0 && <span className="vc-gallery-cover">Ảnh đại diện</span>}
+      <div className="vc-gallery-actions">
+        <button type="button" aria-label={`Đưa ảnh ${index + 1} lên trước`} disabled={index === 0} onClick={() => move(index, -1)}>←</button>
+        <button type="button" aria-label={`Đưa ảnh ${index + 1} ra sau`} disabled={index === images.length - 1} onClick={() => move(index, 1)}>→</button>
+        <button type="button" aria-label={`Xóa ảnh ${index + 1} khỏi biến thể`} onClick={() => update({ image_ids: images.filter(id => id !== image) })}>Xóa</button>
+      </div>
+    </div>)}</div>}
+    <button type="button" onClick={() => setPicking(!picking)} aria-expanded={picking}>{picking ? "Đóng thư viện" : "Chọn hoặc tải thêm ảnh"}</button>
+    {picking && <div className="vc-gallery-picker"><ChonAnh token={token} value="" onPick={src => {
+      const match = /^\/api\/anh-mo-ta\/(\d+)$/.exec(src);
+      if (match) {
+        const id = Number(match[1]);
+        if (!images.includes(id) && images.length < 50) update({ image_ids: [...images, id] });
+      }
+    }}/><small>Chọn từng ảnh trong thư viện để thêm vào album (tối đa 50 ảnh).</small></div>}
+  </section>;
+}
+
+function ChiTietBienThe({ id, row, update, token }: { id: string; row: DongBienThe; update: (patch: Partial<DongBienThe>) => void; token: string }) {
   return <div className="vc-variant-fields" id={id}>
+    <AnhBienThe token={token} row={row} update={update}/>
     <label>Tên biến thể<input value={row.name} maxLength={180} onChange={event => update({ name: event.target.value })}/></label>
     <label>SKU biến thể<input value={row.sku} maxLength={80} onChange={event => update({ sku: event.target.value })}/></label>
     <label>Đơn vị tính<input value={row.unit} maxLength={50} onChange={event => update({ unit: event.target.value })}/></label>
@@ -40,7 +76,8 @@ const formatGia = new Intl.NumberFormat("vi-VN");
 const thieuGia = (row: DongBienThe) => !row.price_vnd || row.pricing_mode === "quote";
 
 export default function DanhSachBienTheSanPham({ axes, rows, defaults, setDefaults, setRows, defaultName, add, generate,
-  dirty, saving, save, reset, goToAttributes }: {
+  dirty, saving, save, reset, goToAttributes, token }: {
+  token: string;
   axes: ThuocTinhSanPham[];
   rows: DongBienThe[];
   defaults: CauHinhBienThe["defaults"];
@@ -159,7 +196,7 @@ export default function DanhSachBienTheSanPham({ axes, rows, defaults, setDefaul
               </button>
             </div>
           </div>
-          {expanded && <ChiTietBienThe id={detailsId} row={row} update={update}/>}
+          {expanded && <ChiTietBienThe id={detailsId} row={row} update={update} token={token}/>}
         </div>;
       })}
     </div>

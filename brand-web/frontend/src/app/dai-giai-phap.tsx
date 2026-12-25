@@ -113,7 +113,7 @@ export default function DaiGiaiPhap({ items }: { items: GiaiPhap[] }) {
   return (
     <div className="ux u339">
       <div className="u339-hd">
-        <div><p className="home-section-label home-wide-only">Nhóm hàng chủ lực</p><h2 id="home-solutions-title"><span className="home-wide-only">Cung ứng đầy đủ cho hoạt động doanh nghiệp</span><span className="home-mobile-only">Ngành hàng chủ lực</span></h2></div>
+        <div><p className="home-section-label home-wide-only">Nhóm hàng chủ lực</p><h2 id="home-solutions-title" className="home-heading-title"><BieuTuong name="layers" /><span className="home-wide-only">Cung ứng đầy đủ cho hoạt động doanh nghiệp</span><span className="home-mobile-only">Ngành hàng chủ lực</span></h2></div>
         <div className="u339-actions">
           <button type="button" aria-label="Xem nhóm hàng trước" aria-controls="home-solutions-track" disabled={edges.start} onClick={() => move(-1)}><BieuTuong name="left" /></button>
           <button type="button" aria-label="Xem nhóm hàng tiếp theo" aria-controls="home-solutions-track" disabled={edges.end} onClick={() => move(1)}><BieuTuong name="right" /></button>

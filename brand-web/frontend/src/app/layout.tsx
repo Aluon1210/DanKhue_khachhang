@@ -4,6 +4,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "./globals.css";
 import "./trang-chu-moi.css";
 import "./(khach-hang)/san-pham/[slug]/chi-tiet-san-pham.css";
+import "./mobile-ui.css";
 
 const beVietnamPro = localFont({
   src: "../../public/phong-chu/be-vietnam-pro-variable.ttf",

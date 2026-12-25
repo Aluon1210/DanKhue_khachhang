@@ -1,0 +1,150 @@
+/* Lucian UX/UI Prompt #412 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#412 */
+/*
+ * Điều chỉnh mobile theo ngữ cảnh đọc nhanh bằng một tay.
+ * Các token Lucian được ánh xạ vào màu Đan Khuê để chuyển động menu giữ đúng hệ nhận diện.
+ */
+:root {
+  --ux-surface: var(--brand-white);
+  --ux-surface-2: var(--dk-home-surface, #eef3ff);
+  --ux-ink: var(--dk-home-heading, var(--brand-ink));
+  --ux-line: var(--dk-home-border, var(--brand-border));
+  --ux-accent: var(--brand-primary);
+  --ux-ease: cubic-bezier(.2, .8, .2, 1);
+  --ux-spring: cubic-bezier(.34, 1.45, .64, 1);
+}
+
+@media (max-width: 767px) {
+  html:root:has(.dk-site) { font-size: 93.75%; }
+  html:root:has(.home-supply) { font-size: 93.75%; }
+
+  .dk-site {
+    --dk-content-gutter: 16px;
+    --dk-home-body-size: 15px;
+    --dk-home-leading: 1.55;
+    --dk-home-h1-size: clamp(30px, 8.4vw, 36px);
+    --dk-home-h2-size: clamp(22px, 6vw, 26px);
+    --dk-home-h3-size: clamp(17px, 4.6vw, 19px);
+    --dk-home-product-size: 15px;
+    --dk-home-control-size: 14px;
+    --dk-home-small-size: 12px;
+    --home-section-gap: 36px;
+    --home-heading-gap: 16px;
+  }
+
+  /* Header gọn hơn nhưng vẫn giữ vùng chạm 44px. */
+  .dt-bar { min-height: 62px; padding-inline: 2px; gap: 4px; }
+  .dt-brand { gap: 7px; font-size: 15px; letter-spacing: 0; }
+  .dt-brand small { margin-top: 4px; font-size: 10px; }
+  .dt-logo, .dt-header[data-scrolled] .dt-logo { width: 34px; }
+  .dt-actions { gap: 0; }
+  .dt-icon-button { width: 42px; height: 42px; border-radius: 9px; }
+  .dt-icon-button svg { width: 21px; height: 21px; }
+  .dt-header .dk-live-search { flex-basis: 42px; width: 42px; }
+  .dt-header .dk-live-search .dk-search-button { width: 42px; height: 42px; }
+  .dt-header .dk-search-field { font-size: 15px; }
+
+  /* Lucian #412: hai nét hamburger chuyển thành dấu X với cùng nhịp spring. */
+  .dt-menu-open svg { overflow: visible; }
+  .dt-menu-open .dt-menu-line { transform-box: fill-box; transform-origin: center; transition: transform .55s cubic-bezier(.3, 1.6, .5, 1); }
+  .dt-header:has(.dt-drawer[open]) .dt-menu-open .dt-menu-line-top { transform: translateY(4px) rotate(45deg); }
+  .dt-header:has(.dt-drawer[open]) .dt-menu-open .dt-menu-line-bottom { transform: translateY(-4px) rotate(-45deg); }
+
+  .dt-drawer-panel { width: min(360px, calc(100vw - 24px)); }
+  .dt-drawer-head { min-height: 58px; padding-inline: 16px 10px; }
+  .dt-drawer-head strong { font-size: 16px; }
+  .dt-drawer nav { padding: 6px 10px 14px; }
+  .dt-drawer nav > *, .dt-drawer nav .dk-category-item {
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity .35s var(--ux-ease), transform .6s cubic-bezier(.3, 1.5, .5, 1);
+  }
+  .dt-drawer[open] nav > *, .dt-drawer[open] nav .dk-category-item { opacity: 1; transform: none; }
+  .dt-drawer[open] nav > :nth-child(1) { transition-delay: 90ms; }
+  .dt-drawer[open] nav > :nth-child(2) { transition-delay: 145ms; }
+  .dt-drawer[open] nav > :nth-child(3) { transition-delay: 200ms; }
+  .dt-drawer[open] nav > :nth-child(4) { transition-delay: 255ms; }
+  .dt-drawer nav > a, .dt-drawer nav .dk-category-row > a { min-height: 44px; font-size: 14px; }
+  .dt-drawer-group { margin: 14px 8px 3px; font-size: 12px; }
+  .dt-drawer-quote { min-height: 48px; font-size: 14px; }
+
+  /* Trang chủ: giảm độ nặng của hero và tiêu đề section. */
+  .home-supply .home-hero { min-height: clamp(390px, 112vw, 460px); }
+  .home-supply .home-hero-copy { padding-block: 12px 16px; }
+  .home-supply .home-hero-label { font-size: 11px; letter-spacing: .03em; }
+  .home-supply .home-hero h1 { font-size: clamp(30px, 8.4vw, 36px) !important; line-height: 1.08; letter-spacing: -.02em; }
+  .home-supply .home-hero .home-hero-description { max-width: 34ch; margin: 8px 0 14px; font-size: 14px !important; line-height: 1.5; }
+  .home-supply .home-action { min-height: 44px; padding: 7px 12px; font-size: 14px; }
+  .home-supply .home-categories { margin-top: 12px; }
+  .home-supply .home-category { min-height: 76px; padding: 10px 4px; }
+  .home-supply .home-category strong { font-size: 14px; }
+  .home-supply .home-section h2:not(:where(.product-detail-surface *)) { font-size: 22px !important; line-height: 1.25; }
+  .home-supply .home-section-heading p { font-size: 14px; line-height: 1.55; }
+  .home-supply .u339-mt h3 { font-size: 17px; }
+  .home-supply .u339-mt p { font-size: 13px; line-height: 1.5; }
+  .home-supply .home-benefits { padding: 18px 14px; gap: 18px 12px; }
+  .home-supply .home-benefits strong { font-size: 14px; }
+  .home-supply .home-process.home-section h3 { font-size: 17px; }
+  .home-supply .home-process-step p { font-size: 14px; line-height: 1.5; }
+  .home-supply .home-mobile-details > summary { font-size: 15px; }
+  .home-supply .home-article h3 { font-size: 15px; }
+
+  /* Danh mục: card thoáng, chữ đủ đọc nhưng không chiếm màn hình. */
+  .catalog-page { font-size: 14px; line-height: 1.55; }
+  .catalog-intro { padding-top: 24px; }
+  .catalog-intro h1 { font-size: 24px !important; line-height: 1.2; }
+  .catalog-intro p { font-size: 14px; }
+  .catalog-breadcrumb { min-height: 44px; padding-block: 4px; font-size: 12px; }
+  .catalog-section { padding-top: 32px; padding-bottom: 40px; }
+  .catalog-section h2, .catalog-guidance h2, .catalog-other h2 { font-size: 21px !important; }
+  .catalog-filter-toolbar .catalog-filter-toggle { width: 42px; height: 42px; }
+  .catalog-filter-options { gap: 6px; }
+  .catalog-filter-options label { min-height: 46px; padding: 8px 6px; font-size: 13px; }
+  .catalog-result-line p, .catalog-result-line button { font-size: 12px; }
+  .home-product-copy { padding: 10px; font-size: 12px; }
+  .home-product-copy h3 { font-size: 11.5px; line-height: 1.35; font-weight: 570; }
+  .home-product-copy p { font-size: 10.5px; line-height: 1.4; }
+  .home-product-prices { margin-bottom: 10px; font-size: 11px; }
+  .home-product-price { font-size: 12px; }
+  .home-product-unit { font-size: 9px; }
+  .home-product .home-product-link--quote { min-height: 44px; font-size: 11px; line-height: 1.25; }
+  .home-product-actions { gap: 5px; }
+
+  /* Các thẻ báo giá dùng chung trên trang tìm hàng và trang yêu cầu. */
+  .quote-product-item h3 { font-size: 15px; line-height: 1.35; }
+  .quote-product-item p { font-size: 11px; line-height: 1.5; }
+  .quote-product-price strong { font-size: 15px; }
+  .quote-product-price span, .quote-product-price small { font-size: 10px; }
+  .quote-product-add label { font-size: 11px; }
+
+  /* Chi tiết sản phẩm: ưu tiên tên, ảnh và hành động chính theo thứ tự đọc. */
+  .product-detail-surface { font-size: 14px; line-height: 1.55; }
+  .product-detail-surface .product-heading h1,
+  .product-detail-surface .product-purchase h1 { font-size: clamp(26px, 7.4vw, 30px) !important; line-height: 1.18; }
+  .product-detail-surface .product-summary-copy { font-size: 14px; line-height: 1.55; }
+  .product-detail-surface .product-main-image { aspect-ratio: 1.25; max-height: 360px; }
+  .product-detail-surface .product-gallery-caption { font-size: 12px; }
+  .product-detail-surface .product-info-panel { padding: 16px 14px; }
+  .product-detail-surface .product-detail-description>h2 { font-size: 20px; }
+  .product-detail-surface .product-detail-description .product-description { font-size: 14px; line-height: 1.65; }
+}
+
+@media (max-width: 420px) {
+  .dt-brand { font-size: 14px; }
+  .dt-brand small { display: none; }
+  .home-supply .home-hero h1 { font-size: 30px !important; }
+  .home-supply .home-hero .home-hero-description { font-size: 13px !important; }
+  .catalog-section { padding-top: 28px; }
+  .product-detail-surface .product-heading h1,
+  .product-detail-surface .product-purchase h1 { font-size: 26px !important; }
+  .home-product-copy { padding: 9px; }
+  .home-product-copy h3 { font-size: 11px; }
+  .home-product-copy p { font-size: 10px; }
+  .home-product-price { font-size: 12px; }
+  .home-product-unit { font-size: 9px; }
+  .home-product .home-product-link--quote { font-size: 10.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dt-menu-open .dt-menu-line,
+  .dt-drawer nav > *, .dt-drawer nav .dk-category-item { transition: none !important; }
+}

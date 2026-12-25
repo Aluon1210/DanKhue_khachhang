@@ -1,22 +1,31 @@
-/* Chữ đen than trên nền sáng; xanh thương hiệu dành cho điểm nhấn và hành động. */
+/*
+  Chữ xanh mực trên nền sáng; xanh chàm #030382 giữ vai trò nhận diện.
+  Xanh hoàng gia (accent) làm điểm nhấn tươi cho biểu tượng, liên kết, trạng thái rê chuột;
+  vàng an toàn (signal) chỉ dùng trên nền xanh đậm để tạo điểm sáng, không dùng làm màu trạng thái.
+  Mọi cặp chữ/nền đã kiểm tra đạt WCAG 2.2 AA.
+*/
 :root {
   color-scheme: light;
   --brand-primary: #030382;
   --brand-primary-rgb: 3 3 130;
-  --brand-ink: #202124;
-  --brand-muted: #5f6368;
+  --brand-accent: #1d4ed8;
+  --brand-accent-rgb: 29 78 216;
+  --brand-sky: #38bdf8;
+  --brand-signal: #ffc21a;
+  --brand-ink: #0f1535;
+  --brand-muted: #4a5578;
   --brand-white: #ffffff;
   --brand-white-rgb: 255 255 255;
   --brand-border: rgb(var(--brand-primary-rgb) / .22);
-  --dk-home-primary-hover: #02025e;
-  --dk-home-primary-hover-rgb: 2 2 94;
-  --dk-home-primary-light: #eeeefa;
-  --dk-home-heading: #182338;
-  --dk-home-body: #263244;
-  --dk-home-secondary: #475569;
-  --dk-home-muted: #64748b;
-  --dk-home-surface: #f1f5f9;
-  --dk-home-border: #e2e8f0;
+  --dk-home-primary-hover: #1730c9;
+  --dk-home-primary-hover-rgb: 23 48 201;
+  --dk-home-primary-light: #e5ecff;
+  --dk-home-heading: #0b1240;
+  --dk-home-body: #1c2444;
+  --dk-home-secondary: #3d4a70;
+  --dk-home-muted: #56618a;
+  --dk-home-surface: #eef3ff;
+  --dk-home-border: #d6e0f7;
   --dk-home-button-radius: 8px;
   --dk-home-card-radius: 12px;
   --dk-home-section-radius: 12px;

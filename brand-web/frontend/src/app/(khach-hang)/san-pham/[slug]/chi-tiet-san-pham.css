@@ -174,7 +174,7 @@
   background: var(--ux-ink);
   color: var(--ux-page);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 570;
   pointer-events: none;
   opacity: 0;
   transform: translateY(8px) scale(.8);
@@ -222,7 +222,7 @@
   gap: 8px;
   min-height: 32px;
   color: var(--product-accent);
-  font-weight: 700;
+  font-weight: 665;
   font-variant-numeric: tabular-nums;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -247,6 +247,16 @@
 .product-detail-surface .product-quick-specs dt { color: var(--product-muted); }
 .product-detail-surface .product-quick-specs dd { margin: 0; font-weight: var(--product-font-body, 400); }
 .product-detail-surface .product-configuration { display: grid; gap: 4px; min-width: 0; }
+.product-detail-surface .product-option-group { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; }
+.product-detail-surface .product-option-group legend { float: none; width: auto; padding: 0; color: var(--product-muted); font-size: 14px; font-weight: 618; }
+.product-detail-surface .product-option-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.product-detail-surface .product-option { min-height: 42px; padding: 8px 14px; border: 1px solid var(--product-line); border-radius: 10px; background: var(--product-surface); color: var(--product-ink); font: inherit; font-size: 14px; cursor: pointer; transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease; }
+.product-detail-surface .product-option:hover { border-color: var(--product-accent); }
+.product-detail-surface .product-option.is-selected { border-color: var(--product-accent); background: color-mix(in srgb, var(--product-accent) 8%, var(--product-surface)); box-shadow: 0 0 0 2px color-mix(in srgb, var(--product-accent) 18%, transparent); font-weight: 665; }
+.product-detail-surface .product-option-group--color .product-option { display: grid; place-items: center; width: 42px; min-height: 42px; padding: 4px; border-radius: 50%; }
+.product-detail-surface .product-option-group--color .product-option-dot { display: block; width: 28px; height: 28px; border-radius: 50%; background: var(--option-color); border: 1px solid rgb(15 23 42 / 18%); box-shadow: inset 0 0 0 2px rgb(255 255 255 / 35%); }
+.product-detail-surface .product-option-group--color .product-option.is-selected { box-shadow: 0 0 0 2px var(--product-surface), 0 0 0 4px var(--product-accent); }
+.product-detail-surface .product-variant-summary { margin: 2px 0 0; color: var(--product-muted); font-size: 13px; }
 .product-detail-surface .product-configuration select {
   width: 100%;
   min-height: 40px;
@@ -347,17 +357,6 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(12px, 1.8vw, 24px);
 }
-.product-detail-surface .product-related .u039-row {
-  --dk-card-radius: var(--product-panel-radius);
-  --dk-card-shadow: 0 4px 16px rgb(23 25 37 / .09);
-  --dk-card-shadow-active: 0 6px 20px rgb(23 25 37 / .17);
-  border: 0;
-}
-.product-detail-surface .product-related .home-product-image { aspect-ratio: 4 / 3; background: var(--product-tint); }
-.product-detail-surface .product-related .home-product-image img { object-fit: cover; padding: 0; mix-blend-mode: multiply; }
-.product-detail-surface .product-related .home-product-copy h3 { color: var(--product-ink); font-size: 16px; }
-.product-detail-surface .product-related .home-product-copy p { color: var(--product-muted); font-size: 14px; }
-.product-detail-surface .product-related .home-product-link { font-size: 14px; }
 .product-detail-surface .product-discount-tiers { margin: 0; border: 0; background: var(--product-white); }
 .product-detail-surface .product-quote-tier-table-wrap { scrollbar-width: thin; scrollbar-color: var(--brand-primary) transparent; }
 .product-detail-surface .product-quote-tier-table-wrap table { min-width: 510px; font-size: 16px; }
@@ -366,7 +365,7 @@
 .product-detail-surface .product-quote-tier-table-wrap tr.is-current { background: var(--product-accent-tint); }
 .product-detail-surface .product-discount-tiers > p { margin-top: 18px; font-size: 14px; line-height: 1.7; }
 .product-detail-surface .product-comments { margin: 0; padding: 0; border: 0; }
-.product-detail-surface .comments-heading h2 { font-size: 23px; font-weight: 700; }
+.product-detail-surface .comments-heading h2 { font-size: 23px; font-weight: 665; }
 .product-detail-surface .rating-picker button { min-width: 44px; min-height: 44px; }
 .product-detail-surface .comment-form :is(input, textarea) { min-height: 44px; border-radius: 6px; }
 .product-detail-surface .product-image-dialog { position: fixed; inset: 0; width: min(1060px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 16px; border: 0; border-radius: 12px; background: var(--product-white); color: var(--product-ink); }
@@ -414,7 +413,7 @@
 }
 .product-detail-surface .product-quote-dialog--success .product-quote-header h2 {
   font-size: 20px;
-  font-weight: 700;
+  font-weight: 665;
 }
 .product-detail-surface .product-quote-dialog::backdrop { background: rgb(20 20 20 / .45); }
 .product-detail-surface .product-quote-dialog[open] { display: flex; flex-direction: column; }
@@ -593,7 +592,7 @@
   min-height: 44px;
   align-content: center;
   cursor: pointer;
-  font-weight: 700;
+  font-weight: 665;
   text-underline-offset: 4px;
 }
 .product-detail-surface :is(.product-quote-tier-details, .product-quote-spec-details) summary:hover { text-decoration: underline; }
@@ -609,7 +608,7 @@
   border: 0;
   background: none;
   color: var(--quote-ink);
-  font-weight: 700;
+  font-weight: 665;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -619,13 +618,13 @@
 .product-detail-surface .product-quote-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
 .product-detail-surface .product-quote-form-grid .wide { grid-column: 1 / -1; }
 .product-detail-surface .product-quote-form-grid label { gap: 5px; color: var(--quote-ink); }
-.product-detail-surface .product-quote-form-grid label small { color: var(--quote-muted); font-weight: 450; }
+.product-detail-surface .product-quote-form-grid label small { color: var(--quote-muted); font-weight: 425; }
 .product-detail-surface .product-quote-form-grid :is(input, textarea) { border-color: var(--quote-border); border-radius: 8px; color: var(--quote-ink); }
 .product-detail-surface .product-quote-form-grid :is(input, textarea)::placeholder { color: var(--brand-muted); opacity: 1; }
 .product-detail-surface .product-quote-form-grid textarea { min-height: 68px; }
 .product-detail-surface .product-quote-footer { flex: none; padding: 12px 24px; border-top: 1px solid var(--quote-line); background: var(--product-white); color: var(--quote-ink); }
 .product-detail-surface .product-quote-footer-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
-.product-detail-surface .product-quote-footer-actions .button { justify-content: center; gap: 8px; min-height: 46px; padding: 8px 18px; border-radius: 8px; font-weight: 700; }
+.product-detail-surface .product-quote-footer-actions .button { justify-content: center; gap: 8px; min-height: 46px; padding: 8px 18px; border-radius: 8px; font-weight: 665; }
 .product-detail-surface .product-quote-footer-actions .product-quote-export { border: 1px solid var(--quote-border); background: var(--product-white); color: var(--quote-ink); }
 .product-detail-surface .product-quote-export:not(:disabled):hover { background: var(--quote-surface); }
 .product-detail-surface .product-quote-dialog summary:focus-visible { outline: none; color: var(--brand-primary); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
@@ -648,7 +647,7 @@
   color: var(--product-accent);
 }
 .product-detail-surface .product-quote-success-icon svg { width: 28px; height: 28px; }
-.product-detail-surface .product-quote-success-copy h3 { margin: 0; color: var(--product-ink); font-size: 22px; font-weight: 700; line-height: 1.35; }
+.product-detail-surface .product-quote-success-copy h3 { margin: 0; color: var(--product-ink); font-size: 22px; font-weight: 665; line-height: 1.35; }
 .product-detail-surface .product-quote-success-copy p { margin: 6px 0 0; color: var(--quote-muted); line-height: 1.6; overflow-wrap: anywhere; }
 .product-detail-surface .product-quote-success-copy .product-quote-delivery-note {
   margin-top: 10px;

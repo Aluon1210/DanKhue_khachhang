@@ -19,6 +19,7 @@ export type BienTheCongKhai = {
   stock_status: string;
   is_default: boolean;
   attributes: ThuocTinh[];
+  image_ids: number[];
 };
 
 export type SanPhamChiTiet = {
@@ -151,6 +152,17 @@ export async function laySanPhamChiTiet(slug: string): Promise<SanPhamChiTiet | 
     WHERE product_id=? AND status='published'
     ORDER BY is_default DESC,sort_order,id
   `, [productId]);
+  const [variantImages] = await db.execute<RowDataPacket[]>(`
+    SELECT vi.variant_id, vi.media_id
+    FROM product_variant_images vi JOIN product_variants v ON v.id=vi.variant_id
+    WHERE v.product_id=? AND v.status='published'
+    ORDER BY vi.variant_id,vi.sort_order
+  `, [productId]);
+  const imageIds = new Map<number, number[]>();
+  for (const image of variantImages) {
+    const variantId = Number(image.variant_id);
+    imageIds.set(variantId, [...(imageIds.get(variantId) ?? []), Number(image.media_id)]);
+  }
   const config = row.product_type === "simple" ? null : docCauHinh(row.variation_configuration);
   const definitions = variantRows.length && !config ? await loadVariantDefinitions(row) : new Map<string, DinhNghiaThuocTinh>();
   const defaults = Object.entries(config?.defaults ?? {});
@@ -194,6 +206,7 @@ export async function laySanPhamChiTiet(slug: string): Promise<SanPhamChiTiet | 
       stock_status: variant.stock_status,
       is_default: preferred !== undefined ? variant.id === preferred : Boolean(variant.is_default),
       attributes: readVariantAttributes(variant.attributes, definitions, config),
+      image_ids: imageIds.get(Number(variant.id)) ?? [],
     })),
   };
 }

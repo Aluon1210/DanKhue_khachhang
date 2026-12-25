@@ -1,0 +1,132 @@
+.home-supply .dtc {
+  margin-block: clamp(24px, 4vw, 56px);
+  width: 100vw;
+  max-width: none;
+  margin-inline: calc(50% - 50vw);
+}
+.dtc-heading {
+  position: relative;
+  width: min(1320px, calc(100vw - 36px));
+  margin-inline: auto;
+  margin-bottom: clamp(14px, 2vw, 24px);
+  border-bottom: 1px solid var(--brand-primary);
+}
+.dtc-heading h2 {
+  margin: 0;
+  padding-bottom: 12px;
+  color: var(--brand-primary);
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+.dtc-heading::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  width: 42%;
+  height: 1px;
+  background: linear-gradient(90deg, #e53935 0 32%, #2eaf3c 32% 68%, #f6bf23 68%);
+  content: "";
+}
+.dtc-frame {
+  position: relative;
+  display: grid;
+  align-items: center;
+  grid-template-columns: clamp(44px, 4vw, 64px) minmax(0, 1fr) clamp(44px, 4vw, 64px);
+  min-width: 0;
+  width: 100%;
+  overflow: hidden;
+  background: var(--brand-white);
+}
+.dtc-rail {
+  min-width: 0;
+  overflow: hidden;
+  padding: 18px 0 10px;
+}
+.dtc-track {
+  display: flex;
+  width: max-content;
+  animation: dtc-marquee 36s linear infinite;
+  will-change: transform;
+  contain: layout paint;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+.dtc-track[data-direction="-1"] { animation-direction: reverse; }
+.dtc-rail:hover .dtc-track,
+.dtc-track:focus-within { animation-play-state: paused; }
+.dtc-luot {
+  display: grid;
+  grid-template-columns: repeat(5, clamp(145px, 16vw, 230px));
+  gap: clamp(10px, 2vw, 28px);
+  flex: none;
+  padding-inline-end: clamp(10px, 2vw, 28px);
+}
+.dtc-logo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.5;
+  min-width: 0;
+  margin: 0;
+}
+.dtc-logo img {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+}
+@keyframes dtc-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.dtc-arrow {
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--home-blue);
+  cursor: pointer;
+}
+.dtc-arrow span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--home-line);
+  border-radius: 50%;
+  background: var(--brand-white);
+  font-family: Georgia, serif;
+  font-size: 32px;
+  line-height: 1;
+  transition: border-color .18s ease, color .18s ease, background .18s ease;
+}
+.dtc-arrow:is(:hover, :focus-visible) span {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary);
+  color: var(--brand-white);
+}
+.dtc-arrow:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 2px; }
+.dtc-arrow-prev { justify-self: start; }
+.dtc-arrow-next { justify-self: end; }
+@media (max-width: 959px) {
+  .dtc-frame { grid-template-columns: 40px minmax(0, 1fr) 40px; }
+  .dtc-luot { grid-template-columns: repeat(5, clamp(140px, 22vw, 210px)); }
+}
+@media (max-width: 599px) {
+  .home-supply .dtc { margin-block: 24px 32px; }
+  .dtc-heading { width: calc(100vw - 36px); }
+  .dtc-frame { grid-template-columns: 36px minmax(0, 1fr) 36px; }
+  .dtc-rail { padding: 10px 0 8px; }
+  .dtc-luot { grid-template-columns: repeat(5, clamp(145px, 44vw, 190px)); gap: 8px; padding-inline-end: 8px; }
+  .dtc-logo img { width: 86%; }
+  .dtc-arrow { width: 36px; height: 44px; }
+  .dtc-arrow span { width: 32px; height: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dtc-track { animation-play-state: paused; }
+  .dtc-arrow span { transition: none; }
+}

@@ -120,7 +120,7 @@ export default function BangYeuCau({ tuGioHang = false }: { tuGioHang?: boolean 
 
   if (tuGioHang && banNhap === undefined) return <p role="status">Đang tải sản phẩm đã chọn…</p>;
   if (tuGioHang && !banNhap) return <div className="request-empty"><h2>Chưa có sản phẩm để báo giá</h2><p>Tích chọn sản phẩm trong giỏ hàng để tạo yêu cầu.</p><Link className="text-link" href="/gio-hang">Về giỏ hàng</Link></div>;
-  if (!tuGioHang && !rows.length) return <div className="request-empty"><h2>Danh sách của bạn đang trống</h2><p>Vào danh mục, chọn “Báo giá nhanh” cho một sản phẩm, hoặc thêm nhiều sản phẩm vào <Link href="/gio-hang">giỏ hàng</Link> rồi yêu cầu báo giá một lần.</p><div className="request-category-links">{linhVuc.map((field) => <Link key={field.slug} href={`/danh-muc/${field.slug}`}>{field.name}</Link>)}</div><p>Đã có danh sách riêng? <Link href="/#bao-gia">Gửi danh sách hoặc mô tả nhu cầu</Link>.</p><p role="status">{removeStatus}</p></div>;
+  if (!tuGioHang && !rows.length) return <div className="request-empty"><h2>Danh sách của bạn đang trống</h2><p>Vào danh mục, chọn “Báo giá” cho một sản phẩm, hoặc thêm nhiều sản phẩm vào <Link href="/gio-hang">giỏ hàng</Link> rồi yêu cầu báo giá một lần.</p><div className="request-category-links">{linhVuc.map((field) => <Link key={field.slug} href={`/danh-muc/${field.slug}`}>{field.name}</Link>)}</div><p>Đã có danh sách riêng? <Link href="/#bao-gia">Gửi danh sách hoặc mô tả nhu cầu</Link>.</p><p role="status">{removeStatus}</p></div>;
 
   return <>
     {tuGioHang && banNhap ? <>

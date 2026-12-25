@@ -151,7 +151,7 @@
 }
 
 .truy-cap-thuong-hieu {
-  font-weight: 700;
+  font-weight: 665;
   font-size: 16px !important;
   letter-spacing: -0.02em;
 }
@@ -193,7 +193,7 @@
 .truy-cap-khung h1 {
   margin: 0 0 10px;
   font-size: var(--co-chu-tieu-de-trang);
-  font-weight: 700;
+  font-weight: 665;
   line-height: 1.18;
   letter-spacing: -0.036em;
   text-align: center;
@@ -337,7 +337,7 @@
   background: var(--truy-cap-nut);
   color: var(--truy-cap-chu-nut);
   box-shadow: 0 7px 16px -6px rgb(var(--brand-primary-rgb) / 0.42);
-  font-weight: 700;
+  font-weight: 665;
   transition: width .55s var(--ux-spring), border-radius .45s var(--ux-ease), background .2s, transform .4s var(--ux-spring), box-shadow .2s;
 }
 
@@ -402,7 +402,7 @@
   border: 0;
   background: transparent;
   color: var(--truy-cap-link);
-  font-weight: 700;
+  font-weight: 665;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
@@ -516,7 +516,7 @@
   margin: 0 0 18px;
   color: rgb(var(--brand-white-rgb) / 0.86);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 665;
   letter-spacing: .16em;
   text-transform: uppercase;
 }
@@ -532,7 +532,7 @@
 .truy-cap-tieu-de-anh {
   margin: 0;
   font-size: calc(var(--co-chu-banner) * 1.08);
-  font-weight: 600;
+  font-weight: 570;
   line-height: 1.04;
   letter-spacing: -0.04em;
   text-wrap: balance;
@@ -541,7 +541,7 @@
 
 .truy-cap-tieu-de-anh strong {
   color: var(--truy-cap-nhan);
-  font-weight: 800;
+  font-weight: 760;
 }
 
 .truy-cap-chu-thich p:not(.truy-cap-nhan-phu) {

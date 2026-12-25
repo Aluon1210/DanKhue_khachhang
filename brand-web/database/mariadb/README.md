@@ -56,6 +56,8 @@ Sau khi cập nhật frontend, khách hàng hiện hữu cần đăng nhập và
 
 Migration `015-cau-hinh-bien-the.sql` thêm cấu hình thuộc tính và lựa chọn mặc định cho từng sản phẩm trên MariaDB, có thể chạy lặp và giữ dữ liệu sản phẩm cùng biến thể hiện có. Schema đầy đủ đã chứa phần này. Với cơ sở dữ liệu cũ còn thiếu, áp dụng migration trước khi dùng trình chỉnh sửa biến thể mới.
 
+Migration `025-album-anh-bien-the.sql` thêm album ảnh riêng cho từng biến thể. Ảnh dùng chung thư viện mô tả, ảnh đầu tiên trong thứ tự là ảnh đại diện của biến thể; migration có thể chạy lặp lại trên cơ sở dữ liệu hiện có.
+
 ```powershell
 docker compose cp database/mariadb/015-cau-hinh-bien-the.sql db:/tmp/015-cau-hinh-bien-the.sql
 docker compose exec db mariadb -u TEN_NGUOI_DUNG -p TEN_DATABASE --execute 'source /tmp/015-cau-hinh-bien-the.sql'

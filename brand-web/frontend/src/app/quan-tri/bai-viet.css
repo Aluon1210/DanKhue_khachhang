@@ -50,7 +50,7 @@
   --post-radius: 12px;
   --post-control-radius: 7px;
   --post-shadow: 0 8px 24px rgb(28 35 55 / .07), 0 2px 5px rgb(28 35 55 / .04);
-  font: 450 .875rem/1.55 "Be Vietnam Pro", system-ui, sans-serif;
+  font: 425 .875rem/1.55 "Be Vietnam Pro", system-ui, sans-serif;
 }
 
 .desk-posts .desk-rail { border-inline-end: 1px solid var(--line); }
@@ -71,7 +71,7 @@
 .desk-posts .admin-top { margin: 26px 0 20px; }
 .desk-posts .admin-top h1 {
   font-size: 1.75rem;
-  font-weight: 600;
+  font-weight: 570;
   line-height: 1.3;
   letter-spacing: -.028em;
 }
@@ -79,7 +79,7 @@
   min-height: 40px;
   padding-inline: 14px;
   border-radius: var(--post-control-radius);
-  font-weight: 600;
+  font-weight: 570;
 }
 
 .desk-posts :is(.admin-message, .post-admin .catalog-list, .post-admin .sp-box) {
@@ -101,11 +101,11 @@
 .desk .post-admin .sp-layout { gap: 18px; }
 .desk .post-admin .sp-stack { gap: 16px; }
 .desk .post-admin .sp-box { padding: 19px; }
-.desk .post-admin .sp-box h2 { font-weight: 600; }
-.desk .post-admin .sp-box label { font-weight: 500; }
+.desk .post-admin .sp-box h2 { font-weight: 570; }
+.desk .post-admin .sp-box label { font-weight: 475; }
 .desk .post-admin .sp-box label + label { margin-top: 14px; }
-.desk .post-admin .sp-box :is(input, select, textarea) { font-weight: 450; }
-.desk .post-admin .sp-box label > .sp-title { font-size: 1rem; font-weight: 500; }
+.desk .post-admin .sp-box :is(input, select, textarea) { font-weight: 425; }
+.desk .post-admin .sp-box label > .sp-title { font-size: 1rem; font-weight: 475; }
 .desk .post-admin .sp-box label > :is(input:not([type=checkbox]), select, textarea) {
   min-height: 40px;
   margin-top: 6px;
@@ -133,7 +133,7 @@
 .desk .post-admin .catalog-actions button {
   min-height: 40px;
   padding-inline: 12px;
-  font-weight: 500;
+  font-weight: 475;
 }
 .desk .post-admin .catalog-search svg { color: var(--muted); }
 
@@ -176,12 +176,12 @@
   background: transparent;
   color: var(--ux-ink-2);
   font-size: .8125rem;
-  font-weight: 500;
+  font-weight: 475;
   white-space: nowrap;
   transition: color .35s var(--ux-ease);
 }
 .desk .post-admin .u039-tab:hover { color: var(--ink); }
-.desk .post-admin .u039-tab[aria-pressed=true] { color: var(--ux-ink); font-weight: 600; }
+.desk .post-admin .u039-tab[aria-pressed=true] { color: var(--ux-ink); font-weight: 570; }
 
 .desk .post-table { width: 100%; min-width: 0; table-layout: fixed; }
 .desk .post-table :is(th,td) {
@@ -195,7 +195,7 @@
   background: var(--paper);
   color: var(--muted);
   font-size: .8125rem;
-  font-weight: 600;
+  font-weight: 570;
   letter-spacing: normal;
   text-transform: none;
 }
@@ -218,7 +218,7 @@
   background: transparent;
   color: var(--ink);
   text-align: left;
-  font-weight: 600;
+  font-weight: 570;
   overflow-wrap: anywhere;
 }
 .desk .post-admin .post-title:hover {
@@ -244,7 +244,7 @@
   background: #eff1f4;
   color: #444d5c;
   font-size: .75rem;
-  font-weight: 500;
+  font-weight: 475;
 }
 .post-admin .catalog-status::before {
   content: "";
@@ -322,8 +322,8 @@
 
 .post-word-count { margin: 8px 4px 0; color: var(--muted); font-size: .8125rem; }
 .post-backup button { margin-left: 8px; }
-.desk .post-admin .sp-box small { color: var(--muted); font-weight: 450; }
-.desk .post-admin .sp-box h3 { margin: 20px 0 8px; font-size: .9375rem; font-weight: 600; }
+.desk .post-admin .sp-box small { color: var(--muted); font-weight: 425; }
+.desk .post-admin .sp-box h3 { margin: 20px 0 8px; font-size: .9375rem; font-weight: 570; }
 .desk .post-admin .sp-box details { margin-top: 12px; }
 .desk .post-admin .sp-box summary { padding-block: 6px; }
 .post-cover > img { display: block; width: 100%; max-height: 240px; margin-bottom: 12px; border-radius: var(--post-control-radius); object-fit: cover; }
@@ -334,11 +334,11 @@
 .desk .post-admin .post-tags button { min-width: 30px; min-height: 30px; padding: 0; border: 0; background: transparent; }
 .post-seo-preview { margin-bottom: 16px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--post-control-radius); overflow-wrap: anywhere; }
 .post-seo-preview span { color: var(--muted); font-size: .8125rem; }
-.post-seo-preview strong { display: block; margin: 2px 0; color: var(--accent); font-size: 1.125rem; font-weight: 500; line-height: 1.4; }
+.post-seo-preview strong { display: block; margin: 2px 0; color: var(--accent); font-size: 1.125rem; font-weight: 475; line-height: 1.4; }
 .post-seo-preview p { margin: 0; color: var(--muted); }
 .post-seo-checks { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .post-seo-checks li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 8px; align-items: baseline; }
-.post-seo-checks span { color: #8a5a10; font-size: .8125rem; font-weight: 600; }
+.post-seo-checks span { color: #8a5a10; font-size: .8125rem; font-weight: 570; }
 .post-seo-checks [data-ok=true] span { color: #2e7658; }
 .desk .post-admin .post-row-actions { white-space: nowrap; }
 .post-row-actions a { padding: 4px 7px; color: var(--ink); text-underline-offset: .2em; }

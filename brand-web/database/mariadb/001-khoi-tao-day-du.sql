@@ -329,6 +329,17 @@ CREATE TABLE `product_variants` (
   CONSTRAINT `product_variants_product_id_foreign` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE `product_variant_images` (
+  `variant_id` bigint(20) unsigned NOT NULL,
+  `media_id` bigint(20) unsigned NOT NULL,
+  `sort_order` int(10) unsigned NOT NULL DEFAULT 0,
+  PRIMARY KEY (`variant_id`,`media_id`),
+  UNIQUE KEY `uq_product_variant_images_order` (`variant_id`,`sort_order`),
+  KEY `idx_product_variant_images_media` (`media_id`),
+  CONSTRAINT `fk_product_variant_images_variant` FOREIGN KEY (`variant_id`) REFERENCES `product_variants` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `fk_product_variant_images_media` FOREIGN KEY (`media_id`) REFERENCES `product_description_media` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE `products` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `category_id` bigint(20) unsigned DEFAULT NULL,
@@ -460,7 +471,7 @@ START TRANSACTION;
 
 -- Dừng trước khi ghi dữ liệu nếu catalogue/nội dung đã tồn tại.
 CREATE TEMPORARY TABLE dankhue_seed_guard (ready TINYINT NOT NULL, CONSTRAINT seed_requires_empty_catalogue CHECK (ready = 1));
-INSERT INTO dankhue_seed_guard (ready) SELECT IF(EXISTS(SELECT 1 FROM `product_description_media`) OR EXISTS(SELECT 1 FROM `product_categories`) OR EXISTS(SELECT 1 FROM `variant_attribute_definitions`) OR EXISTS(SELECT 1 FROM `product_terms`) OR EXISTS(SELECT 1 FROM `products`) OR EXISTS(SELECT 1 FROM `product_category_links`) OR EXISTS(SELECT 1 FROM `product_variants`) OR EXISTS(SELECT 1 FROM `product_quote_tiers`) OR EXISTS(SELECT 1 FROM `product_image_albums`) OR EXISTS(SELECT 1 FROM `product_images`) OR EXISTS(SELECT 1 FROM `related_products`) OR EXISTS(SELECT 1 FROM `homepage_banners`) OR EXISTS(SELECT 1 FROM `post_categories`) OR EXISTS(SELECT 1 FROM `tags`) OR EXISTS(SELECT 1 FROM `posts`) OR EXISTS(SELECT 1 FROM `article_views`) OR EXISTS(SELECT 1 FROM `post_tags`), 0, 1);
+INSERT INTO dankhue_seed_guard (ready) SELECT IF(EXISTS(SELECT 1 FROM `product_description_media`) OR EXISTS(SELECT 1 FROM `product_categories`) OR EXISTS(SELECT 1 FROM `variant_attribute_definitions`) OR EXISTS(SELECT 1 FROM `product_terms`) OR EXISTS(SELECT 1 FROM `products`) OR EXISTS(SELECT 1 FROM `product_category_links`) OR EXISTS(SELECT 1 FROM `product_variants`) OR EXISTS(SELECT 1 FROM `product_quote_tiers`) OR EXISTS(SELECT 1 FROM `product_image_albums`) OR EXISTS(SELECT 1 FROM `product_images`) OR EXISTS(SELECT 1 FROM `product_variant_images`) OR EXISTS(SELECT 1 FROM `related_products`) OR EXISTS(SELECT 1 FROM `homepage_banners`) OR EXISTS(SELECT 1 FROM `post_categories`) OR EXISTS(SELECT 1 FROM `tags`) OR EXISTS(SELECT 1 FROM `posts`) OR EXISTS(SELECT 1 FROM `article_views`) OR EXISTS(SELECT 1 FROM `post_tags`), 0, 1);
 DROP TEMPORARY TABLE dankhue_seed_guard;
 
 -- Tài khoản kỹ thuật bị khóa chỉ giữ quan hệ người tạo/cập nhật nội dung.

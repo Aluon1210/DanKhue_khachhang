@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import BieuTuong from "./bieu-tuong-trang-chu";
 
 type FAQItem = { id: string; question: string; answer: string; image: string };
 /* const questions = [
@@ -18,7 +19,7 @@ export default function CauHoiThuongGap({ questions }: { questions: FAQItem[] })
     <section className="home-section dk-faq" id="cau-hoi" aria-labelledby="home-faq-title">
       <div className="dk-container">
         <div className="home-section-heading">
-          <h2 id="home-faq-title">Những câu hỏi thường gặp</h2>
+          <h2 id="home-faq-title" className="home-heading-title"><BieuTuong name="headset" />Những câu hỏi thường gặp</h2>
           <p>Thông tin giúp bạn chuẩn bị nhu cầu trước khi liên hệ.</p>
         </div>
         <div className="dk-faq-layout">

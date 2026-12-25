@@ -1,6 +1,7 @@
 /* Lucian UX/UI Prompt #039 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#039 */
+/* Một kiểu thẻ dùng chung cho trang chủ, danh mục và sản phẩm liên quan. */
 .u039-list.dk-product-grid {
-  gap: 12px;
+  gap: var(--dk-home-space-2, 16px);
   padding: 0;
   margin: 0;
   list-style: none;
@@ -9,7 +10,7 @@
 }
 .u039-row {
   min-width: 0;
-  border: 1px solid var(--brand-border);
+  border: 1px solid var(--home-line, var(--dk-home-border, var(--brand-border)));
   border-radius: var(--dk-card-radius);
   background: var(--brand-white);
   box-shadow: var(--dk-card-shadow);
@@ -26,17 +27,17 @@
 .home-product:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: -3px !important; }
 .home-product-card-link { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
 .home-product-card-link:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: -3px; }
-.home-product-image { position: relative; display: grid; place-items: center; aspect-ratio: 1 / 1; overflow: hidden; background: var(--brand-white); border-radius: var(--dk-card-radius) var(--dk-card-radius) 0 0; }
-.home-product-image img { object-fit: cover; padding: 0; }
+.home-product-image { position: relative; display: grid; place-items: center; aspect-ratio: 1 / 1; overflow: hidden; background: var(--home-soft, var(--dk-home-surface, var(--brand-white))); border-radius: var(--dk-card-radius) var(--dk-card-radius) 0 0; }
+.home-product-image img { object-fit: cover; padding: 0; mix-blend-mode: multiply; }
 .home-product-image > .home-icon { width: 32px; height: 32px; color: var(--brand-primary); }
-.home-product-copy { display: flex; flex-direction: column; align-items: start; flex: 1; gap: 8px; padding: 12px 16px 16px; font-size: 1rem; }
-.home-product-copy h3 { margin: 0; color: var(--brand-ink); font-size: var(--co-chu-ten-the); line-height: 1.4; font-weight: 650; overflow-wrap: anywhere; }
+.home-product-copy { display: flex; flex-direction: column; align-items: stretch; flex: 1; gap: 0; padding: var(--dk-home-space-2, 16px); font-size: var(--dk-home-body-size, 1rem); text-align: left; }
+.home-product-copy h3 { flex: 1 0 auto; margin: 0 0 var(--dk-home-space-1, 8px); color: var(--brand-ink); font-size: var(--dk-home-product-size, var(--co-chu-ten-the)); line-height: 1.45; font-weight: 618; overflow-wrap: anywhere; }
 .home-product-title-link { position: relative; z-index: 2; color: inherit; }
 .home-product-title-link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.home-product-copy p { margin: 0; color: var(--brand-muted); line-height: 1.65; overflow-wrap: anywhere; }
-.home-product-prices { display: grid; gap: 2px; width: 100%; font-size: 14px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.home-product-copy p { margin: 0 0 var(--dk-home-space-2, 16px); color: var(--home-body, var(--brand-muted)); line-height: var(--dk-home-leading, 1.6); overflow-wrap: anywhere; }
+.home-product-prices { display: grid; gap: 2px; width: 100%; margin-bottom: var(--dk-home-space-2, 16px); font-size: 14px; line-height: 1.4; font-variant-numeric: tabular-nums; }
 .home-product-list-price, .home-product-unit { color: var(--brand-muted); }
-.home-product-price { color: #d70018; font-size: 18px; font-weight: 700; white-space: nowrap; }
+.home-product-price { color: #d70018; font-size: 18px; font-weight: 665; white-space: nowrap; }
 .home-product-unit { font-size: 13px; white-space: nowrap; }
 .home-product .home-product-link {
   position: relative;
@@ -49,8 +50,9 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--brand-ink);
-  font-weight: 450;
+  color: var(--brand-primary);
+  font-size: var(--dk-home-control-size, 15px);
+  font-weight: 570;
   letter-spacing: inherit;
   text-align: inherit;
 }
@@ -58,25 +60,29 @@
 .home-product .home-icon { flex: none; }
 .home-product .home-product-link .home-icon { width: 15px; height: 15px; }
 .home-product .home-product-link--quote {
-  padding: 0 12px;
-  border: 1px solid color-mix(in srgb, var(--brand-primary) 22%, transparent);
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 12px;
+  justify-content: center;
+  border: 1px solid var(--brand-primary);
   border-radius: 8px;
-  background: color-mix(in srgb, var(--brand-primary) 10%, transparent);
+  background: var(--brand-white);
   color: var(--brand-primary);
-  font-size: 12px;
-  font-weight: 650;
-  white-space: nowrap;
+  font-size: var(--dk-home-control-size, 15px);
+  font-weight: 570;
+  white-space: normal;
   box-shadow: none;
   transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease;
 }
 .home-product .home-product-link--quote .home-icon { display: none; }
 .home-product .home-product-link--quote:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 3px; }
-.home-product:hover .home-product-link--quote { text-decoration: none; background: color-mix(in srgb, var(--brand-primary) 16%, transparent); }
+.home-product:hover .home-product-link--quote { text-decoration: none; background: var(--brand-white); }
 .home-product-actions { display: flex; gap: 6px; width: 100%; margin-top: auto; }
-.home-product-actions .home-product-link--quote { flex: 1 1 auto; justify-content: center; min-width: 0; margin-top: 0; padding: 4px; line-height: 1.35; white-space: normal; text-wrap: balance; text-align: center; }
+.home-product-actions .home-product-link--quote { flex: 1.7 1 0; justify-content: center; min-width: 0; margin-top: 0; padding: 4px; line-height: 1.35; white-space: normal; text-wrap: balance; text-align: center; }
 .home-product-actions .home-product-link--quote:not(.home-product-link--cart) { border-color: var(--brand-primary); background: var(--brand-primary); color: var(--brand-white); }
-.home-product-actions .home-product-link--quote:not(.home-product-link--cart):hover { background: color-mix(in srgb, var(--brand-primary) 88%, #fff); }
-.home-product-actions .home-product-link--cart { background: var(--brand-white); }
+.home-product-actions .home-product-link--quote:not(.home-product-link--cart):hover { background: var(--dk-home-primary-hover, #02025e); }
+.home-product-actions .home-product-link--cart { flex: 1 1 0; background: var(--brand-white); }
+.home-product-actions .home-product-link--cart .home-icon { display: block; width: 22px; height: 22px; }
 @media (hover: hover) {
   .home-product .home-product-link--quote:hover { transform: translateY(-1px); }
 }
@@ -86,8 +92,8 @@
 
 /* Tablet và điện thoại: chỉ hiện icon, tên nút vẫn có trong aria-label. */
 @media (max-width: 1279px) {
-  .home-product-actions .home-product-link--quote { flex: 1 1 0; }
-  .home-product-actions .home-product-link--quote > span { display: none; }
+  .home-product-actions .home-product-link--quote { flex: 1.7 1 0; }
+  .home-product-actions .home-product-link--cart { flex: 1 1 0; }
   .home-product .home-product-actions .home-product-link--quote .home-icon { display: block; width: 24px; height: 24px; }
 }
 
@@ -98,7 +104,7 @@
     grid-auto-columns: auto;
     gap: 16px 12px;
   }
-  .home-product-copy { align-items: center; padding: 12px; text-align: center; }
+  .home-product-copy { align-items: stretch; padding: 12px; text-align: left; }
   .home-product-copy p { width: 100%; text-align: left; }
 }
 @media (max-width: 374px) {

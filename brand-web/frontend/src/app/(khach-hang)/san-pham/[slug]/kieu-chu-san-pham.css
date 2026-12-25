@@ -41,10 +41,10 @@
 }
 
 .product-detail-surface {
-  --product-font-body: 500;
-  --product-font-label: 600;
-  --product-font-action: 600;
-  --product-font-heading: 600;
+  --product-font-body: 475;
+  --product-font-label: 570;
+  --product-font-action: 570;
+  --product-font-heading: 570;
   --product-font-section-size: 18px;
   --product-font-content-size: 14px;
   font-weight: var(--product-font-body);

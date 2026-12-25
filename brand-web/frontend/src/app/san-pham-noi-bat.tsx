@@ -4,13 +4,14 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import type { SanPhamTrangChu } from "@/models/san-pham-trang-chu";
+import { useCart } from "./gio-hang";
 import BieuTuong from "./bieu-tuong-trang-chu";
 import TheSanPham, { LuoiSanPham } from "./the-san-pham";
+import { giaTheSanPham } from "./gia-the-san-pham";
 import ProductQuoteDialog, { type ProductQuoteHandle } from "./(khach-hang)/san-pham/[slug]/product-quote-dialog";
 
 type NhomHang = { id: string; name: string; image: string; href: string };
 type DanhMuc = { id: string; title: string; href: string; products: SanPhamTrangChu[]; groups: NhomHang[] };
-const tien = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 0 });
 
 export default function SanPhamNoiBat({ tabs }: { tabs: DanhMuc[] }) {
   const id = useId();
@@ -18,6 +19,7 @@ export default function SanPhamNoiBat({ tabs }: { tabs: DanhMuc[] }) {
   const controls = useRef<HTMLDivElement>(null);
   const quoteDialogRef = useRef<ProductQuoteHandle>(null);
   const [quoteProduct, setQuoteProduct] = useState<SanPhamTrangChu | null>(null);
+  const { add: addToCart } = useCart();
   const [{ active, direction, animate }, setTab] = useState({ active: 0, direction: 1, animate: false });
 
   useEffect(() => {
@@ -34,10 +36,23 @@ export default function SanPhamNoiBat({ tabs }: { tabs: DanhMuc[] }) {
     else setQuoteProduct(product);
   }
 
+  function addProductToCart(product: SanPhamTrangChu) {
+    addToCart({
+      id: `san-pham/${product.id}`,
+      name: product.name,
+      href: `/san-pham/${product.slug}`,
+      image: product.image_id ? `/api/anh-san-pham/${product.image_id}` : "/nhom-dung-cu-van-phong.png",
+      sku: product.sku,
+      unit: product.unit || "đơn vị",
+      ...(product.pricing_mode === "fixed" && product.price_vnd !== null
+        ? { basePrice: product.price_vnd, priceTiers: product.quote_tiers } : {}),
+    });
+  }
+
   return (
     <div className="ux u039">
       <div className="home-products-heading">
-        <h2 id="home-products-title">Sản phẩm và danh mục nổi bật</h2>
+        <h2 id="home-products-title" className="home-heading-title"><BieuTuong name="box" />Sản phẩm và danh mục nổi bật</h2>
         <div className="u039-tabs" role="tablist" aria-label="Lọc theo danh mục" ref={controls} style={{ "--x": `${active * 100}%` } as CSSProperties}>
           <span className="u039-pill" aria-hidden="true" />
           {tabs.map((tab, index) => (
@@ -61,22 +76,16 @@ export default function SanPhamNoiBat({ tabs }: { tabs: DanhMuc[] }) {
             >{tab.title}</button>
           ))}
         </div>
-        <Link href="/#danh-muc" className="home-text-link home-wide-only">Xem tất cả sản phẩm <BieuTuong name="arrow" /></Link>
+        <Link href="/danh-muc" className="home-text-link home-wide-only">Xem tất cả sản phẩm <BieuTuong name="arrow" /></Link>
       </div>
 
       {tabs.map((tab, index) => {
         const hasProducts = tab.products.length > 0;
         const cards = hasProducts ? tab.products.map((product) => {
-          const coGia = product.pricing_mode === "fixed" && product.price_vnd !== null;
           return {
             id: product.id, name: product.name, href: "/san-pham/" + product.slug,
             image: product.image_id ? "/api/anh-san-pham/" + product.image_id : null,
-            description: product.pricing_mode === "quote" ? "Liên hệ báo giá" : coGia ? null : "Giá cần xác nhận",
-            priceDetails: product.pricing_mode === "fixed" && product.price_vnd !== null ? {
-              listPrice: `${tien.format(product.list_price_vnd ?? product.price_vnd)} ₫`,
-              salePrice: product.sale_price_vnd === null ? null : `${tien.format(product.sale_price_vnd)} ₫`,
-              unit: product.unit || null,
-            } : null,
+            ...giaTheSanPham({ ...product, price_vnd: product.list_price_vnd ?? product.price_vnd }),
           };
         }) : tab.groups.map((group) => ({ ...group, description: null, priceDetails: null }));
 
@@ -88,15 +97,17 @@ export default function SanPhamNoiBat({ tabs }: { tabs: DanhMuc[] }) {
             {active === index && (
               <>
                 <LuoiSanPham collapsed={!expandedTabs.includes(tab.id)} animate={animate} style={{ "--enter-from": `${direction * 12}px` } as CSSProperties}>
-                  {cards.map((card, cardIndex) => (
-                    <TheSanPham
-                      key={card.id} name={card.name} image={card.image} href={card.href}
-                      description={card.description} priceDetails={card.priceDetails}
-                      action={hasProducts ? "Nhận báo giá" : "Xem nhóm hàng"}
-                      onAction={hasProducts ? () => openQuote(tab.products.find((product) => product.id === card.id)) : undefined}
-                      style={{ "--delay": `${cardIndex * 45}ms` } as CSSProperties}
-                    />
-                  ))}
+                  {cards.map((card, cardIndex) => {
+                    const cardProduct = hasProducts ? tab.products.find((product) => product.id === card.id) : undefined;
+                    return <TheSanPham
+                        key={card.id} product={{ id: String(card.id), name: card.name, image: card.image, href: card.href,
+                          description: card.description, priceDetails: card.priceDetails }}
+                        action={hasProducts ? "Báo giá" : "Xem nhóm hàng"}
+                        onAction={cardProduct ? () => openQuote(cardProduct) : undefined}
+                        onAddToCart={cardProduct ? () => addProductToCart(cardProduct) : undefined}
+                        style={{ "--delay": `${cardIndex * 45}ms` } as CSSProperties}
+                      />;
+                  })}
                 </LuoiSanPham>
                 {cards.length > 4 && <button className="home-products-more" type="button"
                   aria-expanded={expandedTabs.includes(tab.id)}

@@ -78,7 +78,7 @@ export default function DuLieuBienTheSanPham({ item, token, tab, setTab, onDirty
     return {
       id: null, key, name: defaultName(config), sku: `${sku.slice(0, 67)}-${key.slice(0, 12).toUpperCase()}`,
       attributes: config, unit: "", pricing_mode: "quote", price_vnd: "", status: "draft",
-      stock_status: "on_request", is_default: false, sort_order: 0,
+      stock_status: "on_request", is_default: false, sort_order: 0, image_ids: [],
     };
   }
 
@@ -166,7 +166,7 @@ export default function DuLieuBienTheSanPham({ item, token, tab, setTab, onDirty
             dirty={attrDirty} saving={busy === "save"} save={() => void save()} reset={() => { setAttributes(saved.config.attributes); setError(""); setNotice(""); }}/>
           : attrDirty
             ? <p className="vc-empty">Lưu thuộc tính trước khi tạo hoặc chỉnh sửa biến thể. <button type="button" className="vc-link" onClick={() => setTab("Thuộc tính")}>Quay lại thuộc tính</button></p>
-            : <DanhSachBienTheSanPham axes={axes} rows={rows} defaults={defaults} setRows={setRows} setDefaults={setDefaults}
+            : <DanhSachBienTheSanPham token={token} axes={axes} rows={rows} defaults={defaults} setRows={setRows} setDefaults={setDefaults}
               add={() => { setNotice(""); return stage([{}])[0]; }} generate={generate} defaultName={defaultName}
               dirty={rowsDirty} saving={busy === "save"} save={() => void save()} reset={() => { setRows(saved.rows); setDefaults(saved.config.defaults); setError(""); setNotice(""); }}
               goToAttributes={() => setTab("Thuộc tính")}/>}

@@ -4,17 +4,17 @@
 .taxonomy-layout {display:grid;grid-template-columns:minmax(235px, .8fr) minmax(0,1.7fr);gap:clamp(18px,2.5vw,44px);align-items:start}
 .taxonomy-list,.taxonomy-editor,.taxonomy fieldset {min-width:0}
 .taxonomy fieldset {border:0;padding:0;margin:0;display:grid;gap:15px}
-.taxonomy-editor label {display:grid;gap:6px;font-weight:500}
+.taxonomy-editor label {display:grid;gap:6px;font-weight:475}
 .taxonomy :is(input:not([type=checkbox]),textarea,select,button:not(.taxonomy-name)) {font:inherit}
 .taxonomy :is(input:not([type=checkbox]),textarea,select) {padding:8px 10px;border:1px solid var(--brand-border);border-radius:4px;background:var(--brand-white);color:var(--ink);max-width:100%}
-.taxonomy-editor :is(input:not([type=checkbox]),textarea,select) {width:100%;font-weight:450}
+.taxonomy-editor :is(input:not([type=checkbox]),textarea,select) {width:100%;font-weight:425}
 .taxonomy-editor textarea {resize:vertical}
 .taxonomy-editor p {margin:-11px 0 0;color:var(--muted);font-size:.9375rem}
 .taxonomy-pair {display:grid;grid-template-columns:2fr 1fr;gap:12px}
 .taxonomy-actions,.taxonomy-tools,.taxonomy-tools>div,.taxonomy-image {display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .taxonomy button {border:1px solid var(--brand-border);padding:7px 11px;border-radius:4px;background:var(--brand-white);color:var(--brand-ink);cursor:pointer}
 .taxonomy button:disabled {cursor:default;opacity:.55}
-.taxonomy .taxonomy-primary {background:var(--accent);border-color:var(--accent);color:var(--brand-white);font-weight:600}
+.taxonomy .taxonomy-primary {background:var(--accent);border-color:var(--accent);color:var(--brand-white);font-weight:570}
 .taxonomy-search {position:relative;display:block;max-width:265px;margin:0 0 13px auto}
 .taxonomy-search svg {position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted)}
 .taxonomy-search input {width:100%;padding-left:36px!important}
@@ -33,7 +33,7 @@
 .taxonomy img,.taxonomy-placeholder {width:38px;height:38px;object-fit:cover;background:var(--tint);border-radius:3px}
 .taxonomy-placeholder {display:grid;place-items:center;color:var(--muted)}
 .taxonomy .taxonomy-name,.taxonomy-row-actions button {padding:0;border:0;background:transparent;text-align:left}
-.taxonomy .taxonomy-name,.taxonomy td a {color:var(--brand-ink);font-size:1.0625rem;font-weight:500}
+.taxonomy .taxonomy-name,.taxonomy td a {color:var(--brand-ink);font-size:1.0625rem;font-weight:475}
 .taxonomy-row-actions {display:flex;gap:12px;margin-top:3px;font-size:.9375rem}
 .taxonomy .taxonomy-row-actions button {color:var(--brand-ink)}
 .taxonomy .taxonomy-row-actions button:last-child {color:var(--brand-ink)}
@@ -52,7 +52,7 @@
 .desk-hang .taxonomy :is(input:not([type=checkbox]),select,textarea) {border-color:var(--control-line)}
 .desk-hang .taxonomy :is(table,.taxonomy-name,td a,.taxonomy-tools select,.taxonomy-tools button) {font-size:inherit}
 .desk-hang .taxonomy-scroll {border:0;border-radius:0}
-.desk-hang .taxonomy th {background:var(--tint);color:var(--ink);font-weight:550}
+.desk-hang .taxonomy th {background:var(--tint);color:var(--ink);font-weight:523}
 .desk-hang .taxonomy tbody tr + tr {border-top:1px solid var(--line)}
 .desk-hang .taxonomy-empty {margin:0;color:var(--muted)}
 .desk-hang .taxonomy-search {margin-bottom:12px}

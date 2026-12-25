@@ -37,6 +37,24 @@ export async function laySanPhamTheoDanhMuc(rootId: number, categoryIds: number[
   return rows.map(({ slug, nhom_con }) => ({ slug, nhomCon: nhom_con }));
 }
 
+// Liệt kê toàn bộ sản phẩm đang bán để trang "Sản phẩm" không phụ thuộc vào một lĩnh vực cụ thể.
+// Ưu tiên danh mục chính, sau đó đến danh mục được gán thêm; sản phẩm chưa phân loại vẫn được giữ lại.
+export async function layTatCaSanPham() {
+  const [rows] = await db.query<(RowDataPacket & { slug: string; nhom_con: string })[]>(`
+    SELECT p.slug, COALESCE(
+      (SELECT c.name FROM product_categories c WHERE c.id=p.category_id LIMIT 1),
+      (SELECT c.name FROM product_category_links l
+       JOIN product_categories c ON c.id=l.category_id
+       WHERE l.product_id=p.id ORDER BY c.sort_order,c.id LIMIT 1),
+      'Sản phẩm khác'
+    ) nhom_con
+    FROM products p
+    WHERE p.status='published'
+    ORDER BY COALESCE(p.published_at,p.created_at) DESC,p.id DESC
+  `);
+  return rows.map(({ slug, nhom_con }) => ({ slug, nhomCon: nhom_con }));
+}
+
 export async function laySanPhamTrangChu(categoryIds: number[]): Promise<SanPhamTrangChu[]> {
   if (categoryIds.length === 0) return [];
 
@@ -61,7 +79,8 @@ export async function laySanPhamTrangChu(categoryIds: number[]): Promise<SanPham
       WHERE l.product_id=p.id AND l.category_id IN (?)
     ))
     ORDER BY COALESCE(p.published_at,p.created_at) DESC,p.id DESC
-    LIMIT 12
+    -- Mười sản phẩm tạo thành hai hàng ở bố cục năm cột trên màn hình lớn.
+    LIMIT 10
   `, [categoryIds, categoryIds]);
 
   const tiers = await layBacBaoGia(rows.map((row) => Number(row.id)));

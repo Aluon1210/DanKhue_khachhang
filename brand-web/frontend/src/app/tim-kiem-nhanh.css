@@ -54,7 +54,7 @@
   color: var(--brand-ink);
   font: inherit;
   font-size: inherit;
-  font-weight: 500;
+  font-weight: 475;
 }
 
 .dk-search-hint {
@@ -137,7 +137,7 @@
 .dk-search-status {
   margin: 0;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 665;
   line-height: 1.5;
 }
 
@@ -153,7 +153,7 @@
   background: transparent;
   color: var(--brand-ink);
   font: inherit;
-  font-weight: 700;
+  font-weight: 665;
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
@@ -226,7 +226,7 @@
 }
 
 .dk-search-product strong {
-  font-weight: 700;
+  font-weight: 665;
   white-space: nowrap;
 }
 

@@ -49,7 +49,7 @@
     & .dk-footer .dk-brand { min-height: 44px; }
     & .dk-footer-wide { display: none; }
     & .dk-footer-fold { display: block; border-bottom: 1px solid rgb(255 255 255 / .27); }
-    & .dk-footer-fold summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; font-weight: 600; }
+    & .dk-footer-fold summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; font-weight: 570; }
     & .dk-footer-fold summary::after { content: "+"; font-size: 1.2rem; }
     & .dk-footer-fold[open] summary::after { content: "−"; }
     & .dk-footer a:not(.dk-brand) { display: flex; align-items: center; min-height: 44px; margin: 0; }
@@ -68,10 +68,10 @@
   .home-menu-heading button { width: 44px; height: 44px; background: none; border: 0; font-size: 1.75rem; }
   .home-menu-dialog nav { padding-block: 12px; }
   .home-menu-dialog nav > * { border-bottom: 1px solid var(--dk-home-border); }
-  .home-menu-dialog nav a { display: flex; flex: 1; align-items: center; min-height: 48px; padding: 8px; color: inherit; font-size: 1rem; font-weight: 500; }
+  .home-menu-dialog nav a { display: flex; flex: 1; align-items: center; min-height: 48px; padding: 8px; color: inherit; font-size: 1rem; font-weight: 475; }
   .home-menu-dialog .dk-category-row > button { width: 48px; min-height: 48px; color: var(--brand-primary); }
   .home-menu-dialog .dk-category-submenu { margin-left: 16px; border-left: 1px solid var(--dk-home-border); padding-left: 8px; }
-  .home-menu-dialog nav .home-menu-quote { justify-content: center; gap: 12px; margin-top: 16px; border-radius: var(--dk-home-button-radius); background: var(--brand-primary); color: white; font-weight: 600; }
+  .home-menu-dialog nav .home-menu-quote { justify-content: center; gap: 12px; margin-top: 16px; border-radius: var(--dk-home-button-radius); background: var(--brand-primary); color: white; font-weight: 570; }
   .home-menu-quote svg { width: 18px; height: 18px; }
 
   .dk-home.home-supply {
@@ -94,7 +94,7 @@
   .home-supply .dk-hero-slide .home-hero-default { object-position: 72% center; }
   .home-supply .dk-hero-controls { inset: 8px 8px auto auto; translate: none; gap: 0; background: white; color: var(--home-ink); border-radius: var(--dk-button-radius); }
   .home-supply .dk-hero-indicators { display: none; }
-  .home-banner-pager { display: flex; align-items: center; gap: 0; font-size: var(--dk-home-small-size); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .home-banner-pager { display: flex; align-items: center; gap: 0; font-size: var(--dk-home-small-size); font-weight: 475; font-variant-numeric: tabular-nums; }
   .home-supply .dk-hero-controls button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: var(--dk-button-radius); background: transparent; color: var(--brand-primary); font-size: 1.125rem; }
 
   /* Ba lối vào danh mục đứng ngay dưới banner, trước dải ảnh ngành hàng. */
@@ -121,12 +121,10 @@
   .home-supply .u039-tab[aria-selected="true"] { background: var(--brand-primary); color: white; }
   .home-supply .u039-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .home-supply .u039-list[data-collapsed="true"] > li:nth-child(n+5) { display: none; }
-  .home-supply .home-products-more { display: block; margin: 16px auto 0; min-height: 44px; padding: 8px 20px; border: 1px solid var(--brand-primary); border-radius: var(--dk-button-radius); color: var(--brand-primary); background: white; font-size: var(--dk-home-control-size); font-weight: 600; }
+  .home-supply .home-products-more { display: block; margin: 16px auto 0; min-height: 44px; padding: 8px 20px; border: 1px solid var(--brand-primary); border-radius: var(--dk-button-radius); color: var(--brand-primary); background: white; font-size: var(--dk-home-control-size); font-weight: 570; }
   .home-supply .u039-panel { container-type: inline-size; }
   @container (width < 20rem) { .home-supply .u039-list { grid-template-columns: minmax(0, 1fr); } }
-  .home-supply .home-product-copy { padding: 12px; }
-  .home-supply .home-product-copy p { margin-bottom: 12px; }
-  .home-supply .home-mobile-category-link { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin-top: 8px; color: var(--brand-primary); font-size: var(--dk-home-control-size); font-weight: 600; }
+  .home-supply .home-mobile-category-link { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin-top: 8px; color: var(--brand-primary); font-size: var(--dk-home-control-size); font-weight: 570; }
   .home-mobile-category-link svg { width: 16px; }
   .home-supply .home-benefits { margin-top: 32px; padding: 24px 16px; gap: 24px 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: var(--home-card-radius); background: var(--dk-home-primary-light); }
   .home-supply .home-benefits li { flex-direction: column; align-items: start; gap: 8px; text-align: left; }
@@ -149,7 +147,7 @@
 
   .home-solution-mobile { display: block; border-block-start: 1px solid var(--home-line); }
   .home-solution-mobile details { border-block-end: 1px solid var(--home-line); }
-  .home-solution-mobile summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding-block: 8px; color: var(--home-ink); font-size: 1.0625rem; font-weight: 600; }
+  .home-solution-mobile summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding-block: 8px; color: var(--home-ink); font-size: 1.0625rem; font-weight: 570; }
   .home-solution-mobile summary span { color: var(--brand-primary); font-size: 1.25rem; }
   .home-solution-mobile details[open] summary span { transform: rotate(45deg); }
   .home-solution-mobile img { width: 100%; height: auto; aspect-ratio: 1.95; object-fit: cover; border-radius: var(--home-card-radius); }
@@ -164,7 +162,7 @@
 
   .home-supply .dk-faq-list { gap: 0; border-top: 1px solid var(--home-line); }
   .home-supply .dk-faq-item { --faq-motion-duration: 200ms; border: 0; border-bottom: 1px solid var(--home-line); border-radius: 0; background: white; box-shadow: none; }
-  .home-supply .dk-faq-item button { min-height: 52px; padding: 12px 8px 12px 0; font-size: 1rem; font-weight: 600; }
+  .home-supply .dk-faq-item button { min-height: 52px; padding: 12px 8px 12px 0; font-size: 1rem; font-weight: 570; }
   .home-supply .dk-faq-toggle, .home-supply .dk-faq-item.is-active .dk-faq-toggle { border: 0; background: var(--home-soft); color: var(--brand-primary); }
   .home-supply .dk-faq-answer p { padding: 0 0 16px; }
   .home-supply .dk-faq-item.is-active { background: white; }

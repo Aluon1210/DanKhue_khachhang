@@ -6,7 +6,7 @@
 .trang-mau .header nav{gap:24px}
 .trang-mau .hero-grid{min-height:510px}
 .trang-mau .hero-copy{padding-right:50px}
-.trang-mau .hero h1{font-weight:750;line-height:1.06}
+.trang-mau .hero h1{font-weight:713;line-height:1.06}
 .trang-mau .hero-photo img{object-position:center center}
 .trang-mau .featured-item.card{height:100%;border:0;border-radius:0;background:transparent}
 .trang-mau .featured-image{aspect-ratio:1.7}
@@ -14,8 +14,8 @@
 .trang-mau .featured-image:hover img{transform:scale(1.035)}
 .trang-mau .featured-copy{padding:20px 0 0}
 .trang-mau .featured-copy h3{font-size:22px}
-.trang-mau .featured-copy h3 a{color:var(--brand-ink);font-weight:550}
-.trang-mau .featured-copy .btn{border:0;border-bottom:1px solid var(--brand-border);border-radius:0;padding:10px 0;color:var(--brand-ink);font-size:13px;font-weight:700;background:transparent}
+.trang-mau .featured-copy h3 a{color:var(--brand-ink);font-weight:523}
+.trang-mau .featured-copy .btn{border:0;border-bottom:1px solid var(--brand-border);border-radius:0;padding:10px 0;color:var(--brand-ink);font-size:13px;font-weight:665;background:transparent}
 .trang-mau .featured-copy .btn:hover{color:var(--brand-ink)}
 .trang-mau .quote-list-callout{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 28px;margin:0 0 32px;background:var(--brand-primary);color:var(--brand-white)}
 .trang-mau .quote-list-callout h3{font-size:20px;margin:0 0 8px}

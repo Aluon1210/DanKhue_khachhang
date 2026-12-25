@@ -60,14 +60,14 @@
   padding: 0 var(--space-4) var(--space-4);
 }
 .enterprise .desk-rail-head { min-height: 68px; border-bottom: 1px solid var(--line); }
-.enterprise .desk-brand { gap: 10px; font-size: 19px; font-weight: 600; letter-spacing: -.03em; }
+.enterprise .desk-brand { gap: 10px; font-size: 19px; font-weight: 570; letter-spacing: -.03em; }
 .enterprise .desk-brand img, .enterprise .desk-access img { object-fit: contain; }
 .enterprise .desk-brand small { font-size: 12px; letter-spacing: 0; }
 .enterprise .desk-rail nav { padding: var(--space-6) 0; }
 .enterprise .desk-group + .desk-group { margin-top: var(--space-6); }
-.enterprise .desk-group p { text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 600; margin: 0 12px 8px; }
+.enterprise .desk-group p { text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 570; margin: 0 12px 8px; }
 .enterprise .desk-group :is(button, a), .enterprise .desk-collapse {
-  min-height: 42px; padding: 8px 12px; gap: 10px; border-radius: var(--control-radius); font-weight: 500;
+  min-height: 42px; padding: 8px 12px; gap: 10px; border-radius: var(--control-radius); font-weight: 475;
 }
 .enterprise .desk-group svg { color: var(--muted); }
 .enterprise .desk-group a[aria-current=page] {
@@ -85,23 +85,23 @@
 }
 .enterprise .desk-toolbar nav, .enterprise .desk-tools { display: flex; gap: 12px; align-items: center; }
 .enterprise .desk-toolbar nav { min-width: 0; }
-.enterprise .desk-toolbar strong { font-weight: 500; }
+.enterprise .desk-toolbar strong { font-weight: 475; }
 .enterprise .desk-tools > a:first-child { color: var(--muted); font-size: 13px; }
 .enterprise .desk-account { padding-left: 14px; border-left: 1px solid var(--line); }
 .enterprise .desk-account svg { box-sizing: content-box; padding: 8px; background: var(--tint); color: var(--accent); border-radius: 50%; }
 .enterprise .desk-account span { max-width: 16ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .enterprise .admin-top, .enterprise .taxonomy { margin: 0; padding-block: var(--space-8) var(--space-6); }
 .enterprise :is(.admin-top, .taxonomy, .desk-access) h1 {
-  font-size: clamp(26px, 2vw, 28px); line-height: 1.35; font-weight: 600; color: var(--brand-ink); letter-spacing: -.035em;
+  font-size: clamp(26px, 2vw, 28px); line-height: 1.35; font-weight: 570; color: var(--brand-ink); letter-spacing: -.035em;
 }
 .enterprise .admin-top p { font-size: 14px; color: var(--muted); margin-top: 6px; }
 .enterprise :is(.admin-list, .admin-message, .admin-editor, .banner-list, .sp-box, .taxonomy-editor, .taxonomy-list, .overview-metric, .overview-panel, .desk-access) {
   background: white; border: 1px solid var(--line); border-radius: var(--card-radius); box-shadow: var(--card-shadow); min-width: 0;
 }
 .enterprise .sp-admin .sp-box:not(.sp-product-data), .enterprise :is(.admin-editor,.taxonomy-editor,.taxonomy-list,.overview-panel,.overview-metric) { padding: var(--space-5); }
-.enterprise :is(h2,h3,th,strong) { font-weight: 600; }
+.enterprise :is(h2,h3,th,strong) { font-weight: 570; }
 .enterprise .sp-box h2, .enterprise .taxonomy-layout h2, .enterprise .banner-list-heading h2, .enterprise .overview-panel h2, .enterprise .faq-list-heading h2 {
-  color: var(--brand-ink); font-size: 18px; font-weight: 600; margin: 0;
+  color: var(--brand-ink); font-size: 18px; font-weight: 570; margin: 0;
 }
 .enterprise .sp-box h2, .enterprise .taxonomy-layout h2 { margin-bottom: var(--space-4); }
 .enterprise :is(.banner-list-heading,.faq-list-heading,.catalog-toolbar) { background: white; padding: 16px 20px; }
@@ -109,7 +109,7 @@
 .enterprise :is(.banner-list-heading,.faq-list-heading) p { font-size: 14px; }
 .enterprise .admin-count, .enterprise .banner-list-heading > span { padding: 4px 10px; background: var(--table-head); color: var(--muted); font: inherit; border-radius: 6px; }
 .enterprise .faq-editor-heading h2, .enterprise .admin-section-head h2 { font-size: 20px; }
-.enterprise .admin-main :is(label,.faq-form-grid label) { color: var(--ink); font-size: 14px; font-weight: 500; }
+.enterprise .admin-main :is(label,.faq-form-grid label) { color: var(--ink); font-size: 14px; font-weight: 475; }
 .enterprise .admin-main :is(input:not([type=checkbox],[type=radio],[type=hidden],[type=color],[type=range]), select, textarea) {
   min-width: 0; min-height: 40px; max-width: 100%; border: 1px solid var(--control-line); border-radius: var(--control-radius);
   font: 400 14px/1.5 var(--font-be-vietnam-pro), Arial, sans-serif; color: var(--ink); background-color: white;
@@ -117,7 +117,7 @@
 .enterprise .admin-main :is(input,textarea)::placeholder { color: var(--caption); opacity: 1; }
 .enterprise :is(input,select,textarea):focus-visible { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 2px; }
 .enterprise .admin-main :is(.admin-primary,.taxonomy-primary,.admin-secondary,.admin-actions button,.admin-pagination button,.faq-actions button,.catalog-filter-toggle) {
-  min-height: 40px; padding: 8px 14px; border-radius: var(--control-radius); font-size: 14px; font-weight: 500; box-shadow: none;
+  min-height: 40px; padding: 8px 14px; border-radius: var(--control-radius); font-size: 14px; font-weight: 475; box-shadow: none;
 }
 .enterprise .admin-main :is(.admin-primary,.taxonomy-primary) { background: var(--accent); color: white; }
 .enterprise .admin-main :is(.admin-primary,.taxonomy-primary):hover:not(:disabled) { background: var(--accent-hover); }
@@ -127,18 +127,18 @@
 .enterprise .admin-main :is(.danger,.catalog-danger,.taxonomy-danger):hover { background: var(--danger-bg); }
 .enterprise :is(.admin-table-wrap,.taxonomy-scroll) { overflow-x: auto; }
 .enterprise .admin-main :is(.admin-table-wrap,.taxonomy-scroll,.catalog-table,.post-table) th {
-  background: var(--table-head); color: var(--brand-ink); font-size: 13px; font-weight: 600; text-transform: none; letter-spacing: 0;
+  background: var(--table-head); color: var(--brand-ink); font-size: 13px; font-weight: 570; text-transform: none; letter-spacing: 0;
 }
 .enterprise .admin-main :is(.admin-table-wrap,.taxonomy-scroll,.catalog-table,.post-table) td { color: var(--ink); font-size: 14px; }
 .enterprise .taxonomy-scroll :is(td,th):last-child { text-align: right; font-variant-numeric: tabular-nums; }
 .enterprise .admin-main tbody tr:hover { background-color: var(--rail-hover); --bs-table-bg: var(--rail-hover); }
 .enterprise .admin-main :is(.catalog-price,.catalog-table th:nth-child(4)) { text-align: right; font-variant-numeric: tabular-nums; }
 .enterprise :is(.catalog-stock,.admin-status,.catalog-status,.admin-count,.taxonomy-pager) { font-variant-numeric: tabular-nums; }
-.enterprise .admin-main :is(.admin-status,.catalog-status) { border-radius: 6px; padding: 4px 8px; font-weight: 500; font-size: 12px; background: var(--table-head); color: var(--muted); }
+.enterprise .admin-main :is(.admin-status,.catalog-status) { border-radius: 6px; padding: 4px 8px; font-weight: 475; font-size: 12px; background: var(--table-head); color: var(--muted); }
 .enterprise .admin-main :is(.status-published,.catalog-status.published,.admin-notice) { color: var(--success); background: var(--success-bg); }
 .enterprise .admin-main :is(.status-pending,.catalog-status.in_review) { color: var(--warning); background: var(--warning-bg); }
 .enterprise .admin-main :is(.status-error,.admin-error) { color: var(--danger); background: var(--danger-bg); }
-.enterprise .admin-main .admin-unread-label { color: var(--info); font-weight: 500; }
+.enterprise .admin-main .admin-unread-label { color: var(--info); font-weight: 475; }
 .enterprise .catalog-stock.in_stock { color: var(--success); }
 .enterprise .catalog-stock.out_of_stock { color: var(--danger); }
 .enterprise .catalog-stock.on_request { color: var(--warning); }
@@ -236,7 +236,7 @@
 .enterprise .overview-panels { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .enterprise .overview-metric { display: grid; align-content: start; }
 .enterprise .metric-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--tint); color: var(--accent); margin-bottom: 14px; }
-.enterprise .overview-metric h2 { color: var(--muted); font-size: 14px; margin: 0 0 4px; font-weight: 500; }
+.enterprise .overview-metric h2 { color: var(--muted); font-size: 14px; margin: 0 0 4px; font-weight: 475; }
 .enterprise .overview-metric strong { font-size: 30px; line-height: 1.4; color: var(--brand-ink); font-variant-numeric: tabular-nums; }
 .enterprise .overview-panel h2 { margin-bottom: 16px; }
 .enterprise .distribution + .distribution { margin-top: 12px; }

@@ -17,7 +17,7 @@ export default function GioiThieuDanKhue() {
     <section className="home-section" id="nhu-cau" aria-labelledby="dk-needs-title">
       <div className="dk-container">
         <div className="home-section-heading home-desktop-content">
-          <h2 id="dk-needs-title">{tieuDeNhuCau}</h2>
+          <h2 id="dk-needs-title" className="home-heading-title"><BieuTuong name="people" />{tieuDeNhuCau}</h2>
           <p>{gioiThieuNhuCau}</p>
         </div>
         <ThuGonTrangChu tieuDe={tieuDeNhuCau}>

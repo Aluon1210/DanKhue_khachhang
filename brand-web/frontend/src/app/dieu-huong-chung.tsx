@@ -121,7 +121,7 @@ export default function DieuHuongChung() {
   }
 
   const closeDrawer = () => drawerRef.current?.close();
-  const productMenu = { name: "Sản phẩm", href: "/#danh-muc", categoryPath: "/danh-muc/", categories };
+  const productMenu = { name: "Sản phẩm", href: "/danh-muc", categoryPath: "/danh-muc/", categories };
   const postMenu = { name: "Bài viết", href: "/bai-viet", categoryPath: "/bai-viet?danh-muc=", categories: postCategories };
   const onProducts = pathname.startsWith("/danh-muc") || pathname.startsWith("/san-pham");
 
@@ -167,7 +167,10 @@ export default function DieuHuongChung() {
           </Link>
           <button className="dt-icon-button dt-menu-open" type="button" aria-label="Mở menu" aria-haspopup="dialog"
             onClick={() => { setSearchOpen(false); drawerRef.current?.showModal(); }}>
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" /></svg>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path className="dt-menu-line dt-menu-line-top" d="M4 8h16" />
+              <path className="dt-menu-line dt-menu-line-bottom" d="M4 16h16" />
+            </svg>
           </button>
         </div>
       </div>

@@ -44,7 +44,7 @@
   margin: 0 0 18px;
   color: rgb(var(--brand-white-rgb) / .8);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 570;
   letter-spacing: .08em;
   text-transform: uppercase;
 }
@@ -57,7 +57,7 @@
 .bn-title {
   margin: 0;
   font-size: clamp(40px, calc(16px + 3.6vw), 76px);
-  font-weight: 700;
+  font-weight: 665;
   line-height: 1.06;
   letter-spacing: -.02em;
   text-transform: uppercase;
@@ -71,7 +71,7 @@
   line-height: 1.6;
   text-wrap: pretty;
 }
-.bn-lead strong { color: var(--brand-white); font-weight: 600; }
+.bn-lead strong { color: var(--brand-white); font-weight: 570; }
 .bn-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .bn-action {
   display: inline-flex;
@@ -82,7 +82,7 @@
   border: 1.5px solid transparent;
   border-radius: 999px;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 570;
   transition: background-color .2s ease, border-color .2s ease, color .2s ease, translate .35s var(--bn-ease);
 }
 .bn-action .home-icon { width: 20px; height: 20px; transition: translate .35s var(--bn-ease); }
@@ -127,7 +127,7 @@
 .bn-card-label .home-icon { width: 22px; height: 22px; }
 .bn-card:not([aria-selected="true"]) .bn-card-label .home-icon { display: none; }
 .bn-card-label > span { display: grid; gap: 2px; min-width: 0; }
-.bn-card-label strong { font-size: 14px; font-weight: 700; line-height: 1.3; text-transform: uppercase; letter-spacing: .01em; text-wrap: balance; }
+.bn-card-label strong { font-size: 14px; font-weight: 665; line-height: 1.3; text-transform: uppercase; letter-spacing: .01em; text-wrap: balance; }
 .bn-card-label small { color: rgb(var(--brand-white-rgb) / .82); font-size: 13px; line-height: 1.4; }
 .bn-card:not([aria-selected="true"]) small { display: none; }
 .bn .bn-card:focus-visible { outline: none; }

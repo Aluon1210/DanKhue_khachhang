@@ -8,7 +8,7 @@ export const databaseDirectory = fileURLToPath(new URL('../database/mariadb/', i
 export const publicTables = [
   'product_description_media', 'product_categories', 'variant_attribute_definitions',
   'product_terms', 'products', 'product_category_links', 'product_variants',
-  'product_quote_tiers', 'product_image_albums', 'product_images', 'related_products',
+  'product_quote_tiers', 'product_image_albums', 'product_images', 'product_variant_images', 'related_products',
   'homepage_banners', 'post_categories', 'tags', 'posts', 'article_views', 'post_tags',
 ];
 const actorColumns = { products: ['created_by', 'updated_by'], posts: ['author_id'] };

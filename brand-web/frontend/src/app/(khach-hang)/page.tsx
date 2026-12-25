@@ -1,7 +1,6 @@
 ﻿import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { diaChiGoc } from "@/lib/dia-chi-goc";
 import { taoSieuDuLieu } from "@/lib/sieu-du-lieu";
@@ -11,6 +10,7 @@ import { laySanPhamTrangChu } from "@/models/san-pham-trang-chu";
 import BannerBaNganh from "../banner-ba-nganh";
 import AnhGiaiPhap from "../anh-giai-phap";
 import BaiVietTrangChu from "../bai-viet-trang-chu";
+import DoiTacTrangChu from "../doi-tac-trang-chu";
 import { listBanners } from "../banner-actions";
 import BieuTuong, { type BieuTuongTrangChu } from "../bieu-tuong-trang-chu";
 import CauHoiThuongGap from "../cau-hoi-thuong-gap";
@@ -29,6 +29,7 @@ import "../trang-chu-mobile.css";
 import "../chieu-sau-trang-chu.css";
 import "../banner-ba-nganh.css";
 import "../bai-viet-trang-chu.css";
+import "../doi-tac-trang-chu.css";
 
 export const dynamic = "force-dynamic";
 
@@ -73,13 +74,6 @@ const loiIch = [
   ["headset", "Hỗ trợ doanh nghiệp", "Tư vấn, báo giá và giao nhận"],
 ] as const;
 
-const hoTro = [
-  ["chart", "Phù hợp mọi quy mô", "Từ văn phòng, nhà máy đến hệ thống nhiều chi nhánh."],
-  ["tag", "Tối ưu chi phí mua sắm", "Báo giá theo số lượng và đề xuất phương án phù hợp với ngân sách."],
-  ["shield", "Đảm bảo chất lượng và tiêu chuẩn", "Đối chiếu nguồn gốc, quy cách và hồ sơ sản phẩm trước khi đặt."],
-  ["people", "Đồng hành dài hạn", "Tư vấn, hỗ trợ giao nhận và bảo hành theo từng sản phẩm."],
-] as const;
-
 const quyTrinh = [
   ["Tiếp nhận nhu cầu và đánh giá đơn hàng", "Ghi nhận danh sách, số lượng và yêu cầu kỹ thuật."],
   ["Tư vấn sản phẩm phù hợp", "Đề xuất sản phẩm theo mục đích sử dụng và ngân sách."],
@@ -91,16 +85,6 @@ const quyTrinh = [
 
 const processIcons = ["fileList", "headset", "quote", "handshake", "truck", "check"] as const;
 const tieuDeQuyTrinh = "Quy trình báo giá và giao hàng cho doanh nghiệp";
-
-function DanhSachHoTro() {
-  return (
-    <ul className="home-partner-list" role="list">
-      {hoTro.map(([icon, title, description]) => (
-        <li key={title}><span><BieuTuong name={icon} /></span><div><strong>{title}</strong><p>{description}</p></div></li>
-      ))}
-    </ul>
-  );
-}
 
 function CacBuocBaoGia() {
   return (
@@ -202,23 +186,6 @@ export default async function Home() {
           <SanPhamNoiBat tabs={tabs} />
         </section>
 
-        <section className="dk-container home-section home-partner" id="doi-tac-cung-ung" aria-labelledby="home-partner-title">
-          <div className="home-partner-banner">
-            <div className="home-partner-photo">
-              <Image src="/trang-chu-kho-hang.webp" alt="" fill sizes="(max-width: 767px) calc(100vw - 36px), (max-width: 1514px) 56vw, 820px" />
-            </div>
-            <div className="home-partner-copy">
-              <h2 id="home-partner-title">Giải pháp cung ứng<br /> cho doanh nghiệp</h2>
-              <p>Từ đơn vị vừa và nhỏ đến doanh nghiệp lớn, Đan Khuê cung ứng trọn gói theo nhu cầu và ngân sách.</p>
-              <a href="#tu-van" className="home-action home-action-inverse">Tư vấn giải pháp <BieuTuong name="arrow" /></a>
-            </div>
-          </div>
-          <div className="home-partner-support home-desktop-content"><DanhSachHoTro /></div>
-          <ThuGonTrangChu tieuDe="Đan Khuê hỗ trợ doanh nghiệp">
-            <DanhSachHoTro />
-          </ThuGonTrangChu>
-        </section>
-
         <section className="dk-container home-section home-process" id="quy-trinh" aria-labelledby="home-process-title">
           <div className="home-desktop-content">
             <div className="home-section-heading">
@@ -235,7 +202,7 @@ export default async function Home() {
         <section className="home-section" id="giai-phap" aria-labelledby="home-gallery-title">
           <div className="dk-container">
             <div className="home-section-heading">
-              <h2 id="home-gallery-title">Đáp ứng trọn vẹn nhu cầu cung ứng</h2>
+              <h2 id="home-gallery-title" className="home-heading-title"><BieuTuong name="shield" />Đáp ứng trọn vẹn nhu cầu cung ứng</h2>
             </div>
             <AnhGiaiPhap />
           </div>
@@ -244,6 +211,7 @@ export default async function Home() {
         <GioiThieuDanKhue />
         <CauHoiThuongGap questions={questions} />
         <BaiVietTrangChu />
+        <DoiTacTrangChu />
         <FormTuVan />
       </main>
     </div>

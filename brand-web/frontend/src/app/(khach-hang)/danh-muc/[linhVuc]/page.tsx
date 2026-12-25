@@ -32,6 +32,10 @@ function sanPhamChoNhom(product: SanPhamChiTiet): SanPhamNhom {
   return {
     slug: product.slug,
     description: product.short_description?.replace(/<[^>]+>/g, " ").replace(/&nbsp;/gi, " ").trim() || null,
+    pricing_mode: product.pricing_mode,
+    price_vnd: product.price_vnd,
+    sale_price_vnd: product.sale_price_vnd,
+    card_unit: product.unit,
     cartItem: {
       id: `san-pham/${product.id}${variant ? `/bien-the/${variant.id}` : ""}`,
       name: product.name,

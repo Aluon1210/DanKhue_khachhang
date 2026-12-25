@@ -1,18 +1,20 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import type { BacBaoGia } from "@/models/bao-gia";
 import type { LinhVuc } from "./du-lieu-danh-muc";
 import { useCart, type CartItem } from "./gio-hang";
 import TheSanPham, { LuoiSanPham } from "./the-san-pham";
-import BieuTuong from "./(khach-hang)/san-pham/[slug]/product-icon";
+import { giaTheSanPham } from "./gia-the-san-pham";
 import ProductQuoteDialog, { type ProductQuoteHandle } from "./(khach-hang)/san-pham/[slug]/product-quote-dialog";
 
 export type SanPhamNhom = {
   slug: string;
   description: string | null;
+  pricing_mode: "fixed" | "quote";
+  price_vnd: number | null;
+  sale_price_vnd: number | null;
+  card_unit: string | null;
   cartItem: Omit<CartItem, "quantity">;
   imageId?: number;
   sku: string;
@@ -21,8 +23,6 @@ export type SanPhamNhom = {
   basePrice: number | null;
   tiers: BacBaoGia[];
 };
-
-const tien = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 0 });
 
 function TieuDeBoLoc() {
   return <>
@@ -35,17 +35,15 @@ function TieuDeBoLoc() {
   </>;
 }
 
-// Lọc theo nhóm; mỗi mặt hàng có thể xin báo giá ngay hoặc gom vào giỏ hàng.
+// Lọc theo nhóm và mở báo giá từ cùng kiểu thẻ sản phẩm ở trang chủ.
 // nhomCon cho biết tên bộ lọc của từng sản phẩm được gán thêm từ trang quản trị, theo slug.
 export default function BoLocDanhMuc({ field, products, nhomCon }: {
-  field: LinhVuc; products: SanPhamNhom[]; nhomCon: Record<string, string>;
+  field: Pick<LinhVuc, "groups">; products: SanPhamNhom[]; nhomCon: Record<string, string>;
 }) {
   const [filter, setFilter] = useState("Tất cả");
   const [expanded, setExpanded] = useState(false);
   const filterToggle = useRef<HTMLButtonElement>(null);
-  const { add: addCart } = useCart();
-  const [cartFeedback, setCartFeedback] = useState<{ message: string; ok: boolean; version: number } | null>(null);
-  const cartButton = useRef<HTMLElement | null>(null);
+  const { add: addToCart } = useCart();
   const quoteDialogRef = useRef<ProductQuoteHandle>(null);
   const [quoteProduct, setQuoteProduct] = useState<SanPhamNhom | null>(null);
   const items = [
@@ -71,18 +69,8 @@ export default function BoLocDanhMuc({ field, products, nhomCon }: {
     else setQuoteProduct(product);
   }
 
-  function addToCart(product: SanPhamNhom) {
-    cartButton.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const { name, variantName } = product.cartItem;
-    let message = `Đã thêm ${name}${variantName ? ` (${variantName})` : ""} vào giỏ hàng`;
-    let ok = true;
-    try {
-      addCart(product.cartItem);
-    } catch (error) {
-      message = error instanceof Error ? error.message : "Chưa lưu được giỏ hàng. Vui lòng thử lại.";
-      ok = false;
-    }
-    setCartFeedback((current) => ({ message, ok, version: (current?.version ?? 0) + 1 }));
+  function addProductToCart(product: SanPhamNhom) {
+    addToCart(product.cartItem);
   }
 
   function closeFilter() {
@@ -140,14 +128,16 @@ export default function BoLocDanhMuc({ field, products, nhomCon }: {
       <div className="catalog-results">
         {shown.length ? <LuoiSanPham>{shown.map((item) => {
           const product = products.find(({ slug }) => slug === item.slug);
+          const gia = product ? giaTheSanPham({ ...product, unit: product.card_unit }) : { description: null, priceDetails: null };
           return (
             <TheSanPham
-              key={item.id} id={item.id} name={item.name} image={item.image}
-              description={item.description} href={`/san-pham/${item.slug}`}
-              priceDetails={item.price !== null ? { listPrice: `${tien.format(item.price)} ₫`, salePrice: null, unit: item.unit } : null}
-              action={product ? "Báo giá nhanh" : "Xem nhóm hàng"}
+              key={item.id} product={{ id: item.id, name: product?.cartItem.name ?? item.name,
+                image: product ? (product.imageId ? `/api/anh-san-pham/${product.imageId}` : null) : item.image,
+                description: product ? gia.description : item.description,
+                priceDetails: gia.priceDetails, href: `/san-pham/${item.slug}` }}
+              action={product ? "Báo giá" : "Xem nhóm hàng"}
               onAction={product && (() => openQuote(product))}
-              onAddToCart={product && (() => addToCart(product))}
+              onAddToCart={product && (() => addProductToCart(product))}
             />
           );
         })}</LuoiSanPham> : <div className="catalog-empty"><h3>Chưa có nhóm hàng</h3><p>Nếu bạn đã có ảnh hay mã hàng, hãy gửi cho Đan Khuê để cùng đối chiếu.</p><a className="text-link" href="https://zalo.me/0989062212" target="_blank" rel="noreferrer">Gửi thông tin qua Zalo</a></div>}
@@ -167,18 +157,5 @@ export default function BoLocDanhMuc({ field, products, nhomCon }: {
         tiers={quoteProduct.tiers}
       />
     </div>}
-    {cartFeedback && createPortal(
-      <div className="dk-cart-feedback-viewport" aria-live="polite" aria-atomic="true">
-        <div className="dk-cart-feedback" key={cartFeedback.version}>
-          <p>{cartFeedback.message}</p>
-          {cartFeedback.ok && <Link href="/gio-hang">Xem giỏ hàng<BieuTuong name="right"/></Link>}
-          <button type="button" aria-label="Đóng thông báo" onClick={() => {
-            setCartFeedback(null);
-            cartButton.current?.focus({ preventScroll: true });
-          }}><BieuTuong name="close"/></button>
-        </div>
-      </div>,
-      document.body,
-    )}
   </section>;
 }

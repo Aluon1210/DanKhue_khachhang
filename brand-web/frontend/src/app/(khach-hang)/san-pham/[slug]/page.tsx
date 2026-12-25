@@ -34,7 +34,7 @@ export default async function TrangChiTietSanPham({ params }: { params: Promise<
       <DuongDanCauTruc muc={[[product.name, `/san-pham/${encodeURIComponent(product.slug)}`]]} />
       <nav className="catalog-breadcrumb" aria-label="Đường dẫn">
         <Link href="/">Trang chủ</Link><span aria-hidden="true">/</span>
-          <Link href="/#danh-muc">Sản phẩm</Link><span aria-hidden="true">/</span>
+          <Link href="/danh-muc">Sản phẩm</Link><span aria-hidden="true">/</span>
         <span aria-current="page">{product.name}</span>
       </nav>
       <ChiTietSanPham key={product.id} product={product}>

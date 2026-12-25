@@ -45,7 +45,7 @@
 
 /* Nhấc thẻ lên khi rê chuột: dùng thuộc tính translate để không đè transform sẵn có. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .dk-site .home-supply :is(.home-category, .u339-cd, .u039-row, .dk-faq-item, .home-action, .dk-needs-list > li) {
+  .dk-site .home-supply :is(.home-category, .u339-cd, .dk-faq-item, .home-action, .dk-needs-list > li) {
     transition:
       translate .45s var(--dk-nhac-len),
       box-shadow .45s var(--dk-nhac-len),
@@ -53,7 +53,7 @@
       border-color .2s ease,
       color .2s ease;
   }
-  .dk-site .home-supply :is(.home-category, .u339-cd, .u039-row, .dk-needs-list > li):hover {
+  .dk-site .home-supply :is(.home-category, .u339-cd, .dk-needs-list > li):hover {
     translate: 0 -6px;
     box-shadow: var(--dk-bong-3);
   }

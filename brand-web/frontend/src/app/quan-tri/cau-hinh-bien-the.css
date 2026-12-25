@@ -30,7 +30,7 @@
   margin: 0;
   color: var(--ink);
   font-size: var(--hang-heading, 1.0625rem);
-  font-weight: 550;
+  font-weight: 523;
   line-height: 1.4;
   letter-spacing: -.02em;
 }
@@ -73,7 +73,7 @@
 .desk .sp-admin .sp-data nav button[aria-pressed=true] {
   background: var(--brand-white);
   box-shadow: inset 0 -3px var(--dk-dong);
-  font-weight: 700;
+  font-weight: 665;
 }
 .sp-data-content { min-width: 0; padding: var(--vc-inset); }
 .vc-panel { font-size: inherit; line-height: 1.6; }
@@ -92,12 +92,12 @@
 }
 .desk .sp-admin .sp-data-content button:not(.admin-primary, :disabled):hover { background: var(--paper); }
 .desk .sp-admin .sp-data-content button:not(.admin-primary, :disabled):active { background: var(--tint); }
-.desk .sp-admin .sp-data-content button.vc-command { border-color: var(--accent); font-weight: 700; }
+.desk .sp-admin .sp-data-content button.vc-command { border-color: var(--accent); font-weight: 665; }
 .desk .sp-admin .sp-data-content button.admin-primary {
   border: 1px solid transparent;
   background: var(--dk-dong);
   color: var(--brand-white);
-  font-weight: 700;
+  font-weight: 665;
   transform: none;
 }
 .desk .sp-admin .sp-data-content button.admin-primary:hover:not(:disabled) { background: var(--dk-dong-hover); }
@@ -258,3 +258,16 @@
 @media (max-width: 620px) {
   .desk .sp-admin .sp-product-data :is(input:not([type=checkbox]), select, textarea) { font-size: 1rem; }
 }
+
+.vc-variant-gallery { grid-column: 1 / -1; min-width: 0; }
+.vc-gallery-heading { display: flex; align-items: baseline; gap: 12px; }
+.vc-gallery-heading span, .vc-variant-gallery > p { color: var(--muted); font-size: .875rem; }
+.vc-variant-gallery > p { margin: 4px 0 12px; }
+.vc-gallery-list { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+.vc-gallery-image { position: relative; width: 150px; max-width: 100%; }
+.vc-gallery-image img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--line); border-radius: 8px; background: var(--brand-white); }
+.vc-gallery-cover { position: absolute; top: 6px; left: 6px; padding: 2px 7px; border-radius: 4px; background: var(--brand-white); color: var(--ink); font-size: .75rem; font-weight: 665; }
+.vc-gallery-actions { display: flex; gap: 3px; margin-top: 4px; }
+.desk .sp-admin .sp-data-content .vc-gallery-actions button { flex: 1; padding-inline: 5px; }
+.vc-gallery-picker { margin-top: 12px; padding: 12px; border: 1px solid var(--line); background: var(--brand-white); }
+.vc-gallery-picker > small { display: block; color: var(--muted); }

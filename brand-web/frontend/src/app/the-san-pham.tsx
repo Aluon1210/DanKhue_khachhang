@@ -4,14 +4,20 @@ import type { CSSProperties, ReactNode } from "react";
 import BieuTuong from "./bieu-tuong-trang-chu";
 import "./the-san-pham.css";
 
-type TheSanPhamProps = {
+export type GiaTheSanPham = { listPrice: string; salePrice: string | null; unit: string | null };
+
+export type DuLieuTheSanPham = {
   id?: string;
   name: string;
   image: string | null;
   description: string | null;
-  priceDetails?: { listPrice: string; salePrice: string | null; unit: string | null } | null;
+  priceDetails: GiaTheSanPham | null;
   href: string;
-  action: string;
+};
+
+export type TheSanPhamProps = {
+  product: DuLieuTheSanPham;
+  action?: string;
   onAction?: () => void;
   onAddToCart?: () => void;
   style?: CSSProperties;
@@ -31,9 +37,10 @@ export function LuoiSanPham({ children, animate, collapsed, style }: {
 }
 
 export default function TheSanPham({
-  id, name, image, description, priceDetails, href, action, onAction, onAddToCart, style,
+  product, action = "Nhận báo giá", onAction, onAddToCart, style,
 }: TheSanPhamProps) {
-  const label = <><span>{action}</span> <BieuTuong name={onAction ? "quote" : "arrow"} /></>;
+  const { id, name, image, description, priceDetails, href } = product;
+  const label = <span>{action}</span>;
   const title = onAction
     ? <Link href={href} className="home-product-title-link">{name}</Link>
     : name;
@@ -48,7 +55,9 @@ export default function TheSanPham({
     <>
       <div className="home-product-image">
         {image ? (
-          <Image src={image} alt={name} fill sizes="(max-width: 767px) 50vw, (max-width: 1023px) 33vw, (max-width: 1279px) 25vw, 280px" />
+          <>
+            <Image src={image} alt={name} fill sizes="(max-width: 767px) 50vw, (max-width: 1023px) 33vw, (max-width: 1279px) 25vw, 280px" />
+          </>
         ) : <BieuTuong name="box" />}
       </div>
       <div className="home-product-copy">
@@ -65,7 +74,7 @@ export default function TheSanPham({
           <button
             className="home-product-link home-product-link--quote home-product-link--cart" type="button"
             aria-label={`Thêm vào giỏ hàng: ${name}`} title="Thêm vào giỏ hàng" onClick={onAddToCart}
-          ><span>Thêm vào giỏ hàng</span> <BieuTuong name="cartPlus" /></button>
+          ><BieuTuong name="cartPlus" /></button>
         </div> : actionButton || <span className="home-product-link">{label}</span>}
       </div>
     </>
@@ -75,7 +84,7 @@ export default function TheSanPham({
     <li id={id} className="u039-row" style={style}>
       {onAction
         ? <div className="home-product">
-            {onAddToCart && <Link href={href} className="home-product-card-link" aria-label={`Xem chi tiết sản phẩm: ${name}`} />}
+            <Link href={href} className="home-product-card-link" aria-label={`Xem chi tiết sản phẩm: ${name}`} tabIndex={-1} />
             {content}
           </div>
         : <Link href={href} className="home-product">{content}</Link>}

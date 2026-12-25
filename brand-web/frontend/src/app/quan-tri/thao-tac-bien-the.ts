@@ -99,6 +99,13 @@ async function docDuLieu(conn: PoolConnection, id: number, lock = false): Promis
   const [found] = await conn.execute<RowDataPacket[]>(`SELECT id,name,sku,attributes,unit,status,pricing_mode,
     CAST(price_vnd AS CHAR) price_vnd,stock_status,is_default,sort_order
     FROM product_variants WHERE product_id=? ORDER BY sort_order,id${lock ? " FOR UPDATE" : ""}`, [id]);
+  const [images] = await conn.execute<RowDataPacket[]>(`SELECT vi.variant_id,vi.media_id FROM product_variant_images vi
+    JOIN product_variants v ON v.id=vi.variant_id WHERE v.product_id=? ORDER BY vi.variant_id,vi.sort_order`, [id]);
+  const imageIds = new Map<number, number[]>();
+  for (const image of images) {
+    const variantId = Number(image.variant_id);
+    imageIds.set(variantId, [...(imageIds.get(variantId) ?? []), Number(image.media_id)]);
+  }
   if (product.product_type === "simple" || (!product.product_type && !found.length)) {
     throw new LoiBienThe("Lưu loại sản phẩm có biến thể trước khi quản lý quy cách.");
   }
@@ -116,7 +123,7 @@ async function docDuLieu(conn: PoolConnection, id: number, lock = false): Promis
   const rows = found.map(row => ({
     id: Number(row.id), key: String(row.id), name: row.name, sku: row.sku, attributes: docJson(row.attributes),
     unit: row.unit ?? "", status: row.status, pricing_mode: row.pricing_mode, price_vnd: row.price_vnd ?? "",
-    stock_status: row.stock_status, is_default: Boolean(row.is_default), sort_order: Number(row.sort_order),
+    stock_status: row.stock_status, is_default: Boolean(row.is_default), sort_order: Number(row.sort_order), image_ids: imageIds.get(Number(row.id)) ?? [],
   }));
   const config = docCauHinh(product.variation_configuration) ?? khoiTaoCauHinh(product.catalog_attributes, definitions, rows);
   const revision = createHash("sha256").update(JSON.stringify([field, config, rows])).digest("hex");
@@ -185,6 +192,16 @@ async function luuCacDong(conn: PoolConnection, productId: number, current: DuLi
   const combos = new Map<string, boolean>();
   const kept = new Set<number>();
   const reordered = rows.length !== current.rows.length || current.rows.some((item, position) => item.id !== rows[position]?.id);
+  const allImages = new Set<number>();
+  for (const row of rows) {
+    if (!Array.isArray(row?.image_ids) || row.image_ids.length > 50 || new Set(row.image_ids).size !== row.image_ids.length ||
+        row.image_ids.some(id => !Number.isSafeInteger(id) || id < 1)) throw new LoiBienThe("Album ảnh biến thể không hợp lệ (tối đa 50 ảnh).");
+    row.image_ids.forEach(id => allImages.add(id));
+  }
+  if (allImages.size) {
+    const [media] = await conn.query<RowDataPacket[]>("SELECT id FROM product_description_media WHERE id IN (?)", [[...allImages]]);
+    if (media.length !== allImages.size) throw new LoiBienThe("Một ảnh trong album không còn tồn tại. Tải lại dữ liệu và chọn ảnh khác.");
+  }
   const updates = rows.map((row, index) => {
     const previous = previousById.get(row?.id);
     if (!row || (row.id !== null && (!previous || kept.has(row.id))) ||
@@ -212,7 +229,7 @@ async function luuCacDong(conn: PoolConnection, productId: number, current: DuLi
     const sortOrder = reordered ? index : previous?.sort_order ?? index;
     if (previous && !changed &&
         JSON.stringify({ ...previous, attributes: null }) === JSON.stringify({ ...row, attributes: null })) {
-      return previous.sort_order === sortOrder ? null : { id: row.id, values: { sort_order: sortOrder } };
+      return previous.sort_order === sortOrder ? null : { id: row.id, values: { sort_order: sortOrder }, images: row.image_ids, imagesChanged: false };
     }
     try {
       const values = normalizeVariant({
@@ -220,7 +237,7 @@ async function luuCacDong(conn: PoolConnection, productId: number, current: DuLi
         unit: row.unit, status: row.status, pricing_mode: row.pricing_mode, price_vnd: row.price_vnd,
         stock_status: row.stock_status, is_default: previous?.is_default ? "1" : "0", sort_order: String(sortOrder),
       });
-      return { id: row.id, values: { ...values, attributes: !changed && previous?.attributes == null ? null : values.attributes } };
+      return { id: row.id, values: { ...values, attributes: !changed && previous?.attributes == null ? null : values.attributes }, images: row.image_ids, imagesChanged: !previous || JSON.stringify(previous.image_ids) !== JSON.stringify(row.image_ids) };
     } catch (error) {
       throw new LoiBienThe(`${row.sku || "Biến thể mới"} · ${(error as Error).message}`);
     }
@@ -229,10 +246,18 @@ async function luuCacDong(conn: PoolConnection, productId: number, current: DuLi
   if (deleted.length) await conn.query("DELETE FROM product_variants WHERE product_id=? AND id IN (?)", [productId, deleted]);
   for (const update of updates) {
     if (!update) continue;
+    let variantId = update.id;
     if (update.id === null) {
-      await conn.query("INSERT INTO product_variants SET ?,created_at=NOW(),updated_at=NOW()", [update.values]);
+      const [inserted] = await conn.query<import("mysql2").ResultSetHeader>("INSERT INTO product_variants SET ?,created_at=NOW(),updated_at=NOW()", [update.values]);
+      variantId = inserted.insertId;
     } else {
       await conn.query("UPDATE product_variants SET ?,updated_at=NOW() WHERE id=? AND product_id=?", [update.values, update.id, productId]);
+    }
+    if (update.imagesChanged) {
+      await conn.execute("DELETE FROM product_variant_images WHERE variant_id=?", [variantId]);
+      for (const [index, mediaId] of update.images.entries()) {
+        await conn.execute("INSERT INTO product_variant_images (variant_id,media_id,sort_order) VALUES (?,?,?)", [variantId, mediaId, index]);
+      }
     }
   }
 }

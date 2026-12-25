@@ -6,9 +6,9 @@
 .trang-chu :is(a,button,summary):focus-visible{outline:3px solid var(--dong);outline-offset:5px}
 .trang-chu .container{padding:0}
 .trang-chu .section{padding:112px 0}
-.trang-chu .section h2,.trang-chu .contact h2{font-family:inherit;font-size:var(--co-chu-tieu-de-muc);font-weight:450;line-height:1.22;letter-spacing:-.035em;text-wrap:balance}
-.trang-chu h3{font-weight:450;letter-spacing:-.02em}
-.trang-chu .text-link{font-size:14px;font-weight:700;min-height:44px;border-color:currentColor}
+.trang-chu .section h2,.trang-chu .contact h2{font-family:inherit;font-size:var(--co-chu-tieu-de-muc);font-weight:425;line-height:1.22;letter-spacing:-.035em;text-wrap:balance}
+.trang-chu h3{font-weight:425;letter-spacing:-.02em}
+.trang-chu .text-link{font-size:14px;font-weight:665;min-height:44px;border-color:currentColor}
 .trang-chu .section-heading{align-items:end;margin-bottom:54px;gap:50px}
 .trang-chu .section-heading>p{font-size:16px;max-width:390px;line-height:1.8}
 .trang-chu .button{font-size:14px;min-height:56px;padding:15px 24px;line-height:1.6;justify-content:center;border-radius:0}
@@ -18,9 +18,9 @@
 /* Điều hướng trên ảnh; menu di động đóng khi chọn mục hoặc nhấn Escape. */
 .dieu-huong-moi{position:fixed;top:0;left:0;right:0;z-index:1000;color:var(--brand-white);background:rgb(var(--brand-primary-rgb) / 0.58);border-bottom:1px solid rgb(var(--brand-white-rgb) / 0.1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .thanh-dieu-huong{display:flex;align-items:center;justify-content:space-between;gap:32px;min-height:104px;border-bottom:1px solid rgb(var(--brand-white-rgb) / 0.22)}
-.trang-chu .brand{color:var(--brand-white);flex:none;font-family:inherit;font-size:23px;letter-spacing:.055em;font-weight:700;gap:13px}
+.trang-chu .brand{color:var(--brand-white);flex:none;font-family:inherit;font-size:23px;letter-spacing:.055em;font-weight:665;gap:13px}
 .trang-chu .brand-symbol{height:48px;width:48px;border:1px solid var(--brand-border);background:transparent;font-size:22px;letter-spacing:-.035em}
-.trang-chu .brand small{font-size:9px;letter-spacing:.16em;font-weight:450;margin-top:10px}
+.trang-chu .brand small{font-size:9px;letter-spacing:.16em;font-weight:425;margin-top:10px}
 .lien-ket-may-tinh{display:flex;gap:28px;align-items:center;font-size:14px}
 .lien-ket-may-tinh a{padding:15px 0;transition:color .2s}
 .lien-ket-may-tinh a:hover{color:var(--brand-white)}
@@ -41,11 +41,11 @@
 .khong-gian-mo-dau .hero-product-label{right:12px;bottom:20px;color:var(--brand-white)}
 @media(max-width:700px){.khong-gian-mo-dau .hero-product{right:4%;top:440px;width:180px;height:180px;transform:none}.khong-gian-mo-dau .hero-product-label{bottom:0}}
 .noi-dung-mo-dau{padding-top:225px!important;flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-bottom:65px!important}
-.noi-dung-mo-dau h1{font-size:var(--co-chu-banner);font-weight:450;line-height:1.17;letter-spacing:-.04em;margin:0 0 30px;text-wrap:balance}
+.noi-dung-mo-dau h1{font-size:var(--co-chu-banner);font-weight:425;line-height:1.17;letter-spacing:-.04em;margin:0 0 30px;text-wrap:balance}
 .noi-dung-mo-dau h1 span{color:var(--xanh-suong)}
 .noi-dung-mo-dau>p{font-size:19px;line-height:1.8;color:var(--brand-white);margin:0 0 34px;max-width:520px}
 .hanh-dong-mo-dau{display:flex;align-items:center;gap:32px;flex-wrap:wrap}
-.nut-chinh{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:16px 28px;background:var(--dong);color:var(--brand-white);font-size:14px;font-weight:700;transition:background .2s}
+.nut-chinh{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:16px 28px;background:var(--dong);color:var(--brand-white);font-size:14px;font-weight:665;transition:background .2s}
 .nut-chinh:hover{background:var(--dk-dong-hover)}
 .nut-tren-anh{display:inline-flex;align-items:center;min-height:48px;border-bottom:1px solid var(--brand-border);font-size:14px;color:var(--brand-white)}
 .chan-anh{display:flex;align-items:center;justify-content:space-between;gap:28px;padding-bottom:30px!important}
@@ -78,7 +78,7 @@
 .trang-chu .field-feature-copy h3{font-size:31px;line-height:1.35;margin-bottom:14px}
 .trang-chu .field-feature-copy>p{font-size:16px}
 .trang-chu .field-tags{gap:0;margin:20px 0 16px}
-.trang-chu .field-tags li{border:0;background:transparent;padding:0 12px 0 0;margin:0 12px 6px 0;border-right:1px solid var(--brand-border);font-size:13px;font-weight:450}
+.trang-chu .field-tags li{border:0;background:transparent;padding:0 12px 0 0;margin:0 12px 6px 0;border-right:1px solid var(--brand-border);font-size:13px;font-weight:425}
 .trang-chu .field-tags li:last-child{border:0}
 .trang-chu .field-feature-copy .field-guidance{font-size:14px;line-height:1.8}
 .trang-chu .featured-grid{gap:44px 30px}
@@ -93,7 +93,7 @@
 .trang-chu .quote-start .section-heading{margin-bottom:62px}
 .trang-chu .quote-options{gap:70px}
 .trang-chu .quote-options article{border-color:var(--brand-border);padding-top:32px}
-.trang-chu .quote-options h3{font-size:25px;font-weight:450;line-height:1.45}
+.trang-chu .quote-options h3{font-size:25px;font-weight:425;line-height:1.45}
 .trang-chu .quote-options p{font-size:16px}
 .trang-chu .quote-options .quote-example{font-size:14px;color:var(--brand-white)}
 .trang-chu .quote-options .quote-hint{font-size:13px}
@@ -102,7 +102,7 @@
 .trang-chu .shopping-scenarios{padding-top:100px}
 .trang-chu .scenario{padding:34px 0}
 .trang-chu .scenario h3{font-size:24px;line-height:1.5}
-.trang-chu .scenario div>span{font-size:13px;font-weight:450}
+.trang-chu .scenario div>span{font-size:13px;font-weight:425}
 .trang-chu .scenario>a{font-size:14px}
 .trang-chu .support{background:var(--brand-white)}
 .trang-chu .support-grid,.trang-chu .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:90px;--bs-gutter-x:0;--bs-gutter-y:0}
@@ -115,7 +115,7 @@
 .trang-chu .request-guide .section-heading{margin-bottom:0}
 .trang-chu .checklist{gap:30px}
 .trang-chu .checklist-item{border-color:var(--brand-border)}
-.trang-chu .checklist-item h3{font-weight:700;font-size:17px;line-height:1.6}
+.trang-chu .checklist-item h3{font-weight:665;font-size:17px;line-height:1.6}
 .trang-chu .about{background:var(--nen-sau);color:var(--brand-white)}
 .trang-chu .about-photo{height:570px;margin-top:44px}
 .trang-chu .about-photo img{object-position:center 60%}
@@ -124,14 +124,14 @@
 .trang-chu .about p,.trang-chu .about-points span{color:var(--brand-white)}
 .trang-chu .about-points{margin-top:40px;border-color:var(--brand-primary)}
 .trang-chu .about-points>div{grid-template-columns:150px 1fr;border-color:var(--brand-primary);padding:22px 0}
-.trang-chu .about-points strong{font-weight:450;color:var(--brand-white)}
+.trang-chu .about-points strong{font-weight:425;color:var(--brand-white)}
 .trang-chu .about .text-link{color:var(--brand-white)}
 .trang-chu .advice{background:var(--brand-white)}
 .trang-chu .advice-list article{padding:36px 0;grid-template-columns:230px 1fr}
 .trang-chu .advice-field{font-size:14px}
-.trang-chu .advice-list h3{font-size:27px;font-weight:450}
+.trang-chu .advice-list h3{font-size:27px;font-weight:425}
 .trang-chu .faq{background:var(--nen-nhat)}
-.trang-chu .faq summary{font-size:16px;font-weight:450;min-height:88px}
+.trang-chu .faq summary{font-size:16px;font-weight:425;min-height:88px}
 .trang-chu .faq details p{font-size:15px}
 .trang-chu .contact{background:var(--nen-dam);padding:90px 0}
 .trang-chu .contact h2{font-size:var(--co-chu-tieu-de-muc);line-height:1.2}
@@ -211,7 +211,7 @@
 .anh-khong-gian{left:48%;bottom:84px}
 .lop-phu-anh{left:48%;bottom:84px;background:linear-gradient(90deg,var(--brand-primary) 0%,rgb(var(--brand-primary-rgb) / 0.18) 32%,rgb(var(--brand-primary-rgb) / 0.08) 100%)}
 .noi-dung-mo-dau{min-height:585px;padding-top:160px!important;padding-bottom:90px!important;justify-content:center}
-.noi-dung-mo-dau h1{font-size:var(--co-chu-banner);line-height:1.16;font-weight:700;max-width:690px}
+.noi-dung-mo-dau h1{font-size:var(--co-chu-banner);line-height:1.16;font-weight:665;max-width:690px}
 .noi-dung-mo-dau h1 span{color:var(--brand-white)}
 .noi-dung-mo-dau>p{max-width:460px;font-size:17px;color:var(--brand-white)}
 .nut-chinh{background:var(--brand-primary);color:var(--brand-white)}
@@ -221,7 +221,7 @@
 .chan-anh{position:absolute;right:0;bottom:94px;left:0;pointer-events:none}
 .chan-anh .goi-y-cuon,.chan-anh .bo-chon-anh{pointer-events:auto}
 .loi-vao-linh-vuc{background:var(--brand-white);color:var(--brand-ink);border:0}
-.loi-vao-linh-vuc a{min-height:84px;font-weight:700;border-color:var(--brand-border);justify-content:flex-start;padding:20px 28px}
+.loi-vao-linh-vuc a{min-height:84px;font-weight:665;border-color:var(--brand-border);justify-content:flex-start;padding:20px 28px}
 .loi-vao-linh-vuc a:first-child{border-color:var(--brand-border)}
 .loi-vao-linh-vuc a:hover{background:var(--brand-white)}
 .trang-chu .diem-noi-bat{background:var(--brand-white);color:var(--brand-ink)}
@@ -229,21 +229,21 @@
 .trang-chu .diem-noi-bat-luoi span{color:var(--brand-ink)}
 .trang-chu .diem-noi-bat-luoi a:hover{background:var(--brand-white)}
 .trang-chu .gioi-thieu-moi{padding:70px 0}
-.trang-chu .section h2,.trang-chu .contact h2{font-weight:700;letter-spacing:-.025em}
+.trang-chu .section h2,.trang-chu .contact h2{font-weight:665;letter-spacing:-.025em}
 .trang-chu .fields{background:var(--brand-white)}
 .trang-chu .field-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:stretch}
 .trang-chu .field-feature,.trang-chu .field-feature:nth-child(even){margin:0;background:var(--brand-white);border:1px solid var(--brand-border)}
 .trang-chu .field-feature-image,.trang-chu .field-feature:nth-child(even) .field-feature-image{height:auto;aspect-ratio:1.15;min-height:0}
 .trang-chu .field-feature-copy{padding:24px;display:flex;flex:1;flex-direction:column}
-.trang-chu .field-feature-copy h3{font-size:22px;font-weight:700;line-height:1.35}
+.trang-chu .field-feature-copy h3{font-size:22px;font-weight:665;line-height:1.35}
 .trang-chu .field-feature-copy>p{font-size:14px}
 .trang-chu .field-tags{margin:16px 0}
 .trang-chu .field-tags li{font-size:12px}
 .trang-chu .field-feature-copy .text-link{align-self:flex-start;margin-top:auto}
 .trang-chu .featured-image{aspect-ratio:1.5}
-.trang-chu .featured-copy h3{font-weight:700}
+.trang-chu .featured-copy h3{font-weight:665}
 .trang-chu .quote-list-callout{background:var(--brand-primary);border:1px solid var(--brand-border)}
-.trang-chu .quote-list-callout h3{font-weight:700}
+.trang-chu .quote-list-callout h3{font-weight:665}
 .trang-chu .button-orange,.trang-chu .contact .button{background:var(--brand-primary);color:var(--brand-white)}
 @media(max-width:1150px){.trang-chu .field-list{grid-template-columns:repeat(2,minmax(0,1fr))}.trang-chu .field-feature:nth-child(even){margin:0}.trang-chu .field-feature-image,.trang-chu .field-feature:nth-child(even) .field-feature-image{height:auto}}
 @media(max-width:950px){.khong-gian-mo-dau{height:auto;min-height:650px}.noi-dung-mo-dau{min-height:560px;padding-top:150px!important}.chan-anh{bottom:94px}.loi-vao-linh-vuc a{text-align:left}}
@@ -253,7 +253,7 @@
 .trang-chu .featured-item.card{overflow:hidden;border:1px solid var(--brand-border);border-radius:8px;background:var(--brand-white)}
 .trang-chu .featured-item .featured-copy{padding:24px}
 .trang-chu .featured-item .featured-links{padding-top:18px;gap:12px;flex-wrap:wrap}
-.trang-chu .featured-item .btn-outline-primary{--bs-btn-color:var(--brand-ink);--bs-btn-border-color:var(--brand-primary);--bs-btn-hover-color:var(--brand-white);--bs-btn-hover-bg:var(--brand-primary);--bs-btn-hover-border-color:var(--brand-primary);--bs-btn-active-bg:var(--brand-primary);--bs-btn-active-border-color:var(--brand-primary);min-height:44px;display:inline-flex;align-items:center;font-size:13px;font-weight:700}
+.trang-chu .featured-item .btn-outline-primary{--bs-btn-color:var(--brand-ink);--bs-btn-border-color:var(--brand-primary);--bs-btn-hover-color:var(--brand-white);--bs-btn-hover-bg:var(--brand-primary);--bs-btn-hover-border-color:var(--brand-primary);--bs-btn-active-bg:var(--brand-primary);--bs-btn-active-border-color:var(--brand-primary);min-height:44px;display:inline-flex;align-items:center;font-size:13px;font-weight:665}
 .trang-chu .hanh-dong-mo-dau .btn{border-radius:6px}
 
 /* Bố cục mới: mở bằng ảnh trưng bày toàn khung, sau đó đưa bốn lối mua sắm lên trước. */
@@ -264,7 +264,7 @@
 .anh-khong-gian{inset:0 0 86px 0;left:0}
 .lop-phu-anh{inset:0 0 86px 0;left:0;background:linear-gradient(90deg,rgb(var(--brand-primary-rgb) / 0.88),rgb(var(--brand-primary-rgb) / 0.48) 48%,rgb(var(--brand-primary-rgb) / 0.06)),linear-gradient(0deg,rgb(var(--brand-primary-rgb) / 0.45),transparent 55%)}
 .noi-dung-mo-dau{min-height:0;margin:0 auto;padding:0 0 160px!important;justify-content:flex-end;position:relative;z-index:1}
-.noi-dung-mo-dau h1{font-size:var(--co-chu-banner);line-height:1.04;letter-spacing:-.045em;font-weight:450;max-width:850px}
+.noi-dung-mo-dau h1{font-size:var(--co-chu-banner);line-height:1.04;letter-spacing:-.045em;font-weight:425;max-width:850px}
 .noi-dung-mo-dau h1 span{color:var(--brand-white)}
 .noi-dung-mo-dau>p{font-size:18px;max-width:520px}
 .chan-anh{bottom:116px;z-index:2}
@@ -344,11 +344,11 @@
 .trang-chu .field-feature,.trang-chu .field-feature:nth-child(even){display:grid;grid-template-columns:minmax(0,43%) minmax(0,1fr);overflow:hidden;box-shadow:0 10px 30px rgb(var(--brand-primary-rgb) / 0.09)}
 .trang-chu .field-feature-image,.trang-chu .field-feature:nth-child(even) .field-feature-image{height:100%;min-height:350px}
 .trang-chu .field-feature-copy{padding:clamp(24px,2.6vw,36px)}
-.trang-chu .field-feature-copy h3{font-size:clamp(21px,2vw,27px);font-weight:450}
+.trang-chu .field-feature-copy h3{font-size:clamp(21px,2vw,27px);font-weight:425}
 .trang-chu .field-feature-copy>p{font-size:15px;line-height:1.7}
 .trang-chu .featured-item.card{box-shadow:0 8px 24px rgb(var(--brand-primary-rgb) / 0.08)}
 .trang-chu .featured-copy h3{font-size:20px;line-height:1.4}
-.trang-chu .featured-copy h3 a{color:var(--brand-ink);font-weight:550}
+.trang-chu .featured-copy h3 a{color:var(--brand-ink);font-weight:523}
 .trang-chu .scenario{border:0;background:var(--brand-white);padding:0;box-shadow:0 8px 24px rgb(var(--brand-primary-rgb) / 0.08)}
 .trang-chu .scenario-image{box-shadow:none}
 .trang-chu .scenario-copy{padding:28px}
